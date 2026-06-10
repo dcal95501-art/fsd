@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FSD Dashboard</title>
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>FSD DASHBOARD</title>
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
@@ -11,1180 +11,1182 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --primary:#1565C0;--primary-dark:#0D47A1;--primary-light:#1976D2;
-  --sidebar-bg:linear-gradient(180deg,#0D47A1 0%,#1565C0 40%,#4A2C6D 100%);
-  --accent-purple:#4A2C6D;--accent-red:#D32F2F;--accent-orange:#F57C00;
-  --accent-yellow:#FBC02D;--accent-cyan:#0288D1;
-  --white:#fff;--gray50:#F8FAFC;--gray100:#F1F5F9;--gray200:#E2E8F0;
-  --gray300:#CBD5E1;--gray400:#94A3B8;--gray500:#64748B;--gray700:#334155;--gray900:#0F172A;
-  --success:#2E7D32;--danger:#C62828;--warning:#E65100;
-  --sidebar-w:260px;--topbar-h:64px;
-  --shadow-sm:0 1px 3px rgba(0,0,0,.12);--shadow-md:0 4px 16px rgba(0,0,0,.12);
-  --radius:8px;--radius-lg:14px;
+  --p:#1565C0;--pd:#0D47A1;--pl:#1E88E5;
+  --pu:#4A2C6D;--rd:#D32F2F;--og:#F57C00;--yw:#FBC02D;--cy:#0288D1;
+  --gn:#2E7D32;--gl:#43A047;
+  --sbg:linear-gradient(180deg,#0A2463 0%,#1565C0 50%,#4A2C6D 100%);
+  --bg:#EEF2F7;
+  --g50:#F8FAFC;--g100:#F1F5F9;--g200:#E2E8F0;--g300:#CBD5E1;
+  --g400:#94A3B8;--g500:#64748B;--g700:#334155;--g900:#0F172A;
+  --sw:270px;--th:64px;
+  --s1:0 1px 4px rgba(0,0,0,.1);--s2:0 4px 18px rgba(0,0,0,.13);--s3:0 8px 32px rgba(0,0,0,.18);
+  --r:8px;--rl:14px;
 }
-body{font-family:'Kanit',sans-serif;background:var(--gray50);color:var(--gray900);min-height:100vh;overflow-x:hidden}
-
-/* ===== LOGIN ===== */
-#loginPage{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0D47A1 0%,#1565C0 40%,#4A2C6D 100%);position:relative;overflow:hidden}
-#loginPage::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
-.login-card{background:rgba(255,255,255,.97);border-radius:20px;padding:48px 44px;width:100%;max-width:440px;box-shadow:0 24px 64px rgba(0,0,0,.3);position:relative;z-index:1}
-.login-logo{text-align:center;margin-bottom:32px}
-.login-logo .logo-icon{width:72px;height:72px;background:var(--sidebar-bg);border-radius:18px;display:inline-flex;align-items:center;justify-content:center;font-size:32px;color:#fff;margin-bottom:14px;box-shadow:0 8px 24px rgba(21,101,192,.4)}
-.login-logo h1{font-size:22px;font-weight:700;color:var(--primary-dark)}
-.login-logo p{font-size:13px;color:var(--gray500);margin-top:4px}
-.form-group{margin-bottom:18px}
-.form-group label{display:block;font-size:13px;font-weight:500;color:var(--gray700);margin-bottom:6px}
-.form-control{width:100%;padding:11px 14px 11px 42px;border:1.5px solid var(--gray200);border-radius:var(--radius);font-family:'Kanit',sans-serif;font-size:14px;transition:.2s;outline:none;color:var(--gray900)}
-.form-control:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(21,101,192,.12)}
-.input-wrap{position:relative}
-.input-wrap .icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--gray400);font-size:16px}
-.btn-login{width:100%;padding:13px;background:linear-gradient(135deg,var(--primary),var(--accent-purple));color:#fff;border:none;border-radius:var(--radius);font-family:'Kanit',sans-serif;font-size:15px;font-weight:600;cursor:pointer;transition:.2s;margin-top:4px}
-.btn-login:hover{opacity:.9;transform:translateY(-1px);box-shadow:0 6px 20px rgba(21,101,192,.4)}
-.login-hint{text-align:center;margin-top:18px;font-size:12px;color:var(--gray400)}
-.login-hint span{color:var(--primary);font-weight:500}
-
-/* ===== APP LAYOUT ===== */
-#appPage{display:none;min-height:100vh}
-.sidebar{position:fixed;left:0;top:0;width:var(--sidebar-w);height:100vh;background:var(--sidebar-bg);display:flex;flex-direction:column;z-index:100;transition:.3s;overflow:hidden}
+body{font-family:'Kanit',sans-serif;background:var(--bg);color:var(--g900);min-height:100vh;overflow-x:hidden}
+/* LOGIN */
+#LP{min-height:100vh;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#0A2463,#1565C0 55%,#4A2C6D);position:relative;overflow:hidden}
+#LP::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23fff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2zm0-30V0h-2v4h-4v2h4v4h2V6h4V4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E")}
+.lcard{background:rgba(255,255,255,.97);border-radius:24px;padding:52px 48px;width:100%;max-width:440px;box-shadow:0 28px 80px rgba(0,0,0,.35);position:relative;z-index:1}
+.lico{width:80px;height:80px;background:var(--sbg);border-radius:22px;display:inline-flex;align-items:center;justify-content:center;font-size:36px;color:#fff;margin-bottom:16px;box-shadow:0 10px 30px rgba(21,101,192,.5)}
+.llogo{text-align:center;margin-bottom:36px}
+.llogo h1{font-size:24px;font-weight:700;color:var(--pd)}.llogo p{font-size:13px;color:var(--g500);margin-top:4px}
+.fg{margin-bottom:18px}.fg label{display:block;font-size:13px;font-weight:600;color:var(--g700);margin-bottom:7px}
+.iw{position:relative}.iw .ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--g400);font-size:14px;pointer-events:none}
+.fc{width:100%;padding:12px 14px 12px 42px;border:1.5px solid var(--g200);border-radius:var(--r);font-family:'Kanit',sans-serif;font-size:14px;outline:none;color:var(--g900);transition:.2s}
+.fc:focus{border-color:var(--p);box-shadow:0 0 0 3px rgba(21,101,192,.13)}
+.btn-login{width:100%;padding:14px;background:linear-gradient(135deg,var(--p),var(--pu));color:#fff;border:none;border-radius:var(--r);font-family:'Kanit',sans-serif;font-size:15px;font-weight:600;cursor:pointer;transition:.2s;margin-top:4px}
+.btn-login:hover{opacity:.9;transform:translateY(-1px);box-shadow:0 8px 24px rgba(21,101,192,.4)}
+.lhint{text-align:center;margin-top:18px;font-size:12px;color:var(--g400)}.lhint b{color:var(--p)}
+/* LAYOUT */
+#AP{display:none;min-height:100vh}
+.sidebar{position:fixed;left:0;top:0;width:var(--sw);height:100vh;background:var(--sbg);display:flex;flex-direction:column;z-index:100;transition:.3s;overflow:hidden;box-shadow:4px 0 24px rgba(0,0,0,.22)}
 .sidebar.collapsed{width:0}
-.sidebar-header{padding:22px 20px 16px;border-bottom:1px solid rgba(255,255,255,.1)}
-.sidebar-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
-.sidebar-logo .s-icon{width:40px;height:40px;background:rgba(255,255,255,.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;flex-shrink:0}
-.sidebar-logo span{font-size:15px;font-weight:700;color:#fff;letter-spacing:.5px;white-space:nowrap}
-.sidebar-user{padding:14px 20px;border-bottom:1px solid rgba(255,255,255,.1)}
-.user-avatar{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.2);display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0}
-.user-info{display:flex;align-items:center;gap:10px}
-.user-info .name{font-size:13px;font-weight:500;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.user-info .role-badge{font-size:10px;background:rgba(255,255,255,.2);color:#fff;padding:2px 8px;border-radius:20px;white-space:nowrap}
-.sidebar-nav{flex:1;overflow-y:auto;padding:12px 0}
-.nav-section{padding:8px 20px 4px;font-size:10px;font-weight:600;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:1.5px;white-space:nowrap}
-.nav-item{display:flex;align-items:center;gap:12px;padding:11px 20px;color:rgba(255,255,255,.75);text-decoration:none;font-size:13.5px;font-weight:400;cursor:pointer;transition:.15s;white-space:nowrap;border:none;background:none;width:100%;text-align:left}
-.nav-item:hover{background:rgba(255,255,255,.1);color:#fff}
-.nav-item.active{background:rgba(255,255,255,.18);color:#fff;font-weight:600;border-right:3px solid var(--accent-yellow)}
-.nav-item .nav-icon{width:20px;text-align:center;font-size:15px;flex-shrink:0}
-.nav-badge{margin-left:auto;background:var(--accent-orange);color:#fff;font-size:10px;padding:2px 7px;border-radius:20px}
-.sidebar-footer{padding:14px 20px;border-top:1px solid rgba(255,255,255,.1)}
-.btn-logout{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.7);font-family:'Kanit',sans-serif;font-size:13px;cursor:pointer;border:none;background:none;padding:8px 12px;border-radius:var(--radius);transition:.15s;width:100%}
-.btn-logout:hover{background:rgba(220,38,38,.2);color:#fff}
-
-/* ===== MAIN ===== */
-.main-wrap{margin-left:var(--sidebar-w);transition:.3s;min-height:100vh;display:flex;flex-direction:column}
-.main-wrap.expanded{margin-left:0}
-.topbar{height:var(--topbar-h);background:#fff;border-bottom:1px solid var(--gray200);display:flex;align-items:center;padding:0 28px;gap:14px;position:sticky;top:0;z-index:50;box-shadow:var(--shadow-sm)}
-.btn-menu-toggle{display:none;background:none;border:none;font-size:20px;color:var(--gray500);cursor:pointer;padding:6px}
-.topbar-title{font-size:17px;font-weight:600;color:var(--gray900);flex:1}
-.topbar-actions{display:flex;align-items:center;gap:10px}
-.topbar-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent-purple));color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;cursor:pointer}
+.sb-strip{height:4px;background:linear-gradient(90deg,#1565C0,#4A2C6D,#0288D1,#F57C00,#FBC02D)}
+.sb-hd{padding:18px 20px 14px;border-bottom:1px solid rgba(255,255,255,.1)}
+.sb-logo{display:flex;align-items:center;gap:11px}
+.sb-icon{width:42px;height:42px;background:rgba(255,255,255,.15);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;flex-shrink:0}
+.sb-nm{font-size:15px;font-weight:700;color:#fff;letter-spacing:.8px;white-space:nowrap}.sb-sub{font-size:10px;color:rgba(255,255,255,.5);letter-spacing:.5px}
+.sb-user{padding:12px 20px 14px;border-bottom:1px solid rgba(255,255,255,.1);display:flex;align-items:center;gap:10px}
+.sb-ava{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0;border:2px solid rgba(255,255,255,.3)}
+.sb-un{font-size:13px;font-weight:500;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-role{font-size:10px;background:rgba(255,255,255,.2);color:#fff;padding:2px 8px;border-radius:20px;display:inline-block;margin-top:2px}
+.sb-nav{flex:1;overflow-y:auto;padding:8px 0}.sb-nav::-webkit-scrollbar{width:0}
+.ns{padding:8px 20px 3px;font-size:10px;font-weight:600;color:rgba(255,255,255,.38);text-transform:uppercase;letter-spacing:1.8px}
+.ni{display:flex;align-items:center;gap:11px;padding:10px 20px;color:rgba(255,255,255,.72);font-size:13px;font-weight:400;cursor:pointer;transition:.15s;border:none;background:none;width:100%;text-align:left;border-right:3px solid transparent;font-family:'Kanit',sans-serif;white-space:nowrap}
+.ni:hover{background:rgba(255,255,255,.1);color:#fff}
+.ni.active{background:rgba(255,255,255,.18);color:#fff;font-weight:600;border-right-color:var(--yw)}
+.ni .nic{width:20px;text-align:center;font-size:14px;flex-shrink:0}
+.sb-ft{padding:12px 20px;border-top:1px solid rgba(255,255,255,.1)}
+.btn-lo{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.65);font-family:'Kanit',sans-serif;font-size:13px;cursor:pointer;border:none;background:none;padding:8px 12px;border-radius:var(--r);transition:.15s;width:100%}
+.btn-lo:hover{background:rgba(220,38,38,.25);color:#fff}
+/* MAIN */
+.main{margin-left:var(--sw);transition:.3s;min-height:100vh;display:flex;flex-direction:column}
+.main.exp{margin-left:0}
+.topbar{height:var(--th);background:#fff;border-bottom:1px solid var(--g200);display:flex;align-items:center;padding:0 28px;gap:14px;position:sticky;top:0;z-index:50;box-shadow:var(--s1)}
+.t-tog{display:none;background:none;border:none;font-size:20px;color:var(--g500);cursor:pointer;padding:6px;border-radius:var(--r)}
+.t-title{font-size:17px;font-weight:600;color:var(--g900);flex:1}
+.t-ava{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--pu));color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
 .content{flex:1;padding:28px}
-
-/* ===== CARDS ===== */
-.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-bottom:28px}
-.stat-card{background:#fff;border-radius:var(--radius-lg);padding:22px 24px;box-shadow:var(--shadow-sm);border:1px solid var(--gray200);display:flex;align-items:center;gap:18px;transition:.2s}
-.stat-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
-.stat-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;flex-shrink:0}
-.stat-icon.blue{background:linear-gradient(135deg,#1565C0,#1976D2)}
-.stat-icon.purple{background:linear-gradient(135deg,#4A2C6D,#7B1FA2)}
-.stat-icon.orange{background:linear-gradient(135deg,#F57C00,#FB8C00)}
-.stat-icon.cyan{background:linear-gradient(135deg,#0288D1,#039BE5)}
-.stat-icon.red{background:linear-gradient(135deg,#C62828,#D32F2F)}
-.stat-icon.green{background:linear-gradient(135deg,#2E7D32,#388E3C)}
-.stat-info .value{font-size:26px;font-weight:700;color:var(--gray900);line-height:1.2}
-.stat-info .label{font-size:12px;color:var(--gray500);margin-top:4px;font-weight:400}
-
-/* ===== SECTION ===== */
-.section-card{background:#fff;border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);border:1px solid var(--gray200);margin-bottom:24px}
-.section-header{padding:18px 24px;border-bottom:1px solid var(--gray100);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.section-header h3{font-size:15px;font-weight:600;color:var(--gray900);display:flex;align-items:center;gap:8px}
-.section-body{padding:20px 24px}
-
-/* ===== TABLE ===== */
-.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
-table{width:100%;border-collapse:collapse;font-size:13px;min-width:900px}
-th{background:var(--gray50);color:var(--gray500);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.8px;padding:11px 14px;text-align:left;border-bottom:1px solid var(--gray200);white-space:nowrap}
-td{padding:12px 14px;border-bottom:1px solid var(--gray100);color:var(--gray700);vertical-align:middle}
-tr:hover td{background:var(--gray50)}
+/* STAT CARDS */
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:22px}
+.sc{background:#fff;border-radius:var(--rl);padding:18px 20px;box-shadow:var(--s1);border:1px solid var(--g200);display:flex;align-items:center;gap:14px;transition:.2s;cursor:pointer;position:relative;overflow:hidden}
+.sc::before{content:'';position:absolute;right:-10px;top:-10px;width:60px;height:60px;border-radius:50%;background:currentColor;opacity:.06}
+.sc:hover{box-shadow:var(--s2);transform:translateY(-2px)}
+.sci{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;flex-shrink:0}
+.sci.b{background:linear-gradient(135deg,#1565C0,#1E88E5)}.sci.p{background:linear-gradient(135deg,#4A2C6D,#7B1FA2)}
+.sci.o{background:linear-gradient(135deg,#F57C00,#FB8C00)}.sci.c{background:linear-gradient(135deg,#0288D1,#039BE5)}
+.sci.g{background:linear-gradient(135deg,#2E7D32,#388E3C)}.sci.r{background:linear-gradient(135deg,#D32F2F,#E53935)}
+.sci.y{background:linear-gradient(135deg,#F9A825,#FBC02D)}.sci.t{background:linear-gradient(135deg,#00695C,#00897B)}
+.sc-v{font-size:24px;font-weight:700;color:var(--g900);line-height:1.1}.sc-l{font-size:11px;color:var(--g500);margin-top:2px}
+/* CARD */
+.card{background:#fff;border-radius:var(--rl);box-shadow:var(--s1);border:1px solid var(--g200);margin-bottom:20px;overflow:hidden}
+.ch{padding:15px 22px;border-bottom:1px solid var(--g100);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.ch h3{font-size:14.5px;font-weight:600;color:var(--g900);display:flex;align-items:center;gap:8px}
+.cb{padding:18px 22px}
+/* TABLE */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:680px}
+th{background:var(--g50);color:var(--g500);font-weight:600;font-size:10.5px;text-transform:uppercase;letter-spacing:.8px;padding:10px 13px;text-align:left;border-bottom:1px solid var(--g200);white-space:nowrap}
+td{padding:11px 13px;border-bottom:1px solid var(--g100);color:var(--g700);vertical-align:middle}
+tr:hover td{background:#F6F9FF}
 tr:last-child td{border-bottom:none}
-
-/* ===== BADGES ===== */
-.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap}
-.badge-blue{background:#E3F2FD;color:#1565C0}
-.badge-purple{background:#EDE7F6;color:#4A2C6D}
-.badge-orange{background:#FFF3E0;color:#E65100}
-.badge-red{background:#FFEBEE;color:#C62828}
-.badge-green{background:#E8F5E9;color:#2E7D32}
-.badge-yellow{background:#FFFDE7;color:#F57F17}
-.badge-cyan{background:#E1F5FE;color:#0277BD}
-.badge-gray{background:var(--gray100);color:var(--gray500)}
-
-/* ===== BUTTONS ===== */
-.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:var(--radius);font-family:'Kanit',sans-serif;font-size:13px;font-weight:500;cursor:pointer;border:none;transition:.15s;text-decoration:none;white-space:nowrap}
+.tdl{cursor:pointer;color:var(--p);font-weight:500}.tdl:hover{text-decoration:underline}
+/* BADGES */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap}
+.bb{background:#E3F2FD;color:#1565C0}.bp{background:#EDE7F6;color:#4A2C6D}
+.bo{background:#FFF3E0;color:#E65100}.br{background:#FFEBEE;color:#C62828}
+.bg{background:#E8F5E9;color:#2E7D32}.by{background:#FFFDE7;color:#F57F17}
+.bc{background:#E1F5FE;color:#0277BD}.bgr{background:var(--g100);color:var(--g500)}
+.s-head{background:#E8F5E9;color:#1B5E20;border:1px solid #A5D6A7}
+.s-pel{background:#E3F2FD;color:#0D47A1;border:1px solid #90CAF9}
+.s-ops{background:#FFF3E0;color:#BF360C;border:1px solid #FFCC80}
+.s-air{background:#F3E5F5;color:#4A148C;border:1px solid #CE93D8}
+.s-dg{background:#EDE7F6;color:#311B92;border:1px solid #B39DDB}
+.s-done{background:#E0F2F1;color:#004D40;border:1px solid #80CBC4}
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:var(--r);font-family:'Kanit',sans-serif;font-size:13px;font-weight:500;cursor:pointer;border:none;transition:.15s;white-space:nowrap}
 .btn:hover{opacity:.88;transform:translateY(-1px)}
-.btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff}
-.btn-purple{background:linear-gradient(135deg,var(--accent-purple),#7B1FA2);color:#fff}
-.btn-danger{background:linear-gradient(135deg,var(--accent-red),#E53935);color:#fff}
-.btn-success{background:linear-gradient(135deg,#2E7D32,#43A047);color:#fff}
-.btn-outline{background:#fff;border:1.5px solid var(--gray300);color:var(--gray700)}
-.btn-outline:hover{border-color:var(--primary);color:var(--primary);background:#EEF2FF}
-.btn-sm{padding:5px 11px;font-size:12px}
-.btn-icon{width:32px;height:32px;padding:0;justify-content:center;border-radius:var(--radius)}
-
-/* ===== FILTERS ===== */
-.filter-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:20px}
-.filter-group{display:flex;flex-direction:column;gap:5px;min-width:160px}
-.filter-group label{font-size:12px;font-weight:500;color:var(--gray500)}
-.filter-input{padding:8px 12px;border:1.5px solid var(--gray200);border-radius:var(--radius);font-family:'Kanit',sans-serif;font-size:13px;outline:none;color:var(--gray900);transition:.2s;background:#fff}
-.filter-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(21,101,192,.1)}
-select.filter-input{cursor:pointer}
-
-/* ===== MODAL ===== */
-.modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:999;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:.2s}
-.modal-overlay.open{opacity:1;pointer-events:all}
-.modal{background:#fff;border-radius:var(--radius-lg);width:100%;max-width:580px;max-height:90vh;overflow-y:auto;box-shadow:0 24px 64px rgba(0,0,0,.2);transform:scale(.95);transition:.2s}
-.modal-overlay.open .modal{transform:scale(1)}
-.modal-header{padding:22px 24px 18px;border-bottom:1px solid var(--gray100);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:1}
-.modal-header h3{font-size:16px;font-weight:600;color:var(--gray900);display:flex;align-items:center;gap:8px}
-.modal-close{background:none;border:none;font-size:18px;color:var(--gray400);cursor:pointer;width:32px;height:32px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;transition:.15s}
-.modal-close:hover{background:var(--gray100);color:var(--gray700)}
-.modal-body{padding:22px 24px}
-.modal-footer{padding:16px 24px;border-top:1px solid var(--gray100);display:flex;justify-content:flex-end;gap:10px}
-
-/* ===== FORM ===== */
-.form-row{display:grid;gap:16px;margin-bottom:16px}
-.form-row.cols2{grid-template-columns:1fr 1fr}
-.form-field{display:flex;flex-direction:column;gap:6px}
-.form-field label{font-size:12.5px;font-weight:500;color:var(--gray700)}
-.form-field input,.form-field select,.form-field textarea{padding:9px 13px;border:1.5px solid var(--gray200);border-radius:var(--radius);font-family:'Kanit',sans-serif;font-size:13.5px;outline:none;transition:.2s;color:var(--gray900);width:100%;background:#fff}
-.form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(21,101,192,.1)}
-.form-field textarea{resize:vertical;min-height:80px}
-
-/* ===== DRAG DROP ===== */
-.drop-zone{border:2px dashed var(--gray300);border-radius:var(--radius-lg);padding:32px 20px;text-align:center;cursor:pointer;transition:.2s;background:var(--gray50)}
-.drop-zone:hover,.drop-zone.drag-over{border-color:var(--primary);background:#EEF2FF}
-.drop-zone .dz-icon{font-size:36px;color:var(--gray400);margin-bottom:10px}
-.drop-zone .dz-text{font-size:13px;color:var(--gray500)}
-.drop-zone .dz-sub{font-size:11.5px;color:var(--gray400);margin-top:4px}
-.file-list{margin-top:12px;display:flex;flex-direction:column;gap:6px}
-.file-item{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--gray200);border-radius:var(--radius);padding:8px 12px;font-size:12.5px}
-.file-item .f-icon{color:var(--primary);font-size:16px}
-.file-item .f-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.file-item .f-size{color:var(--gray400);font-size:11px;white-space:nowrap}
-.file-item .f-del{background:none;border:none;color:var(--gray400);cursor:pointer;font-size:13px;padding:2px 5px;border-radius:4px;transition:.15s}
-.file-item .f-del:hover{color:var(--accent-red);background:#FFEBEE}
-
-/* ===== SPINNER ===== */
-.spinner-overlay{position:fixed;inset:0;background:rgba(255,255,255,.7);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;display:none}
-.spinner{width:44px;height:44px;border:4px solid var(--gray200);border-top-color:var(--primary);border-radius:50%;animation:spin .7s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.spinner-text{font-size:14px;color:var(--gray700);font-weight:500}
-
-/* ===== CHART ===== */
-.chart-wrap{position:relative;height:280px}
-
-/* ===== PAGE SECTIONS ===== */
-.page{display:none}
-.page.active{display:block}
-
-/* ===== SHEET VIEWER ===== */
-.sheet-input-row{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}
-.sheet-input-row input{flex:1;min-width:220px;padding:9px 14px;border:1.5px solid var(--gray200);border-radius:var(--radius);font-family:'Kanit',sans-serif;font-size:13px;outline:none;transition:.2s}
-.sheet-input-row input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(21,101,192,.1)}
-.sheet-table-wrap{overflow-x:auto;max-height:420px;overflow-y:auto;border-radius:var(--radius)}
-
-/* ===== RESPONSIVE ===== */
+.btn-p{background:linear-gradient(135deg,var(--p),var(--pl));color:#fff}
+.btn-d{background:linear-gradient(135deg,var(--rd),#E53935);color:#fff}
+.btn-g{background:linear-gradient(135deg,var(--gn),var(--gl));color:#fff}
+.btn-c{background:linear-gradient(135deg,var(--cy),#039BE5);color:#fff}
+.btn-o{background:linear-gradient(135deg,var(--og),#FB8C00);color:#fff}
+.btn-pu{background:linear-gradient(135deg,var(--pu),#7B1FA2);color:#fff}
+.btn-ol{background:#fff;border:1.5px solid var(--g300);color:var(--g700)}
+.btn-ol:hover{border-color:var(--p);color:var(--p);background:#EEF4FF}
+.btn-sm{padding:5px 11px;font-size:12px}.btn-xs{padding:3px 8px;font-size:11px}
+.btn-ico{width:30px;height:30px;padding:0;justify-content:center;border-radius:var(--r)}
+/* FILTER */
+.fb{display:flex;flex-wrap:wrap;gap:11px;align-items:flex-end;margin-bottom:18px}
+.fg2{display:flex;flex-direction:column;gap:4px;min-width:130px}
+.fg2 label{font-size:10.5px;font-weight:600;color:var(--g500);text-transform:uppercase;letter-spacing:.5px}
+.fi{padding:8px 11px;border:1.5px solid var(--g200);border-radius:var(--r);font-family:'Kanit',sans-serif;font-size:13px;outline:none;color:var(--g900);transition:.2s;background:#fff}
+.fi:focus{border-color:var(--p);box-shadow:0 0 0 3px rgba(21,101,192,.1)}
+/* MODAL */
+.mo{position:fixed;inset:0;background:rgba(10,18,40,.55);z-index:999;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:.22s}
+.mo.open{opacity:1;pointer-events:all}
+.md{background:#fff;border-radius:var(--rl);width:100%;max-width:560px;max-height:92vh;overflow-y:auto;box-shadow:var(--s3);transform:scale(.96) translateY(10px);transition:.22s}
+.mo.open .md{transform:scale(1) translateY(0)}
+.mh{padding:20px 22px 16px;border-bottom:1px solid var(--g100);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:1;border-radius:var(--rl) var(--rl) 0 0}
+.mh h3{font-size:15px;font-weight:600;color:var(--g900);display:flex;align-items:center;gap:8px}
+.mc{background:none;border:none;font-size:17px;color:var(--g400);cursor:pointer;width:30px;height:30px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;transition:.15s}
+.mc:hover{background:var(--g100);color:var(--g700)}
+.mb{padding:20px 22px}.mf{padding:14px 22px;border-top:1px solid var(--g100);display:flex;justify-content:flex-end;gap:10px}
+/* FORM */
+.fr{display:grid;gap:14px;margin-bottom:14px}.fr.c2{grid-template-columns:1fr 1fr}
+.ff{display:flex;flex-direction:column;gap:5px}.ff label{font-size:12px;font-weight:600;color:var(--g700)}
+.ff input,.ff select,.ff textarea{padding:9px 12px;border:1.5px solid var(--g200);border-radius:var(--r);font-family:'Kanit',sans-serif;font-size:13px;outline:none;transition:.2s;color:var(--g900);width:100%;background:#fff}
+.ff input:focus,.ff select:focus,.ff textarea:focus{border-color:var(--p);box-shadow:0 0 0 3px rgba(21,101,192,.1)}
+.ff textarea{resize:vertical;min-height:76px}
+/* DROPZONE */
+.dz{border:2px dashed var(--g300);border-radius:var(--rl);padding:26px 20px;text-align:center;cursor:pointer;transition:.2s;background:var(--g50)}
+.dz:hover,.dz.over{border-color:var(--p);background:#EEF4FF}
+.dzi{font-size:36px;color:var(--g400);margin-bottom:10px}.dzt{font-size:13px;color:var(--g500)}.dzs{font-size:11px;color:var(--g400);margin-top:4px}
+.fl{margin-top:10px;display:flex;flex-direction:column;gap:5px}
+.fi2{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--g200);border-radius:var(--r);padding:7px 11px;font-size:12px}
+.fn{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fz{color:var(--g400);font-size:11px;white-space:nowrap}
+.fdel{background:none;border:none;color:var(--g400);cursor:pointer;font-size:12px;padding:2px 5px;border-radius:4px;transition:.15s}.fdel:hover{color:var(--rd);background:#FFEBEE}
+/* SPINNER */
+.spin-ov{position:fixed;inset:0;background:rgba(255,255,255,.75);z-index:9999;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px}
+.spin{width:44px;height:44px;border:4px solid var(--g200);border-top-color:var(--p);border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.spin-tx{font-size:13.5px;color:var(--g700);font-weight:500}
+/* PAGES */
+.pg{display:none}.pg.active{display:block}.cw{position:relative;height:280px}
+/* TRACKING PILLS */
+.track-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.track-tab{padding:7px 16px;border-radius:22px;font-size:12.5px;font-weight:600;cursor:pointer;border:2px solid var(--g300);background:#fff;color:var(--g700);transition:.15s;font-family:'Kanit',sans-serif;display:flex;align-items:center;gap:6px}
+.track-tab:hover{border-color:var(--p);color:var(--p);background:#EEF4FF}
+.track-tab.active{color:#fff;border-color:transparent}
+.track-tab.t-all{background:linear-gradient(135deg,var(--g700),var(--g500))}.track-tab.t-all.active{background:linear-gradient(135deg,#334155,#64748B)}
+.track-tab.t-head.active{background:linear-gradient(135deg,#2E7D32,#43A047)}
+.track-tab.t-pel.active{background:linear-gradient(135deg,#1565C0,#1E88E5)}
+.track-tab.t-ops.active{background:linear-gradient(135deg,#E65100,#F57C00)}
+.track-tab.t-air.active{background:linear-gradient(135deg,#4A148C,#7B1FA2)}
+.track-tab.t-dg.active{background:linear-gradient(135deg,#311B92,#4527A0)}
+.track-tab.t-done.active{background:linear-gradient(135deg,#00695C,#00897B)}
+/* PIPELINE */
+.pipe{display:flex;align-items:flex-start;overflow-x:auto;padding:6px 0 12px;gap:0}
+.ps{display:flex;flex-direction:column;align-items:center;position:relative;min-width:88px;flex:1}
+.ps:not(:last-child)::after{content:'';position:absolute;top:20px;left:calc(50% + 20px);width:calc(100% - 40px);height:3px;background:var(--g200);z-index:0}
+.ps.done:not(:last-child)::after{background:linear-gradient(90deg,var(--gn),var(--gl))}
+.ps.active:not(:last-child)::after{background:linear-gradient(90deg,var(--p),var(--g200))}
+.pd{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;z-index:1;position:relative;border:3px solid var(--g200);background:#fff;transition:.3s;flex-shrink:0}
+.ps.done .pd{background:#E8F5E9;border-color:var(--gn);color:var(--gn)}
+.ps.active .pd{background:#E3F2FD;border-color:var(--p);color:var(--p);box-shadow:0 0 0 5px rgba(21,101,192,.13)}
+.ps.pending .pd{background:var(--g50);border-color:var(--g300);color:var(--g400)}
+.pl{font-size:10px;font-weight:600;margin-top:7px;color:var(--g700);text-align:center;white-space:nowrap}
+.ps.active .pl{color:var(--p)}.ps.done .pl{color:var(--gn)}
+/* TRACK CARDS */
+.tc{background:#fff;border-radius:var(--rl);border:1px solid var(--g200);box-shadow:var(--s1);margin-bottom:10px;overflow:hidden;transition:.2s}
+.tc:hover{box-shadow:var(--s2)}
+.tc-h{padding:13px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;flex-wrap:wrap}
+.tc-dn{font-size:11px;font-weight:700;color:var(--p);font-family:monospace}
+.tc-ds{font-size:13px;font-weight:600;color:var(--g900);overflow:hidden;text-overflow:ellipsis;max-width:300px}
+.tc-dm{font-size:11px;color:var(--g400);margin-top:2px}
+.tc-b{border-top:1px solid var(--g100);padding:14px 18px;display:none}.tc-b.open{display:block}
+/* STATUS SUMMARY PILLS */
+.ss-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:18px}
+.ssc{border-radius:var(--rl);padding:12px 14px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:.2s;border:2px solid transparent}
+.ssc:hover{transform:translateY(-2px);box-shadow:var(--s2)}
+.ssc.sg2{background:#E8F5E9;border-color:#C8E6C9}.ssc.sb{background:#E3F2FD;border-color:#BBDEFB}
+.ssc.so{background:#FFF3E0;border-color:#FFE0B2}.ssc.sp{background:#EDE7F6;border-color:#D1C4E9}
+.ssc.sc2{background:#E0F2F1;border-color:#80CBC4}.ssc.sr{background:#FFEBEE;border-color:#FFCDD2}
+.ssc.selected{box-shadow:0 0 0 3px rgba(21,101,192,.3);transform:translateY(-2px)}
+.ssc .si2{font-size:17px;width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ssc.sg2 .si2{background:#2E7D32;color:#fff}.ssc.sb .si2{background:#1565C0;color:#fff}
+.ssc.so .si2{background:#F57C00;color:#fff}.ssc.sp .si2{background:#4A2C6D;color:#fff}
+.ssc.sc2 .si2{background:#00695C;color:#fff}.ssc.sr .si2{background:#C62828;color:#fff}
+.ssc .sv{font-size:20px;font-weight:700;color:var(--g900);line-height:1.1}.ssc .sl{font-size:10px;color:var(--g500);margin-top:2px}
+/* DETAIL */
+.det-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.det-item{background:var(--g50);border-radius:var(--r);padding:11px 14px}
+.det-lbl{font-size:10px;color:var(--g500);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+.det-val{font-size:13px;color:var(--g900);font-weight:500}
+/* SHEET INFO */
+.sh-info{font-size:12px;color:var(--g500);background:var(--g50);padding:10px 14px;border-radius:var(--r);margin-bottom:14px;border:1px solid var(--g200);line-height:1.7}
+.sh-info code{background:var(--g200);padding:1px 6px;border-radius:4px;font-size:11px}
+.sh-tbl-wrap{overflow-x:auto;max-height:500px;overflow-y:auto;border-radius:var(--r);border:1px solid var(--g200)}
+/* SPREADSHEET PAGE */
+.ss-container{background:#fff;border-radius:var(--rl);overflow:hidden;box-shadow:var(--s1);border:1px solid var(--g200)}
+.ss-toolbar{padding:8px 14px;background:var(--g50);border-bottom:1px solid var(--g200);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ss-toolbar input{border:1px solid var(--g300);border-radius:4px;padding:4px 8px;font-family:'Kanit',sans-serif;font-size:12px;outline:none}
+.ss-toolbar input:focus{border-color:var(--p)}
+.ss-grid-wrap{overflow:auto;max-height:calc(100vh - 280px)}
+.ss-table{border-collapse:collapse;font-size:12px;min-width:100%}
+.ss-table th,.ss-table td{border:1px solid var(--g300);padding:0;min-width:100px;max-width:200px;height:28px}
+.ss-table th{background:#F1F5F9;text-align:center;font-weight:600;font-size:11px;color:var(--g500);position:sticky;user-select:none}
+.ss-table th.row-hd{width:40px;min-width:40px;position:sticky;left:0;z-index:3;background:#F1F5F9}
+.ss-table td{background:#fff;position:relative}
+.ss-table td.row-num{background:#F8FAFC;text-align:center;font-size:11px;color:var(--g400);position:sticky;left:0;z-index:2;font-weight:500}
+.ss-table td .cell-inp{width:100%;height:28px;border:none;outline:none;padding:0 6px;font-family:'Kanit',sans-serif;font-size:12px;background:transparent;color:var(--g900)}
+.ss-table td.active-cell{outline:2px solid var(--p);outline-offset:-2px;z-index:1}
+.ss-table th.col-hd{top:0;position:sticky;z-index:2}
+.ss-tabs{display:flex;border-top:1px solid var(--g200);background:#F8FAFC;overflow-x:auto}
+.ss-tab{padding:6px 16px;font-size:12px;font-family:'Kanit',sans-serif;font-weight:500;cursor:pointer;border-right:1px solid var(--g200);white-space:nowrap;transition:.15s;color:var(--g500)}
+.ss-tab:hover{background:var(--g100)}.ss-tab.active{background:#fff;color:var(--p);font-weight:600;border-bottom:2px solid var(--p)}
+.ss-tab.add-sheet-tab{color:var(--gn)}
+/* EDIT MODE */
+.edit-mode-bar{background:linear-gradient(135deg,#F57C00,#FBC02D);padding:10px 22px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.edit-mode-bar span{color:#fff;font-weight:600;font-size:13px;display:flex;align-items:center;gap:8px}
+.ni.drag-handle{cursor:grab}.ni.drag-over{border-top:2px solid var(--yw)}
+/* SIDEBAR EDIT */
+.sb-edit-btn{position:absolute;bottom:60px;right:8px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;transition:.2s}
+.sb-edit-btn:hover{background:rgba(255,255,255,.25)}
+/* EMPTY */
+.empty{text-align:center;padding:40px 20px;color:var(--g400)}
+.empty i{font-size:44px;display:block;margin-bottom:12px;opacity:.4}.empty p{font-size:13px}
+/* RESPONSIVE */
 @media(max-width:768px){
-  .sidebar{transform:translateX(-100%)}
-  .sidebar.mobile-open{transform:translateX(0)}
-  .main-wrap{margin-left:0!important}
-  .btn-menu-toggle{display:block}
-  .form-row.cols2{grid-template-columns:1fr}
-  .stat-grid{grid-template-columns:repeat(2,1fr)}
-  .content{padding:16px}
-  .topbar{padding:0 16px}
-  .filter-bar{gap:8px}
-  .filter-group{min-width:120px}
+  .sidebar{transform:translateX(-100%)}.sidebar.mob{transform:translateX(0)}
+  .main{margin-left:0!important}.t-tog{display:block}
+  .fr.c2{grid-template-columns:1fr}.sg{grid-template-columns:repeat(2,1fr)}
+  .content{padding:14px}.topbar{padding:0 14px}.det-grid{grid-template-columns:1fr}
 }
-@media(max-width:480px){
-  .stat-grid{grid-template-columns:1fr}
-  .login-card{padding:32px 22px}
-}
-
-.color-strip{height:4px;background:linear-gradient(90deg,var(--primary),var(--accent-purple),var(--accent-cyan),var(--accent-orange),var(--accent-yellow));border-radius:4px 4px 0 0}
-.topbar-breadcrumb{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--gray400)}
-.topbar-breadcrumb span{color:var(--primary);font-weight:500}
-
-.empty-state{text-align:center;padding:48px 24px;color:var(--gray400)}
-.empty-state i{font-size:48px;margin-bottom:14px;opacity:.5}
-.empty-state p{font-size:14px}
-
-.profile-card{max-width:460px}
-
-/* ===== TRACKING STATUS ===== */
-.track-pipeline{display:flex;align-items:flex-start;gap:0;overflow-x:auto;padding:8px 0 20px;margin-bottom:4px}
-.track-step{display:flex;flex-direction:column;align-items:center;position:relative;min-width:110px;flex:1}
-.track-step:not(:last-child)::after{content:'';position:absolute;top:22px;left:calc(50% + 22px);width:calc(100% - 44px);height:3px;background:var(--gray200);z-index:0;transition:.4s}
-.track-step.done:not(:last-child)::after{background:linear-gradient(90deg,#2E7D32,#43A047)}
-.track-step.current:not(:last-child)::after{background:linear-gradient(90deg,#1565C0,var(--gray200))}
-.track-dot{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;z-index:1;position:relative;border:3px solid var(--gray200);background:#fff;transition:.3s;flex-shrink:0}
-.track-step.done .track-dot{background:#E8F5E9;border-color:#2E7D32;color:#2E7D32}
-.track-step.current .track-dot{background:#E3F2FD;border-color:#1565C0;color:#1565C0;box-shadow:0 0 0 5px rgba(21,101,192,.12)}
-.track-step.pending .track-dot{background:var(--gray50);border-color:var(--gray300);color:var(--gray400)}
-.track-step.rejected .track-dot{background:#FFEBEE;border-color:#C62828;color:#C62828}
-.track-label{font-size:11px;font-weight:600;margin-top:8px;color:var(--gray700);text-align:center;white-space:nowrap}
-.track-sub{font-size:10px;color:var(--gray400);text-align:center;margin-top:2px}
-.track-step.current .track-label{color:var(--primary)}
-.track-step.done .track-label{color:#2E7D32}
-.track-step.rejected .track-label{color:#C62828}
-
-.track-card{background:#fff;border-radius:var(--radius-lg);border:1px solid var(--gray200);box-shadow:var(--shadow-sm);margin-bottom:14px;overflow:hidden;transition:.2s}
-.track-card:hover{box-shadow:var(--shadow-md);transform:translateY(-1px)}
-.track-card-header{padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;flex-wrap:wrap}
-.track-card-header .doc-info{flex:1;min-width:0}
-.track-card-header .doc-num{font-size:12px;font-weight:700;color:var(--primary);font-family:monospace}
-.track-card-header .doc-title{font-size:13.5px;font-weight:600;color:var(--gray900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px}
-.track-card-header .doc-meta{font-size:11px;color:var(--gray400);margin-top:2px}
-.track-card-body{border-top:1px solid var(--gray100);padding:18px 20px 12px;display:none}
-.track-card-body.open{display:block}
-.status-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700}
-.sp-pending{background:#FFF8E1;color:#F57F17}
-.sp-inprogress{background:#E3F2FD;color:#1565C0}
-.sp-done{background:#E8F5E9;color:#2E7D32}
-.sp-rejected{background:#FFEBEE;color:#C62828}
-.sp-waiting{background:#EDE7F6;color:#4A2C6D}
-
-.track-filter-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:16px}
-.track-summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:20px}
-.tscard{border-radius:var(--radius-lg);padding:14px 16px;display:flex;align-items:center;gap:12px}
-.tscard.ts-blue{background:#E3F2FD;border:1px solid #BBDEFB}
-.tscard.ts-green{background:#E8F5E9;border:1px solid #C8E6C9}
-.tscard.ts-orange{background:#FFF3E0;border:1px solid #FFE0B2}
-.tscard.ts-red{background:#FFEBEE;border:1px solid #FFCDD2}
-.tscard.ts-purple{background:#EDE7F6;border:1px solid #D1C4E9}
-.tscard .ts-icon{font-size:22px;width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center}
-.tscard.ts-blue .ts-icon{background:#1565C0;color:#fff}
-.tscard.ts-green .ts-icon{background:#2E7D32;color:#fff}
-.tscard.ts-orange .ts-icon{background:#F57C00;color:#fff}
-.tscard.ts-red .ts-icon{background:#C62828;color:#fff}
-.tscard.ts-purple .ts-icon{background:#4A2C6D;color:#fff}
-.tscard .ts-val{font-size:22px;font-weight:700;color:var(--gray900);line-height:1.1}
-.tscard .ts-lbl{font-size:11px;color:var(--gray500);margin-top:2px}
-
-@media(max-width:600px){
-  .track-pipeline{gap:0}
-  .track-step{min-width:80px}
-  .track-label{font-size:10px}
-  .track-sub{display:none}
-}
+@media(max-width:480px){.sg{grid-template-columns:1fr}.lcard{padding:32px 22px}}
 </style>
 </head>
 <body>
+<div class="spin-ov" id="spinOv"><div class="spin"></div><div class="spin-tx" id="spinTx">Loading...</div></div>
 
-<!-- SPINNER -->
-<div class="spinner-overlay" id="spinnerOverlay">
-  <div class="spinner"></div>
-  <div class="spinner-text">กำลังดำเนินการ...</div>
-</div>
-
-<!-- ===== LOGIN PAGE ===== -->
-<div id="loginPage">
-  <div class="login-card">
-    <div class="login-logo">
-      <div class="logo-icon"><i class="fas fa-file-alt"></i></div>
-      <h1>FSD Dashboard</h1>
-      <p>ระบบจัดเก็บเอกสาร — Finance & Strategy Division</p>
+<!-- LOGIN -->
+<div id="LP">
+  <div class="lcard">
+    <div class="llogo">
+      <div class="lico"><i class="fas fa-plane"></i></div>
+      <h1>FSD DASHBOARD</h1><p>Finance &amp; Strategy Division — Document Portal</p>
     </div>
-    <div class="form-group">
-      <label>Username</label>
-      <div class="input-wrap">
-        <i class="fas fa-user icon"></i>
-        <input type="text" class="form-control" id="loginUser" placeholder="กรอก Username" value="admin">
-      </div>
-    </div>
-    <div class="form-group">
-      <label>Password</label>
-      <div class="input-wrap">
-        <i class="fas fa-lock icon"></i>
-        <input type="password" class="form-control" id="loginPass" placeholder="กรอก Password" value="1234">
-      </div>
-    </div>
-    <button class="btn-login" onclick="doLogin()"><i class="fas fa-sign-in-alt"></i> เข้าสู่ระบบ</button>
-    <div class="login-hint">ทดสอบ: <span>admin / 1234</span> หรือ <span>staff / 1234</span></div>
+    <div class="fg"><label>Username</label><div class="iw"><i class="fas fa-user ico"></i><input class="fc" id="lu" placeholder="Enter username" value="admin"></div></div>
+    <div class="fg"><label>Password</label><div class="iw"><i class="fas fa-lock ico"></i><input type="password" class="fc" id="lp" placeholder="Enter password" value="1234"></div></div>
+    <button class="btn-login" onclick="doLogin()"><i class="fas fa-sign-in-alt"></i> Sign In</button>
+    <div class="lhint">Demo: <b>admin / 1234</b> · <b>staff / 1234</b></div>
   </div>
 </div>
 
-<!-- ===== APP PAGE ===== -->
-<div id="appPage">
-  <!-- Sidebar -->
-  <div class="sidebar" id="sidebar">
-    <div class="color-strip"></div>
-    <div class="sidebar-header">
-      <div class="sidebar-logo">
-        <div class="s-icon"><i class="fas fa-file-alt"></i></div>
-        <span>FSD DASHBOARD</span>
-      </div>
-    </div>
-    <div class="sidebar-user">
-      <div class="user-info">
-        <div class="user-avatar" id="sidebarAvatar">A</div>
-        <div>
-          <div class="name" id="sidebarName">Administrator</div>
-          <div class="role-badge" id="sidebarRole">Admin</div>
-        </div>
-      </div>
-    </div>
-    <nav class="sidebar-nav" id="sidebarNav"></nav>
-    <div class="sidebar-footer">
-      <button class="btn-logout" onclick="doLogout()">
-        <i class="fas fa-sign-out-alt"></i> Sign Out
-      </button>
-    </div>
+<!-- APP -->
+<div id="AP">
+  <div class="sidebar" id="sb">
+    <div class="sb-strip"></div>
+    <div class="sb-hd"><div class="sb-logo"><div class="sb-icon"><i class="fas fa-plane"></i></div><div><div class="sb-nm">FSD DASHBOARD</div><div class="sb-sub">Document Portal</div></div></div></div>
+    <div class="sb-user"><div class="sb-ava" id="sbAva">A</div><div><div class="sb-un" id="sbName">Admin</div><div class="sb-role" id="sbRole">Admin</div></div></div>
+    <nav class="sb-nav" id="sbNav"></nav>
+    <div class="sb-ft"><button class="btn-lo" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i> Sign Out</button></div>
   </div>
-
-  <!-- Main -->
-  <div class="main-wrap" id="mainWrap">
+  <div class="main" id="mainW">
     <div class="topbar">
-      <button class="btn-menu-toggle" id="menuToggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
-      <div class="topbar-title" id="topbarTitle">Dashboard</div>
-      <div class="topbar-actions">
-        <div class="topbar-avatar" id="topbarAvatar">A</div>
+      <button class="t-tog" onclick="toggleSb()"><i class="fas fa-bars"></i></button>
+      <div class="t-title" id="tTitle">Dashboard</div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="font-size:12px;color:var(--g400)" id="tDate"></span>
+        <div class="t-ava" id="tAva">A</div>
       </div>
     </div>
-    <div class="content">
-      <!-- === ADMIN PAGES === -->
-      <div class="page" id="page-dashboard"></div>
-      <div class="page" id="page-users"></div>
-      <div class="page" id="page-alldocs"></div>
-      <div class="page" id="page-categories"></div>
-      <div class="page" id="page-tracking"></div>
-      <div class="page" id="page-sheet"></div>
-      <!-- === STAFF PAGES === -->
-      <div class="page" id="page-staffdash"></div>
-      <div class="page" id="page-profile"></div>
-      <div class="page" id="page-mydocs"></div>
-      <div class="page" id="page-mytracking"></div>
+    <div class="content" id="contentArea">
+      <div class="pg" id="pg-dash"></div>
+      <div class="pg" id="pg-docs"></div>
+      <div class="pg" id="pg-track"></div>
+      <div class="pg" id="pg-users"></div>
+      <div class="pg" id="pg-sdash"></div>
+      <div class="pg" id="pg-mydocs"></div>
+      <div class="pg" id="pg-mytrack"></div>
+      <div class="pg" id="pg-profile"></div>
+      <div class="pg" id="pg-customize"></div>
     </div>
   </div>
 </div>
 
-<!-- ===== MODALS ===== -->
+<!-- MODALS -->
 <!-- User Modal -->
-<div class="modal-overlay" id="modalUser">
-  <div class="modal">
-    <div class="modal-header">
-      <h3><i class="fas fa-user-cog" style="color:var(--primary)"></i> <span id="modalUserTitle">Add User</span></h3>
-      <button class="modal-close" onclick="closeModal('modalUser')"><i class="fas fa-times"></i></button>
-    </div>
-    <div class="modal-body">
-      <div class="form-row cols2">
-        <div class="form-field"><label>Username *</label><input type="text" id="fUsername" placeholder="username"></div>
-        <div class="form-field"><label>Password *</label><input type="password" id="fPassword" placeholder="password"></div>
-      </div>
-      <div class="form-row cols2">
-        <div class="form-field"><label>ชื่อ-นามสกุล *</label><input type="text" id="fFullname" placeholder="ชื่อ นามสกุล"></div>
-        <div class="form-field"><label>สังกัด/ฝ่าย *</label><input type="text" id="fDept" placeholder="ฝ่าย/แผนก"></div>
-      </div>
-      <div class="form-row">
-        <div class="form-field"><label>สิทธิ์การใช้งาน</label>
-          <select id="fRole"><option value="staff">Staff</option><option value="admin">Admin</option></select>
-        </div>
-      </div>
-    </div>
-    <div class="modal-footer">
-      <button class="btn btn-outline" onclick="closeModal('modalUser')">Cancel</button>
-      <button class="btn btn-primary" onclick="saveUser()"><i class="fas fa-save"></i> Save</button>
-    </div>
+<div class="mo" id="moUser"><div class="md">
+  <div class="mh"><h3><i class="fas fa-user-cog" style="color:var(--p)"></i><span id="moUT">Add User</span></h3><button class="mc" onclick="closeMo('moUser')"><i class="fas fa-times"></i></button></div>
+  <div class="mb">
+    <div class="fr c2"><div class="ff"><label>Username *</label><input id="fu" placeholder="username"></div><div class="ff"><label>Password *</label><input type="password" id="fp" placeholder="password"></div></div>
+    <div class="fr c2"><div class="ff"><label>Full Name *</label><input id="fn" placeholder="First Last"></div><div class="ff"><label>Department *</label><input id="fd" placeholder="Department"></div></div>
+    <div class="fr"><div class="ff"><label>Role</label><select id="frl"><option value="staff">Staff</option><option value="admin">Admin</option></select></div></div>
   </div>
-</div>
+  <div class="mf"><button class="btn btn-ol" onclick="closeMo('moUser')">Cancel</button><button class="btn btn-p" onclick="saveUser()"><i class="fas fa-save"></i> Save</button></div>
+</div></div>
 
 <!-- Doc Modal -->
-<div class="modal-overlay" id="modalDoc">
-  <div class="modal" style="max-width:640px">
-    <div class="modal-header">
-      <h3><i class="fas fa-file-plus" style="color:var(--primary)"></i> <span id="modalDocTitle">Add Document</span></h3>
-      <button class="modal-close" onclick="closeModal('modalDoc')"><i class="fas fa-times"></i></button>
+<div class="mo" id="moDoc"><div class="md" style="max-width:600px">
+  <div class="mh"><h3><i class="fas fa-file-plus" style="color:var(--p)"></i><span id="moDT">Add Document</span></h3><button class="mc" onclick="closeMo('moDoc')"><i class="fas fa-times"></i></button></div>
+  <div class="mb">
+    <div class="fr c2"><div class="ff"><label>DCAL No *</label><input id="dDcal" placeholder="DCAL-001"></div><div class="ff"><label>DCAL Date *</label><input type="date" id="dDcalD"></div></div>
+    <div class="fr c2"><div class="ff"><label>FSD No *</label><input id="dFsd" placeholder="FSD-2568-001"></div><div class="ff"><label>FSD Date *</label><input type="date" id="dFsdD"></div></div>
+    <div class="fr c2"><div class="ff"><label>Document No</label><input id="dDocN" placeholder="Doc number"></div><div class="ff"><label>Document Date</label><input type="date" id="dDocD"></div></div>
+    <div class="fr"><div class="ff"><label>Subject *</label><input id="dSubj" placeholder="Document subject / title"></div></div>
+    <div class="fr"><div class="ff"><label>Status</label>
+      <select id="dSt">
+        <option value="head">Head FSD</option>
+        <option value="pel">Pel</option>
+        <option value="ops">Ops</option>
+        <option value="air">Air</option>
+        <option value="dg">DG</option>
+        <option value="done">Completed</option>
+      </select>
+    </div></div>
+    <div class="ff" style="margin-top:4px">
+      <label>Attachments (Drag &amp; Drop)</label>
+      <div class="dz" id="dz"><div class="dzi"><i class="fas fa-cloud-upload-alt"></i></div><div class="dzt">Drag files here or click to browse</div><div class="dzs">PDF, Word, Excel, Images · Max 50MB</div></div>
+      <input type="file" id="dzIn" multiple style="display:none">
+      <div class="fl" id="fList"></div>
     </div>
-    <div class="modal-body">
-      <div class="form-row cols2">
-        <div class="form-field"><label>เลขที่ Department *</label><input type="text" id="dDeptNo" placeholder="เช่น DOC-001"></div>
-        <div class="form-field"><label>วันที่ Department *</label><input type="date" id="dDeptDate"></div>
-      </div>
-      <div class="form-row cols2">
-        <div class="form-field"><label>เลขที่ FSD *</label><input type="text" id="dFsdNo" placeholder="เช่น FSD-001"></div>
-        <div class="form-field"><label>วันที่ FSD *</label><input type="date" id="dFsdDate"></div>
-      </div>
-      <div class="form-row cols2">
-        <div class="form-field"><label>เลขที่เอกสาร</label><input type="text" id="dDocNo" placeholder="เลขที่เอกสาร"></div>
-        <div class="form-field"><label>วันที่เอกสาร</label><input type="date" id="dDocDate"></div>
-      </div>
-      <div class="form-row">
-        <div class="form-field"><label>ชื่อเรื่อง *</label><input type="text" id="dSubject" placeholder="ชื่อเรื่อง/หัวข้อ"></div>
-      </div>
-      <div class="form-row cols2">
-        <div class="form-field"><label>ประเภทเอกสาร *</label>
-          <select id="dCategory">
-            <option value="">-- เลือกประเภท --</option>
-          </select>
-        </div>
-        <div class="form-field"><label>หน่วยงาน *</label><input type="text" id="dOrg" placeholder="หน่วยงาน"></div>
-      </div>
-      <div class="form-row">
-        <div class="form-field"><label>ผู้รับผิดชอบ</label><input type="text" id="dOwner" placeholder="ชื่อผู้รับผิดชอบ"></div>
-      </div>
-      <div class="form-field" style="margin-top:4px">
-        <label>ไฟล์แนบ (Drag & Drop)</label>
-        <div class="drop-zone" id="dropZone">
-          <div class="dz-icon"><i class="fas fa-cloud-upload-alt"></i></div>
-          <div class="dz-text">ลากไฟล์มาวางที่นี่ หรือ คลิกเพื่อเลือกไฟล์</div>
-          <div class="dz-sub">รองรับทุกประเภทไฟล์ · ไฟล์ละไม่เกิน 50MB</div>
-        </div>
-        <input type="file" id="fileInput" multiple style="display:none">
-        <div class="file-list" id="fileList"></div>
-      </div>
-    </div>
-    <div class="modal-footer">
-      <button class="btn btn-outline" onclick="closeModal('modalDoc')">Cancel</button>
-      <button class="btn btn-primary" onclick="saveDoc()"><i class="fas fa-save"></i> Save Document</button>
+    <div style="margin-top:10px;font-size:12px;background:#E8F5E9;border:1px solid #A5D6A7;border-radius:var(--r);padding:10px 14px;color:#1B5E20">
+      <i class="fas fa-google-drive"></i> Files saved to Google Drive:
+      <a href="https://drive.google.com/drive/folders/1gKiaoYjIh1tJJCQavCz4209sRp3XEnII" target="_blank" style="color:var(--p);font-size:11px">Open Folder ↗</a>
     </div>
   </div>
-</div>
+  <div class="mf"><button class="btn btn-ol" onclick="closeMo('moDoc')">Cancel</button><button class="btn btn-p" onclick="saveDoc()"><i class="fas fa-save"></i> Save Document</button></div>
+</div></div>
 
-<!-- Category Modal -->
-<div class="modal-overlay" id="modalCategory">
-  <div class="modal" style="max-width:420px">
-    <div class="modal-header">
-      <h3><i class="fas fa-tags" style="color:var(--accent-orange)"></i> <span id="modalCatTitle">Add Category</span></h3>
-      <button class="modal-close" onclick="closeModal('modalCategory')"><i class="fas fa-times"></i></button>
-    </div>
-    <div class="modal-body">
-      <div class="form-field"><label>ชื่อประเภทเอกสาร *</label><input type="text" id="fCatName" placeholder="ชื่อประเภท"></div>
-      <div class="form-field" style="margin-top:14px"><label>คำอธิบาย</label><textarea id="fCatDesc" placeholder="คำอธิบายประเภทเอกสาร"></textarea></div>
-    </div>
-    <div class="modal-footer">
-      <button class="btn btn-outline" onclick="closeModal('modalCategory')">Cancel</button>
-      <button class="btn btn-primary" onclick="saveCat()"><i class="fas fa-save"></i> Save</button>
+<!-- Status Modal -->
+<div class="mo" id="moSt"><div class="md" style="max-width:400px">
+  <div class="mh"><h3><i class="fas fa-exchange-alt" style="color:var(--cy)"></i> Update Status</h3><button class="mc" onclick="closeMo('moSt')"><i class="fas fa-times"></i></button></div>
+  <div class="mb">
+    <div class="ff"><label>Status</label><select id="stSel"><option value="head">Head FSD</option><option value="pel">Pel</option><option value="ops">Ops</option><option value="air">Air</option><option value="dg">DG</option><option value="done">Completed</option></select></div>
+    <div class="ff" style="margin-top:12px"><label>Note</label><textarea id="stNote" placeholder="Notes..."></textarea></div>
+  </div>
+  <div class="mf"><button class="btn btn-ol" onclick="closeMo('moSt')">Cancel</button><button class="btn btn-c" onclick="saveStatus()"><i class="fas fa-check"></i> Update</button></div>
+</div></div>
+
+<!-- Detail Modal -->
+<div class="mo" id="moDet"><div class="md" style="max-width:720px">
+  <div class="mh"><h3><i class="fas fa-file-search" style="color:var(--p)"></i> Document Detail</h3><button class="mc" onclick="closeMo('moDet')"><i class="fas fa-times"></i></button></div>
+  <div class="mb" id="detBody"></div>
+  <div class="mf"><button class="btn btn-ol" onclick="closeMo('moDet')">Close</button><button class="btn btn-c" id="detStBtn"><i class="fas fa-exchange-alt"></i> Update Status</button></div>
+</div></div>
+
+<!-- PDF Modal -->
+<div class="mo" id="moPDF"><div class="md" style="max-width:900px">
+  <div class="mh"><h3><i class="fas fa-file-pdf" style="color:var(--rd)"></i><span id="pdfTit">Preview</span></h3><button class="mc" onclick="closeMo('moPDF')"><i class="fas fa-times"></i></button></div>
+  <div><iframe id="pdfFrame" style="width:100%;height:72vh;border:none;display:block" src="about:blank"></iframe></div>
+  <div class="mf"><button class="btn btn-ol" onclick="closeMo('moPDF')">Close</button><button class="btn btn-p" id="pdfOpenBtn"><i class="fas fa-external-link-alt"></i> Open in New Tab</button></div>
+</div></div>
+
+<!-- Add Sheet Modal -->
+<div class="mo" id="moSheet"><div class="md" style="max-width:520px">
+  <div class="mh"><h3><i class="fas fa-table" style="color:var(--gn)"></i> Add Google Sheet</h3><button class="mc" onclick="closeMo('moSheet')"><i class="fas fa-times"></i></button></div>
+  <div class="mb">
+    <div class="ff"><label>Sheet Name *</label><input id="shN" placeholder="e.g. Budget Report 2568"></div>
+    <div class="ff" style="margin-top:12px"><label>Google Sheet URL</label><input id="shU" placeholder="Paste any Google Sheets link..."></div>
+    <div class="sh-info" style="margin-top:10px">
+      <strong>Supported URLs:</strong><br>
+      • <code>docs.google.com/spreadsheets/d/ID/edit</code><br>
+      • Published CSV link from File → Share → Publish to web<br>
+      <strong>Tip:</strong> Sheet must be publicly accessible
     </div>
   </div>
-</div>
+  <div class="mf"><button class="btn btn-ol" onclick="closeMo('moSheet')">Cancel</button><button class="btn btn-g" onclick="addSheetConfirm()"><i class="fas fa-plus"></i> Add &amp; Load</button></div>
+</div></div>
+
+<!-- Customize Menu Modal -->
+<div class="mo" id="moCust"><div class="md" style="max-width:520px">
+  <div class="mh"><h3><i class="fas fa-sliders-h" style="color:var(--og)"></i> Customize Menu</h3><button class="mc" onclick="closeMo('moCust')"><i class="fas fa-times"></i></button></div>
+  <div class="mb" id="custMenuBody"></div>
+  <div class="mf"><button class="btn btn-ol" onclick="closeMo('moCust')">Cancel</button><button class="btn btn-o" onclick="saveCustMenu()"><i class="fas fa-save"></i> Save</button></div>
+</div></div>
+
+<!-- Quick Filter Docs Modal (click stat card) -->
+<div class="mo" id="moQuick"><div class="md" style="max-width:780px">
+  <div class="mh"><h3 id="quickTitle"><i class="fas fa-filter" style="color:var(--p)"></i> Documents</h3><button class="mc" onclick="closeMo('moQuick')"><i class="fas fa-times"></i></button></div>
+  <div class="mb"><div class="tw"><table><thead><tr><th>FSD No</th><th>Subject</th><th>Status</th><th>Date</th></tr></thead><tbody id="quickTb"></tbody></table></div></div>
+  <div class="mf"><button class="btn btn-ol" onclick="closeMo('moQuick')">Close</button></div>
+</div></div>
 
 <script>
-// ===========================
-// DATA STORE
-// ===========================
-let currentUser = null;
-let editingUserId = null;
-let editingDocId = null;
-let editingCatId = null;
-let selectedFiles = [];
-let chartInstance = null;
-let docFilter = {dateFrom:'',dateTo:'',category:'',search:''};
+// ═══════════════════════════════════════
+// STATUS MAP
+// ═══════════════════════════════════════
+const SM={
+  head:{label:'Head FSD',  cls:'s-head',icon:'fa-user-tie',    color:'#2E7D32'},
+  pel: {label:'Pel',       cls:'s-pel', icon:'fa-user-tag',    color:'#1565C0'},
+  ops: {label:'Ops',       cls:'s-ops', icon:'fa-cogs',        color:'#E65100'},
+  air: {label:'Air',       cls:'s-air', icon:'fa-plane',       color:'#4A148C'},
+  dg:  {label:'DG',        cls:'s-dg',  icon:'fa-stamp',       color:'#311B92'},
+  done:{label:'Completed', cls:'s-done',icon:'fa-check-circle',color:'#00695C'},
+};
+// Timeline: head → pel/ops/air (dynamic) → dg → done
+const ST_ALL=['head','pel','ops','air','dg','done'];
 
-const DB = {
-  users: [
-    {id:1,username:'admin',password:'1234',fullname:'สมชาย ผู้ดูแลระบบ',dept:'IT Department',role:'admin'},
-    {id:2,username:'staff',password:'1234',fullname:'สมหญิง เจ้าหน้าที่',dept:'Finance Division',role:'staff'},
-    {id:3,username:'staff2',password:'1234',fullname:'วิชัย รับผิดชอบ',dept:'Strategy Division',role:'staff'},
+// ═══════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════
+let CU=null,eUid=null,eDid=null,eSid=null,selFiles=[];
+let sheetPages=[],shNid=1;
+let editMode=false;
+
+// Dashboard stat cards config (customizable)
+let dashStats=[
+  {id:'total',label:'Total Documents',icon:'fa-file-alt',color:'b',filter:null},
+  {id:'pel',label:'Pel',icon:'fa-user-tag',color:'c',filter:'pel'},
+  {id:'ops',label:'Ops',icon:'fa-cogs',color:'o',filter:'ops'},
+  {id:'air',label:'Air',icon:'fa-plane',color:'p',filter:'air'},
+  {id:'done',label:'Completed',icon:'fa-check-circle',color:'g',filter:'done'},
+  {id:'users',label:'Total Users',icon:'fa-users',color:'y',filter:'users'},
+];
+
+// Menu items config (customizable)
+let adminMenuItems=[
+  {id:'dash',label:'Dashboard',icon:'fa-tachometer-alt',page:true},
+  {id:'docs',label:'All Documents',icon:'fa-file-alt',page:true},
+  {id:'track',label:'Document Tracking',icon:'fa-route',page:true},
+  {id:'users',label:'User Management',icon:'fa-users-cog',page:true},
+];
+
+const DB={
+  users:[
+    {id:1,u:'admin',p:'1234',name:'John Admin',dept:'IT Department',role:'admin'},
+    {id:2,u:'staff',p:'1234',name:'Jane Staff',dept:'Finance Division',role:'staff'},
+    {id:3,u:'staff2',p:'1234',name:'Michael Ops',dept:'Strategy Division',role:'staff'},
   ],
-  categories: [
-    {id:1,name:'หนังสือราชการ',desc:'เอกสารราชการทั่วไป'},
-    {id:2,name:'รายงานการประชุม',desc:'รายงานการประชุมต่างๆ'},
-    {id:3,name:'สัญญา/MOU',desc:'สัญญาและบันทึกข้อตกลง'},
-    {id:4,name:'งบประมาณ',desc:'เอกสารการเงินและงบประมาณ'},
-    {id:5,name:'แผนงาน',desc:'แผนการดำเนินงาน'},
-    {id:6,name:'คำสั่ง',desc:'คำสั่งและประกาศ'},
+  docs:[
+    {id:1,dcalNo:'DCAL-001',dcalDate:'2025-01-10',fsdNo:'FSD-2568-001',fsdDate:'2025-01-12',docNo:'DOC/001',docDate:'2025-01-08',subject:'IT System Development Budget Approval',status:'done',statusNote:'Approved',files:[{name:'IT_Budget.pdf',type:'pdf',url:'https://www.w3.org/WAI/WCAG21/Techniques/pdf/PDF2.pdf'}],uid:1,fiscal:'2568'},
+    {id:2,dcalNo:'DCAL-002',dcalDate:'2025-01-15',fsdNo:'FSD-2568-002',fsdDate:'2025-01-17',docNo:'DOC/002',docDate:'2025-01-14',subject:'Management Committee Meeting Report No. 1/2568',status:'pel',statusNote:'',files:[{name:'Meeting.pdf',type:'pdf',url:'https://www.w3.org/WAI/WCAG21/Techniques/pdf/PDF2.pdf'}],uid:2,fiscal:'2568'},
+    {id:3,dcalNo:'DCAL-003',dcalDate:'2025-02-05',fsdNo:'FSD-2568-003',fsdDate:'2025-02-07',docNo:'DOC/003',docDate:'2025-02-03',subject:'MOU Academic Cooperation Agreement',status:'dg',statusNote:'Waiting for DG',files:[{name:'MOU.pdf',type:'pdf',url:'https://www.w3.org/WAI/WCAG21/Techniques/pdf/PDF2.pdf'}],uid:3,fiscal:'2568'},
+    {id:4,dcalNo:'DCAL-004',dcalDate:'2025-02-20',fsdNo:'FSD-2568-004',fsdDate:'2025-02-22',docNo:'DOC/004',docDate:'2025-02-18',subject:'Digital Taskforce Appointment Order',status:'head',statusNote:'Pending review',files:[{name:'Order.pdf',type:'pdf',url:'https://www.w3.org/WAI/WCAG21/Techniques/pdf/PDF2.pdf'}],uid:1,fiscal:'2568'},
+    {id:5,dcalNo:'DCAL-005',dcalDate:'2025-03-10',fsdNo:'FSD-2568-005',fsdDate:'2025-03-12',docNo:'DOC/005',docDate:'2025-03-08',subject:'Strategic Development Plan 2568-2572',status:'ops',statusNote:'',files:[{name:'Plan.pdf',type:'pdf',url:'https://www.w3.org/WAI/WCAG21/Techniques/pdf/PDF2.pdf'}],uid:2,fiscal:'2568'},
   ],
-  documents: [
-    {id:1,deptNo:'DOC-001',deptDate:'2025-01-10',fsdNo:'FSD-2568-001',fsdDate:'2025-01-12',docNo:'ศธ.1234/001',docDate:'2025-01-08',subject:'ขออนุมัติงบประมาณโครงการพัฒนาระบบ IT',category:'งบประมาณ',org:'ฝ่ายไอที',owner:'สมชาย ผู้ดูแลระบบ',files:['งบประมาณ_IT.pdf'],ownerId:1,fiscal:'2568'},
-    {id:2,deptNo:'DOC-002',deptDate:'2025-01-15',fsdNo:'FSD-2568-002',fsdDate:'2025-01-17',docNo:'ศธ.1234/002',docDate:'2025-01-14',subject:'รายงานการประชุมคณะกรรมการบริหาร ครั้งที่ 1/2568',category:'รายงานการประชุม',org:'สำนักงานผู้บริหาร',owner:'สมหญิง เจ้าหน้าที่',files:['ประชุม_คณะกรรมการ.pdf','เอกสารประกอบ.docx'],ownerId:2,fiscal:'2568'},
-    {id:3,deptNo:'DOC-003',deptDate:'2025-02-05',fsdNo:'FSD-2568-003',fsdDate:'2025-02-07',docNo:'ศธ.1234/003',docDate:'2025-02-03',subject:'MOU ความร่วมมือทางวิชาการกับมหาวิทยาลัยเทคโนโลยี',category:'สัญญา/MOU',org:'ฝ่ายวิชาการ',owner:'วิชัย รับผิดชอบ',files:['MOU_มหาวิทยาลัย.pdf'],ownerId:3,fiscal:'2568'},
-    {id:4,deptNo:'DOC-004',deptDate:'2025-02-20',fsdNo:'FSD-2568-004',fsdDate:'2025-02-22',docNo:'ศธ.1234/004',docDate:'2025-02-18',subject:'คำสั่งแต่งตั้งคณะทำงานด้านดิจิทัล',category:'คำสั่ง',org:'สำนักงานผู้บริหาร',owner:'สมชาย ผู้ดูแลระบบ',files:['คำสั่งแต่งตั้ง.pdf'],ownerId:1,fiscal:'2568'},
-    {id:5,deptNo:'DOC-005',deptDate:'2025-03-10',fsdNo:'FSD-2568-005',fsdDate:'2025-03-12',docNo:'ศธ.1234/005',docDate:'2025-03-08',subject:'แผนยุทธศาสตร์การพัฒนาองค์กร ปี 2568-2572',category:'แผนงาน',org:'ฝ่ายนโยบาย',owner:'สมหญิง เจ้าหน้าที่',files:['แผนยุทธศาสตร์.pdf','สรุปผล.xlsx'],ownerId:2,fiscal:'2568'},
-  ],
-  nextId: {user:4, doc:6, cat:7, track:6},
-  sheetUrl: '',
-  sheetData: [],
-  tracking: [
-    {id:1,docId:1,fsdNo:'FSD-2568-001',subject:'ขออนุมัติงบประมาณโครงการพัฒนาระบบ IT',ownerId:1,owner:'สมชาย ผู้ดูแลระบบ',org:'ฝ่ายไอที',currentStep:4,overallStatus:'done',note:'อนุมัติแล้ว รอเบิกจ่าย',updatedDate:'2025-01-20',
-      steps:[
-        {key:'submit',label:'ยื่นเอกสาร',icon:'fa-paper-plane',status:'done',date:'2025-01-12',by:'สมชาย ผู้ดูแลระบบ',note:'ส่งเข้าระบบ FSD'},
-        {key:'review',label:'ตรวจสอบ',icon:'fa-search',status:'done',date:'2025-01-14',by:'เจ้าหน้าที่ FSD',note:'เอกสารครบถ้วน'},
-        {key:'approve1',label:'อนุมัติชั้นต้น',icon:'fa-user-check',status:'done',date:'2025-01-16',by:'ผู้อำนวยการ',note:''},
-        {key:'approve2',label:'อนุมัติขั้นสุดท้าย',icon:'fa-stamp',status:'done',date:'2025-01-18',by:'รองผู้บริหาร',note:'อนุมัติงบ 500,000 บาท'},
-        {key:'complete',label:'เสร็จสิ้น',icon:'fa-check-circle',status:'done',date:'2025-01-20',by:'ระบบ',note:'ดำเนินการแล้ว'},
-      ]},
-    {id:2,docId:2,fsdNo:'FSD-2568-002',subject:'รายงานการประชุมคณะกรรมการบริหาร ครั้งที่ 1/2568',ownerId:2,owner:'สมหญิง เจ้าหน้าที่',org:'สำนักงานผู้บริหาร',currentStep:2,overallStatus:'inprogress',note:'อยู่ระหว่างรออนุมัติชั้นต้น',updatedDate:'2025-01-22',
-      steps:[
-        {key:'submit',label:'ยื่นเอกสาร',icon:'fa-paper-plane',status:'done',date:'2025-01-17',by:'สมหญิง เจ้าหน้าที่',note:''},
-        {key:'review',label:'ตรวจสอบ',icon:'fa-search',status:'done',date:'2025-01-19',by:'เจ้าหน้าที่ FSD',note:'เอกสารครบถ้วน'},
-        {key:'approve1',label:'อนุมัติชั้นต้น',icon:'fa-user-check',status:'current',date:'',by:'',note:'รออนุมัติ'},
-        {key:'approve2',label:'อนุมัติขั้นสุดท้าย',icon:'fa-stamp',status:'pending',date:'',by:'',note:''},
-        {key:'complete',label:'เสร็จสิ้น',icon:'fa-check-circle',status:'pending',date:'',by:'',note:''},
-      ]},
-    {id:3,docId:3,fsdNo:'FSD-2568-003',subject:'MOU ความร่วมมือทางวิชาการกับมหาวิทยาลัยเทคโนโลยี',ownerId:3,owner:'วิชัย รับผิดชอบ',org:'ฝ่ายวิชาการ',currentStep:1,overallStatus:'inprogress',note:'อยู่ระหว่างตรวจสอบเอกสาร',updatedDate:'2025-02-09',
-      steps:[
-        {key:'submit',label:'ยื่นเอกสาร',icon:'fa-paper-plane',status:'done',date:'2025-02-07',by:'วิชัย รับผิดชอบ',note:''},
-        {key:'review',label:'ตรวจสอบ',icon:'fa-search',status:'current',date:'',by:'เจ้าหน้าที่ FSD',note:'รอตรวจสอบความถูกต้อง'},
-        {key:'approve1',label:'อนุมัติชั้นต้น',icon:'fa-user-check',status:'pending',date:'',by:'',note:''},
-        {key:'approve2',label:'อนุมัติขั้นสุดท้าย',icon:'fa-stamp',status:'pending',date:'',by:'',note:''},
-        {key:'complete',label:'เสร็จสิ้น',icon:'fa-check-circle',status:'pending',date:'',by:'',note:''},
-      ]},
-    {id:4,docId:4,fsdNo:'FSD-2568-004',subject:'คำสั่งแต่งตั้งคณะทำงานด้านดิจิทัล',ownerId:1,owner:'สมชาย ผู้ดูแลระบบ',org:'สำนักงานผู้บริหาร',currentStep:1,overallStatus:'rejected',note:'เอกสารไม่ครบ ต้องแก้ไขและยื่นใหม่',updatedDate:'2025-02-25',
-      steps:[
-        {key:'submit',label:'ยื่นเอกสาร',icon:'fa-paper-plane',status:'done',date:'2025-02-22',by:'สมชาย ผู้ดูแลระบบ',note:''},
-        {key:'review',label:'ตรวจสอบ',icon:'fa-search',status:'rejected',date:'2025-02-25',by:'เจ้าหน้าที่ FSD',note:'เอกสารประกอบไม่ครบตามระเบียบ'},
-        {key:'approve1',label:'อนุมัติชั้นต้น',icon:'fa-user-check',status:'pending',date:'',by:'',note:''},
-        {key:'approve2',label:'อนุมัติขั้นสุดท้าย',icon:'fa-stamp',status:'pending',date:'',by:'',note:''},
-        {key:'complete',label:'เสร็จสิ้น',icon:'fa-check-circle',status:'pending',date:'',by:'',note:''},
-      ]},
-    {id:5,docId:5,fsdNo:'FSD-2568-005',subject:'แผนยุทธศาสตร์การพัฒนาองค์กร ปี 2568-2572',ownerId:2,owner:'สมหญิง เจ้าหน้าที่',org:'ฝ่ายนโยบาย',currentStep:3,overallStatus:'waiting',note:'รอผู้บริหารระดับสูงลงนาม',updatedDate:'2025-03-18',
-      steps:[
-        {key:'submit',label:'ยื่นเอกสาร',icon:'fa-paper-plane',status:'done',date:'2025-03-12',by:'สมหญิง เจ้าหน้าที่',note:''},
-        {key:'review',label:'ตรวจสอบ',icon:'fa-search',status:'done',date:'2025-03-14',by:'เจ้าหน้าที่ FSD',note:'ผ่านการตรวจสอบ'},
-        {key:'approve1',label:'อนุมัติชั้นต้น',icon:'fa-user-check',status:'done',date:'2025-03-16',by:'ผู้อำนวยการ',note:''},
-        {key:'approve2',label:'อนุมัติขั้นสุดท้าย',icon:'fa-stamp',status:'current',date:'',by:'',note:'รอผู้บริหารลงนาม'},
-        {key:'complete',label:'เสร็จสิ้น',icon:'fa-check-circle',status:'pending',date:'',by:'',note:''},
-      ]},
-  ],
+  nid:{u:4,d:6},
 };
 
-// ===========================
+// Spreadsheet pages
+let ssPages=[{id:1,name:'Sheet 1',data:initSSData(20,10)}];
+let ssNid=2,activeSsPage=1;
+function initSSData(rows,cols){const d=[];for(let r=0;r<rows;r++){d.push(Array(cols).fill(''));}return d;}
+
+// ═══════════════════════════════════════
 // AUTH
-// ===========================
+// ═══════════════════════════════════════
 function doLogin(){
-  const u = document.getElementById('loginUser').value.trim();
-  const p = document.getElementById('loginPass').value.trim();
-  const user = DB.users.find(x=>x.username===u && x.password===p);
-  if(!user){
-    Swal.fire({icon:'error',title:'เข้าสู่ระบบไม่สำเร็จ',text:'Username หรือ Password ไม่ถูกต้อง',confirmButtonColor:'var(--primary)'});
-    return;
-  }
-  currentUser = user;
-  showApp();
+  const u=document.getElementById('lu').value.trim(),p=document.getElementById('lp').value.trim();
+  const usr=DB.users.find(x=>x.u===u&&x.p===p);
+  if(!usr){Swal.fire({icon:'error',title:'Login Failed',text:'Invalid username or password',confirmButtonColor:'var(--p)'});return;}
+  CU=usr;showApp();
 }
-document.getElementById('loginPass').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
+document.getElementById('lp').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+function doLogout(){Swal.fire({title:'Sign Out?',icon:'question',showCancelButton:true,confirmButtonText:'Sign Out',cancelButtonText:'Cancel',confirmButtonColor:'var(--rd)'}).then(r=>{if(r.isConfirmed){CU=null;document.getElementById('LP').style.display='flex';document.getElementById('AP').style.display='none';}});}
 
-function doLogout(){
-  Swal.fire({title:'Sign Out?',text:'ต้องการออกจากระบบ?',icon:'question',showCancelButton:true,confirmButtonText:'Sign Out',cancelButtonText:'Cancel',confirmButtonColor:'var(--accent-red)'})
-  .then(r=>{if(r.isConfirmed){currentUser=null;document.getElementById('loginPage').style.display='flex';document.getElementById('appPage').style.display='none';}});
-}
-
-// ===========================
-// APP INIT
-// ===========================
+// ═══════════════════════════════════════
+// APP
+// ═══════════════════════════════════════
 function showApp(){
-  document.getElementById('loginPage').style.display='none';
-  document.getElementById('appPage').style.display='block';
-  const a = currentUser.fullname.split(' ');
-  const initials = (a[0]?.[0]||'')+(a[1]?.[0]||'');
-  document.getElementById('sidebarAvatar').textContent = initials||currentUser.username[0].toUpperCase();
-  document.getElementById('topbarAvatar').textContent = initials||currentUser.username[0].toUpperCase();
-  document.getElementById('sidebarName').textContent = currentUser.fullname;
-  document.getElementById('sidebarRole').textContent = currentUser.role==='admin'?'Admin':'Staff';
-  buildNav();
-  if(currentUser.role==='admin') navigateTo('dashboard');
-  else navigateTo('staffdash');
+  document.getElementById('LP').style.display='none';document.getElementById('AP').style.display='block';
+  const ini=initials(CU.name);
+  document.getElementById('sbAva').textContent=ini;document.getElementById('tAva').textContent=ini;
+  document.getElementById('sbName').textContent=CU.name;document.getElementById('sbRole').textContent=CU.role==='admin'?'Admin':'Staff';
+  document.getElementById('tDate').textContent=new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+  buildNav();goPage(CU.role==='admin'?'dash':'sdash');
 }
+function initials(n){const a=(n||'').split(' ');return((a[0]?.[0]||'')+(a[1]?.[0]||'')).toUpperCase()||'?';}
+
+// ═══════════════════════════════════════
+// NAV
+// ═══════════════════════════════════════
+const TITLES={dash:'Dashboard',docs:'All Documents',track:'Document Tracking',users:'User Management',sdash:'Dashboard',mydocs:'My Documents',mytrack:'Track My Docs',profile:'Edit Profile',customize:'Customize'};
 
 function buildNav(){
-  const nav = document.getElementById('sidebarNav');
-  nav.innerHTML='';
-  if(currentUser.role==='admin'){
-    nav.innerHTML=`
-    <div class="nav-section">Overview</div>
-    <button class="nav-item" onclick="navigateTo('dashboard')"><span class="nav-icon"><i class="fas fa-tachometer-alt"></i></span>Dashboard</button>
-    <div class="nav-section">Management</div>
-    <button class="nav-item" onclick="navigateTo('alldocs')"><span class="nav-icon"><i class="fas fa-file-alt"></i></span>All Documents</button>
-    <button class="nav-item" onclick="navigateTo('tracking')"><span class="nav-icon"><i class="fas fa-route"></i></span>Document Tracking</button>
-    <button class="nav-item" onclick="navigateTo('categories')"><span class="nav-icon"><i class="fas fa-tags"></i></span>Document Categories</button>
-    <button class="nav-item" onclick="navigateTo('users')"><span class="nav-icon"><i class="fas fa-users-cog"></i></span>User Management</button>
-    <div class="nav-section">Tools</div>
-    <button class="nav-item" onclick="navigateTo('sheet')"><span class="nav-icon"><i class="fas fa-table"></i></span>Google Sheet Viewer</button>`;
+  const n=document.getElementById('sbNav');let html='';
+  if(CU.role==='admin'){
+    html=`<div class="ns">Overview</div>`;
+    adminMenuItems.filter(m=>m.visible!==false).forEach(m=>{
+      html+=`<button class="ni" id="ni-${m.id}" onclick="goPage('${m.id}')"><span class="nic"><i class="fas ${m.icon}"></i></span>${m.label}</button>`;
+    });
+    html+=`<div class="ns">Google Sheets</div>
+    <button class="ni" onclick="openMo('moSheet')" style="color:rgba(255,255,255,.9)"><span class="nic"><i class="fas fa-plus-circle" style="color:#43A047"></i></span>Add Google Sheet</button>`;
+    sheetPages.forEach(s=>{
+      html+=`<button class="ni" id="sni-${s.id}" onclick="goSheetPage(${s.id})"><span class="nic"><i class="fas fa-table" style="color:#FBC02D"></i></span><span style="flex:1;overflow:hidden;text-overflow:ellipsis;max-width:140px">${s.name}</span><button onclick="event.stopPropagation();rmSheet(${s.id})" style="background:none;border:none;color:rgba(255,255,255,.35);cursor:pointer;font-size:11px;padding:2px 5px" title="Remove"><i class="fas fa-times"></i></button></button>`;
+    });
+    html+=`<div class="ns">Spreadsheet</div>
+    <button class="ni" id="ni-ss" onclick="goPage('ss')"><span class="nic"><i class="fas fa-th"></i></span>Spreadsheet</button>`;
+    html+=`<div class="ns">Settings</div>
+    <button class="ni" id="ni-customize" onclick="goPage('customize')"><span class="nic"><i class="fas fa-sliders-h"></i></span>Customize</button>`;
   } else {
-    nav.innerHTML=`
-    <div class="nav-section">Overview</div>
-    <button class="nav-item" onclick="navigateTo('staffdash')"><span class="nav-icon"><i class="fas fa-home"></i></span>Dashboard</button>
-    <div class="nav-section">My Work</div>
-    <button class="nav-item" onclick="navigateTo('mydocs')"><span class="nav-icon"><i class="fas fa-folder-open"></i></span>My Documents</button>
-    <button class="nav-item" onclick="navigateTo('mytracking')"><span class="nav-icon"><i class="fas fa-search-location"></i></span>Track My Documents</button>
-    <div class="nav-section">Account</div>
-    <button class="nav-item" onclick="navigateTo('profile')"><span class="nav-icon"><i class="fas fa-user-edit"></i></span>Edit Profile</button>`;
+    html=`<div class="ns">Overview</div>
+    <button class="ni" id="ni-sdash" onclick="goPage('sdash')"><span class="nic"><i class="fas fa-home"></i></span>Dashboard</button>
+    <div class="ns">My Work</div>
+    <button class="ni" id="ni-mydocs" onclick="goPage('mydocs')"><span class="nic"><i class="fas fa-folder-open"></i></span>My Documents</button>
+    <button class="ni" id="ni-mytrack" onclick="goPage('mytrack')"><span class="nic"><i class="fas fa-search-location"></i></span>Track My Docs</button>
+    <div class="ns">Account</div>
+    <button class="ni" id="ni-profile" onclick="goPage('profile')"><span class="nic"><i class="fas fa-user-edit"></i></span>Edit Profile</button>`;
   }
+  n.innerHTML=html;
 }
 
-function navigateTo(page){
-  document.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('active'));
-  document.querySelectorAll('.page').forEach(p=>{p.classList.remove('active');p.innerHTML='';});
-  // highlight nav
-  document.querySelectorAll('.nav-item').forEach(i=>{
-    if(i.getAttribute('onclick')&&i.getAttribute('onclick').includes(`'${page}'`)) i.classList.add('active');
-  });
-  const pageTitles={dashboard:'Dashboard',users:'User Management',alldocs:'All Documents',categories:'Document Categories',tracking:'Document Tracking',sheet:'Google Sheet Viewer',staffdash:'Dashboard',profile:'Edit Profile',mydocs:'My Documents',mytracking:'Track My Documents'};
-  document.getElementById('topbarTitle').textContent = pageTitles[page]||page;
-  const el = document.getElementById('page-'+page);
-  if(el){el.classList.add('active');renderPage(page,el);}
-  // close mobile sidebar
-  if(window.innerWidth<=768) document.getElementById('sidebar').classList.remove('mobile-open');
+function goPage(p){
+  document.querySelectorAll('.ni').forEach(i=>i.classList.remove('active'));
+  document.querySelectorAll('.pg').forEach(x=>{x.classList.remove('active');x.innerHTML='';});
+  document.querySelectorAll('[id^="shpg-"]').forEach(x=>{x.classList.remove('active');x.innerHTML='';});
+  const ni=document.getElementById('ni-'+p);if(ni)ni.classList.add('active');
+  document.getElementById('tTitle').textContent=TITLES[p]||p;
+  if(p==='ss'){goSSPage();return;}
+  const el=document.getElementById('pg-'+p);
+  if(el){el.classList.add('active');renderPage(p,el);}
+  if(window.innerWidth<=768)closeMobSb();
+}
+function renderPage(p,el){
+  const R={dash:renderDash,docs:renderDocs,track:(e)=>renderTrack(e,'all'),users:renderUsers,sdash:renderSDash,mydocs:renderMyDocs,mytrack:(e)=>renderTrack(e,'all',true),profile:renderProfile,customize:renderCustomize};
+  if(R[p])R[p](el);
+}
+function goSheetPage(id){
+  document.querySelectorAll('.ni').forEach(i=>i.classList.remove('active'));
+  document.querySelectorAll('.pg').forEach(x=>{x.classList.remove('active');x.innerHTML='';});
+  document.querySelectorAll('[id^="shpg-"]').forEach(x=>{x.classList.remove('active');x.innerHTML='';});
+  const ni=document.getElementById('sni-'+id);if(ni)ni.classList.add('active');
+  const s=sheetPages.find(x=>x.id===id);if(!s)return;
+  document.getElementById('tTitle').textContent='📊 '+s.name;
+  let el=document.getElementById('shpg-'+id);
+  if(!el){el=document.createElement('div');el.className='pg';el.id='shpg-'+id;document.getElementById('contentArea').appendChild(el);}
+  el.classList.add('active');renderSheetPage(s,el);
+  if(window.innerWidth<=768)closeMobSb();
 }
 
-function renderPage(page, el){
-  switch(page){
-    case 'dashboard': renderDashboard(el);break;
-    case 'users': renderUsers(el);break;
-    case 'alldocs': renderAllDocs(el);break;
-    case 'categories': renderCategories(el);break;
-    case 'tracking': renderTracking(el, false);break;
-    case 'sheet': renderSheet(el);break;
-    case 'staffdash': renderStaffDash(el);break;
-    case 'profile': renderProfile(el);break;
-    case 'mydocs': renderMyDocs(el);break;
-    case 'mytracking': renderTracking(el, true);break;
+// ═══════════════════════════════════════
+// DASHBOARD
+// ═══════════════════════════════════════
+function renderDash(el){
+  const bySt={};ST_ALL.forEach(k=>{bySt[k]=0;});DB.docs.forEach(d=>{bySt[d.status]=(bySt[d.status]||0)+1;});
+  // Fiscal years for chart (converted from BE to CE)
+  const fyMap={};DB.docs.forEach(d=>{const be=d.fiscal||'2568';fyMap[be]=(fyMap[be]||0)+1;});
+
+  // Build stat cards
+  function getStatVal(s){
+    if(s.filter===null)return DB.docs.length;
+    if(s.filter==='users')return DB.users.length;
+    return bySt[s.filter]||0;
   }
-}
+  const colorMap={b:'sci b',p:'sci p',o:'sci o',c:'sci c',g:'sci g',r:'sci r',y:'sci y',t:'sci t'};
 
-// ===========================
-// DASHBOARD (ADMIN)
-// ===========================
-function renderDashboard(el){
-  const totalDocs = DB.documents.length;
-  const totalCats = DB.categories.length;
-  const totalUsers = DB.users.length;
-  const fiscalMap = {};
-  DB.documents.forEach(d=>{fiscalMap[d.fiscal]=(fiscalMap[d.fiscal]||0)+1});
-  const fiscal2568 = fiscalMap['2568']||0;
-  
-  // category count
-  const catCount = {};
-  DB.categories.forEach(c=>{catCount[c.name]=0});
-  DB.documents.forEach(d=>{if(catCount[d.category]!==undefined)catCount[d.category]++;else catCount[d.category]=(catCount[d.category]||0)+1});
+  const cardsHtml=dashStats.map(s=>{
+    const v=getStatVal(s);
+    const ft=s.filter===null?'all':s.filter;
+    return`<div class="sc" onclick="showQuickFilter('${ft}','${s.label}')">
+      <div class="${colorMap[s.color]||'sci b'}"><i class="fas ${s.icon}"></i></div>
+      <div><div class="sc-v">${v}</div><div class="sc-l">${s.label}</div></div>
+    </div>`;
+  }).join('');
 
   el.innerHTML=`
-  <div class="stat-grid">
-    <div class="stat-card"><div class="stat-icon blue"><i class="fas fa-file-alt"></i></div><div class="stat-info"><div class="value">${totalDocs}</div><div class="label">Total Documents</div></div></div>
-    <div class="stat-card"><div class="stat-icon purple"><i class="fas fa-tags"></i></div><div class="stat-info"><div class="value">${totalCats}</div><div class="label">Document Categories</div></div></div>
-    <div class="stat-card"><div class="stat-icon orange"><i class="fas fa-users"></i></div><div class="stat-info"><div class="value">${totalUsers}</div><div class="label">Total Users</div></div></div>
-    <div class="stat-card"><div class="stat-icon cyan"><i class="fas fa-calendar-alt"></i></div><div class="stat-info"><div class="value">${fiscal2568}</div><div class="label">FY 2568 Documents</div></div></div>
+  <div class="sg">${cardsHtml}</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:22px" id="dGrid">
+    <div class="card"><div class="ch"><h3><i class="fas fa-chart-pie" style="color:var(--pu)"></i> Status Distribution</h3></div>
+    <div class="cb"><div class="cw"><canvas id="dnut"></canvas></div></div></div>
+    <div class="card"><div class="ch">
+      <h3><i class="fas fa-calendar-alt" style="color:var(--p)"></i> Documents by Thai Year (คศ/พศ)</h3>
+    </div>
+    <div class="cb"><div class="cw"><canvas id="fyBar"></canvas></div></div></div>
   </div>
-  <div class="section-card">
-    <div class="section-header"><h3><i class="fas fa-chart-bar" style="color:var(--primary)"></i> Documents by Category</h3></div>
-    <div class="section-body"><div class="chart-wrap"><canvas id="barChart"></canvas></div></div>
-  </div>
-  <div class="section-card">
-    <div class="section-header"><h3><i class="fas fa-clock" style="color:var(--accent-orange)"></i> Recent Documents</h3></div>
-    <div class="section-body">
-      <div class="table-wrap"><table>
-        <thead><tr><th>เลขที่ FSD</th><th>ชื่อเรื่อง</th><th>ประเภท</th><th>หน่วยงาน</th><th>วันที่</th></tr></thead>
-        <tbody>${DB.documents.slice(-5).reverse().map(d=>`
-          <tr><td><code>${d.fsdNo}</code></td><td>${d.subject}</td><td><span class="badge badge-blue">${d.category}</span></td><td>${d.org}</td><td>${d.fsdDate}</td></tr>`).join('')}
-        </tbody>
-      </table></div>
-    </div>
-  </div>`;
+  <div class="card"><div class="ch"><h3><i class="fas fa-clock" style="color:var(--og)"></i> Recent Documents</h3></div>
+  <div class="cb"><div class="tw"><table>
+    <thead><tr><th>FSD No</th><th>Subject</th><th>Status</th><th>Date</th><th>Files</th></tr></thead>
+    <tbody>${[...DB.docs].reverse().slice(0,5).map(d=>`<tr>
+      <td><code style="font-size:11px">${d.fsdNo}</code></td>
+      <td class="tdl" onclick="openDet(${d.id})" style="max-width:220px">${d.subject}</td>
+      <td>${sbadge(d.status)}</td><td style="white-space:nowrap">${d.fsdDate}</td>
+      <td><div style="display:flex;gap:3px">${d.files.map(f=>`<span onclick="viewFile('${f.name}','${encodeURIComponent(f.url||'')}','${f.type||''}')" style="cursor:pointer">${ficon(f.type)}</span>`).join('')}</div></td>
+    </tr>`).join('')}</tbody>
+  </table></div></div></div>`;
 
-  // Draw chart
+  const stClr={head:'#2E7D32',pel:'#1565C0',ops:'#F57C00',air:'#7B1FA2',dg:'#311B92',done:'#00695C'};
   setTimeout(()=>{
-    const ctx = document.getElementById('barChart');
-    if(!ctx) return;
-    const colors=['#1565C0','#4A2C6D','#F57C00','#D32F2F','#0288D1','#2E7D32','#FBC02D','#E91E63'];
-    new Chart(ctx,{type:'bar',data:{
-      labels:Object.keys(catCount),
-      datasets:[{label:'จำนวนเอกสาร',data:Object.values(catCount),backgroundColor:Object.keys(catCount).map((_,i)=>colors[i%colors.length]+'CC'),borderColor:Object.keys(catCount).map((_,i)=>colors[i%colors.length]),borderWidth:2,borderRadius:6}]
-    },options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{title:i=>`ประเภท: ${i[0].label}`}}},scales:{y:{beginAtZero:true,ticks:{stepSize:1,font:{family:'Kanit'}}},x:{ticks:{font:{family:'Kanit',size:11}}}}}});
-  },100);
-}
-
-// ===========================
-// USERS
-// ===========================
-function renderUsers(el){
-  el.innerHTML=`
-  <div class="section-card">
-    <div class="section-header">
-      <h3><i class="fas fa-users" style="color:var(--primary)"></i> User Management</h3>
-      <button class="btn btn-primary btn-sm" onclick="openAddUser()"><i class="fas fa-plus"></i> Add User</button>
-    </div>
-    <div class="section-body">
-      <div class="table-wrap"><table>
-        <thead><tr><th>#</th><th>Username</th><th>ชื่อ-นามสกุล</th><th>สังกัด/ฝ่าย</th><th>สิทธิ์</th><th>จัดการ</th></tr></thead>
-        <tbody id="userTableBody"></tbody>
-      </table></div>
-    </div>
-  </div>`;
-  refreshUserTable();
-}
-
-function refreshUserTable(){
-  const tbody = document.getElementById('userTableBody');
-  if(!tbody) return;
-  tbody.innerHTML = DB.users.map((u,i)=>`
-    <tr>
-      <td>${i+1}</td>
-      <td><strong>${u.username}</strong></td>
-      <td>${u.fullname}</td>
-      <td>${u.dept}</td>
-      <td><span class="badge ${u.role==='admin'?'badge-purple':'badge-cyan'}">${u.role==='admin'?'<i class="fas fa-shield-alt"></i> Admin':'<i class="fas fa-user"></i> Staff'}</span></td>
-      <td style="display:flex;gap:6px">
-        <button class="btn btn-outline btn-sm btn-icon" onclick="openEditUser(${u.id})" title="Edit"><i class="fas fa-edit"></i></button>
-        <button class="btn btn-danger btn-sm btn-icon" onclick="deleteUser(${u.id})" title="Delete"><i class="fas fa-trash"></i></button>
-      </td>
-    </tr>`).join('');
-}
-
-function openAddUser(){editingUserId=null;document.getElementById('modalUserTitle').textContent='Add User';['fUsername','fPassword','fFullname','fDept'].forEach(id=>document.getElementById(id).value='');document.getElementById('fRole').value='staff';openModal('modalUser');}
-function openEditUser(id){
-  const u=DB.users.find(x=>x.id===id);if(!u)return;
-  editingUserId=id;document.getElementById('modalUserTitle').textContent='Edit User';
-  document.getElementById('fUsername').value=u.username;document.getElementById('fPassword').value=u.password;
-  document.getElementById('fFullname').value=u.fullname;document.getElementById('fDept').value=u.dept;
-  document.getElementById('fRole').value=u.role;openModal('modalUser');
-}
-function saveUser(){
-  const username=document.getElementById('fUsername').value.trim();
-  const password=document.getElementById('fPassword').value.trim();
-  const fullname=document.getElementById('fFullname').value.trim();
-  const dept=document.getElementById('fDept').value.trim();
-  const role=document.getElementById('fRole').value;
-  if(!username||!password||!fullname||!dept){Swal.fire({icon:'warning',title:'กรุณากรอกข้อมูลให้ครบ',confirmButtonColor:'var(--primary)'});return;}
-  showSpinner();
-  setTimeout(()=>{
-    if(editingUserId){
-      const u=DB.users.find(x=>x.id===editingUserId);
-      if(u){Object.assign(u,{username,password,fullname,dept,role});}
-    } else {
-      DB.users.push({id:DB.nextId.user++,username,password,fullname,dept,role});
+    // Donut
+    const dc=document.getElementById('dnut');
+    if(dc)new Chart(dc,{type:'doughnut',data:{labels:ST_ALL.map(k=>SM[k].label),datasets:[{data:ST_ALL.map(k=>bySt[k]),backgroundColor:ST_ALL.map(k=>stClr[k]),borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,onClick:(e,els)=>{if(els.length){const k=ST_ALL[els[0].index];showQuickFilter(k,SM[k].label);}},plugins:{legend:{position:'bottom',labels:{font:{family:'Kanit',size:10},padding:8}}}}});
+    // Fiscal year bar — show both CE and BE years
+    const fyBar=document.getElementById('fyBar');
+    if(fyBar){
+      const fyLabels=Object.keys(fyMap).map(be=>{const ce=parseInt(be)-543;return`${be} (คศ.${ce})`;});
+      const fyVals=Object.values(fyMap);
+      const pal=['#1565C0','#4A2C6D','#F57C00','#2E7D32','#D32F2F'];
+      const chart=new Chart(fyBar,{type:'bar',data:{labels:fyLabels,datasets:[{label:'Documents',data:fyVals,backgroundColor:fyLabels.map((_,i)=>pal[i%pal.length]+'CC'),borderColor:fyLabels.map((_,i)=>pal[i%pal.length]),borderWidth:2,borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,onClick:(e,els)=>{if(els.length){const be=Object.keys(fyMap)[els[0].index];showQuickFilter('fy_'+be,`Fiscal Year ${be}`);}},plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{stepSize:1,font:{family:'Kanit'}}},x:{ticks:{font:{family:'Kanit',size:10}}}}}});
     }
-    hideSpinner();closeModal('modalUser');refreshUserTable();
-    Swal.fire({icon:'success',title:'บันทึกสำเร็จ',toast:true,position:'top-end',showConfirmButton:false,timer:2000});
-  },600);
-}
-function deleteUser(id){
-  const u=DB.users.find(x=>x.id===id);if(!u)return;
-  Swal.fire({title:`ลบผู้ใช้ "${u.fullname}"?`,text:'ไม่สามารถกู้คืนได้',icon:'warning',showCancelButton:true,confirmButtonText:'ลบ',cancelButtonText:'ยกเลิก',confirmButtonColor:var_red()})
-  .then(r=>{if(r.isConfirmed){DB.users=DB.users.filter(x=>x.id!==id);refreshUserTable();Swal.fire({icon:'success',title:'ลบสำเร็จ',toast:true,position:'top-end',showConfirmButton:false,timer:2000});}});
+    fixDashGrid();
+  },80);
 }
 
-// ===========================
-// ALL DOCS (ADMIN)
-// ===========================
-function renderAllDocs(el){
+// Quick filter popup when clicking stat card or chart
+function showQuickFilter(filter,label){
+  document.getElementById('quickTitle').innerHTML=`<i class="fas fa-filter" style="color:var(--p)"></i> ${label}`;
+  let docs;
+  if(filter==='all') docs=[...DB.docs];
+  else if(filter==='users'){
+    document.getElementById('quickTitle').innerHTML=`<i class="fas fa-users" style="color:var(--p)"></i> All Users`;
+    document.getElementById('quickTb').innerHTML=DB.users.map(u=>`<tr><td>${u.name}</td><td>${u.dept}</td><td><span class="badge ${u.role==='admin'?'bp':'bc'}">${u.role}</span></td><td>${u.u}</td></tr>`).join('');
+    openMo('moQuick');return;
+  } else if(filter.startsWith('fy_')){
+    const be=filter.replace('fy_','');docs=DB.docs.filter(d=>d.fiscal===be);
+  } else {docs=DB.docs.filter(d=>d.status===filter);}
+  document.getElementById('quickTb').innerHTML=docs.length?docs.map(d=>`<tr>
+    <td><code style="font-size:11px">${d.fsdNo}</code></td>
+    <td class="tdl" onclick="closeMo('moQuick');openDet(${d.id})" style="max-width:240px">${d.subject}</td>
+    <td>${sbadge(d.status)}</td><td style="white-space:nowrap">${d.fsdDate}</td>
+  </tr>`).join(''):`<tr><td colspan="4"><div class="empty" style="padding:20px"><p>No documents</p></div></td></tr>`;
+  openMo('moQuick');
+}
+
+// ═══════════════════════════════════════
+// ALL DOCUMENTS
+// ═══════════════════════════════════════
+function renderDocs(el){
   el.innerHTML=`
-  <div class="section-card" style="margin-bottom:16px">
-    <div class="section-body" style="padding:16px 20px">
-      <div class="filter-bar">
-        <div class="filter-group"><label>From Date</label><input type="date" class="filter-input" id="fDateFrom" onchange="applyDocFilter()"></div>
-        <div class="filter-group"><label>To Date</label><input type="date" class="filter-input" id="fDateTo" onchange="applyDocFilter()"></div>
-        <div class="filter-group"><label>Category</label>
-          <select class="filter-input" id="fCatFilter" onchange="applyDocFilter()">
-            <option value="">All Categories</option>
-            ${DB.categories.map(c=>`<option value="${c.name}">${c.name}</option>`).join('')}
-          </select>
-        </div>
-        <div class="filter-group"><label>Search</label><input type="text" class="filter-input" id="fSearch" placeholder="ค้นหาเรื่อง/ผู้รับผิดชอบ..." oninput="applyDocFilter()"></div>
-        <button class="btn btn-outline btn-sm" onclick="clearDocFilter()"><i class="fas fa-times"></i> Clear</button>
-      </div>
+  <div class="card" style="margin-bottom:14px"><div class="cb" style="padding:14px 18px">
+    <div class="fb">
+      <div class="fg2"><label>From</label><input type="date" class="fi" id="fFrom" onchange="refDocs()"></div>
+      <div class="fg2"><label>To</label><input type="date" class="fi" id="fTo" onchange="refDocs()"></div>
+      <div class="fg2"><label>Status</label><select class="fi" id="fSt" onchange="refDocs()"><option value="">All Status</option>${ST_ALL.map(k=>`<option value="${k}">${SM[k].label}</option>`).join('')}</select></div>
+      <div class="fg2"><label>Search</label><input type="text" class="fi" id="fSrch" placeholder="Subject / FSD No..." oninput="refDocs()"></div>
+      <button class="btn btn-ol btn-sm" style="margin-top:22px" onclick="clrF()"><i class="fas fa-times"></i> Clear</button>
     </div>
+  </div></div>
+  <div class="card"><div class="ch">
+    <h3><i class="fas fa-file-alt" style="color:var(--p)"></i> All Documents</h3>
+    <button class="btn btn-p btn-sm" onclick="openAddDoc()"><i class="fas fa-plus"></i> Add Document</button>
   </div>
-  <div class="section-card">
-    <div class="section-header">
-      <h3><i class="fas fa-file-alt" style="color:var(--primary)"></i> All Documents</h3>
-      <button class="btn btn-primary btn-sm" onclick="openAddDoc()"><i class="fas fa-plus"></i> Add Document</button>
+  <div class="cb"><div class="tw"><table>
+    <thead><tr><th>DCAL No</th><th>DCAL Date</th><th>FSD No</th><th>FSD Date</th><th>Doc No</th><th>Doc Date</th><th style="min-width:200px">Subject</th><th>Status</th><th>Files</th><th>Manage</th></tr></thead>
+    <tbody id="docTb"></tbody>
+  </table></div></div></div>`;
+  refDocs();
+}
+function getFilt(mine=false){
+  let docs=mine?DB.docs.filter(d=>d.uid===CU.id):[...DB.docs];
+  const from=document.getElementById('fFrom')?.value,to=document.getElementById('fTo')?.value;
+  const st=document.getElementById('fSt')?.value,srch=(document.getElementById('fSrch')?.value||'').toLowerCase();
+  if(from)docs=docs.filter(d=>d.fsdDate>=from);if(to)docs=docs.filter(d=>d.fsdDate<=to);
+  if(st)docs=docs.filter(d=>d.status===st);
+  if(srch)docs=docs.filter(d=>d.subject.toLowerCase().includes(srch)||(d.fsdNo||'').toLowerCase().includes(srch));
+  return docs.reverse(); // newest first
+}
+function refDocs(){
+  const tb=document.getElementById('docTb');if(!tb)return;
+  const docs=getFilt();
+  if(!docs.length){tb.innerHTML=`<tr><td colspan="10"><div class="empty"><i class="fas fa-inbox"></i><p>No documents found</p></div></td></tr>`;return;}
+  tb.innerHTML=docs.map(d=>`<tr>
+    <td><code style="font-size:11px">${d.dcalNo}</code></td>
+    <td style="white-space:nowrap">${d.dcalDate}</td>
+    <td><code style="font-size:11px">${d.fsdNo}</code></td>
+    <td style="white-space:nowrap">${d.fsdDate}</td>
+    <td style="font-size:11px">${d.docNo||'-'}</td>
+    <td style="white-space:nowrap">${d.docDate||'-'}</td>
+    <td class="tdl" style="max-width:210px;white-space:normal" onclick="openDet(${d.id})">${d.subject}</td>
+    <td>${sbadge(d.status)}</td>
+    <td><div style="display:flex;gap:3px;flex-wrap:wrap">${d.files.map(f=>`<span onclick="viewFile('${f.name}','${encodeURIComponent(f.url||'')}','${f.type||''}')" style="cursor:pointer" title="${f.name}">${ficon(f.type)}</span>`).join('')}</div></td>
+    <td><div style="display:flex;gap:3px">
+      <button class="btn btn-ol btn-sm btn-ico" onclick="openDet(${d.id})" title="View"><i class="fas fa-eye"></i></button>
+      <button class="btn btn-c btn-sm btn-ico" onclick="openStMo(${d.id})" title="Update Status"><i class="fas fa-exchange-alt"></i></button>
+      <button class="btn btn-ol btn-sm btn-ico" onclick="openEditDoc(${d.id})" title="Edit"><i class="fas fa-edit"></i></button>
+      <button class="btn btn-d btn-sm btn-ico" onclick="delDoc(${d.id})" title="Delete"><i class="fas fa-trash"></i></button>
+    </div></td>
+  </tr>`).join('');
+}
+function clrF(){['fFrom','fTo','fSrch'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});const s=document.getElementById('fSt');if(s)s.value='';refDocs();}
+
+// ═══════════════════════════════════════
+// DOCUMENT DETAIL
+// ═══════════════════════════════════════
+function openDet(id){
+  const d=DB.docs.find(x=>x.id===id);if(!d)return;
+  const s=SM[d.status]||SM.head;
+  // Build dynamic timeline: head → current(pel/ops/air if applicable) → dg → done
+  const timelineSteps=buildTimeline(d.status);
+  document.getElementById('detBody').innerHTML=`
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 16px;background:var(--g50);border-radius:var(--r);margin-bottom:16px">
+      <span class="badge ${s.cls}"><i class="fas ${s.icon}"></i> ${s.label}</span>
+      ${d.statusNote?`<span style="font-size:12px;color:var(--g500)">· ${d.statusNote}</span>`:''}
     </div>
-    <div class="section-body">
-      <div class="table-wrap"><table>
-        <thead><tr>
-          <th>เลขที่ Dept</th><th>วันที่ Dept</th><th>เลขที่ FSD</th><th>วันที่ FSD</th>
-          <th>เลขที่เอกสาร</th><th>วันที่เอกสาร</th><th style="min-width:200px">ชื่อเรื่อง</th>
-          <th>ประเภท</th><th>หน่วยงาน</th><th>ผู้รับผิดชอบ</th><th>ไฟล์</th><th>จัดการ</th>
-        </tr></thead>
-        <tbody id="allDocBody"></tbody>
-      </table></div>
+    <div class="det-grid">
+      <div class="det-item"><div class="det-lbl">DCAL No</div><div class="det-val">${d.dcalNo}</div></div>
+      <div class="det-item"><div class="det-lbl">DCAL Date</div><div class="det-val">${d.dcalDate}</div></div>
+      <div class="det-item"><div class="det-lbl">FSD No</div><div class="det-val">${d.fsdNo}</div></div>
+      <div class="det-item"><div class="det-lbl">FSD Date</div><div class="det-val">${d.fsdDate}</div></div>
+      <div class="det-item"><div class="det-lbl">Document No</div><div class="det-val">${d.docNo||'-'}</div></div>
+      <div class="det-item"><div class="det-lbl">Document Date</div><div class="det-val">${d.docDate||'-'}</div></div>
+      <div class="det-item" style="grid-column:1/-1"><div class="det-lbl">Subject</div><div class="det-val" style="font-size:14px;font-weight:600">${d.subject}</div></div>
+      <div class="det-item"><div class="det-lbl">Fiscal Year (พศ.)</div><div class="det-val">${d.fiscal||'-'} (คศ.${d.fiscal?parseInt(d.fiscal)-543:'-'})</div></div>
+      <div class="det-item"><div class="det-lbl">Uploaded By</div><div class="det-val">${DB.users.find(u=>u.id===d.uid)?.name||'-'}</div></div>
     </div>
-  </div>`;
-  refreshAllDocTable();
+    <div style="font-size:11px;font-weight:600;color:var(--g500);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px">Status Timeline</div>
+    <div class="pipe" style="background:var(--g50);padding:12px;border-radius:var(--r);margin-bottom:16px">${timelineSteps}</div>
+    <div style="font-size:11px;font-weight:600;color:var(--g500);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px">Attachments (${d.files.length})</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      ${d.files.length?d.files.map(f=>`<div class="fi2" style="cursor:pointer" onclick="viewFile('${f.name}','${encodeURIComponent(f.url||'')}','${f.type||''}')">
+        ${ficon(f.type)}<span class="fn" style="max-width:160px">${f.name}</span><i class="fas fa-eye" style="font-size:11px;color:var(--g400)"></i>
+      </div>`).join(''):`<span style="color:var(--g400);font-size:13px">No attachments</span>`}
+    </div>`;
+  document.getElementById('detStBtn').onclick=()=>{closeMo('moDet');openStMo(id);};
+  openMo('moDet');
 }
 
-function getFilteredDocs(){
-  let docs = DB.documents;
-  const df=document.getElementById('fDateFrom')?.value;
-  const dt=document.getElementById('fDateTo')?.value;
-  const cat=document.getElementById('fCatFilter')?.value;
-  const search=document.getElementById('fSearch')?.value?.toLowerCase();
-  if(df) docs=docs.filter(d=>d.fsdDate>=df);
-  if(dt) docs=docs.filter(d=>d.fsdDate<=dt);
-  if(cat) docs=docs.filter(d=>d.category===cat);
-  if(search) docs=docs.filter(d=>d.subject.toLowerCase().includes(search)||d.owner.toLowerCase().includes(search));
-  return docs;
-}
-function applyDocFilter(){refreshAllDocTable();}
-function clearDocFilter(){['fDateFrom','fDateTo','fSearch'].forEach(id=>{const e=document.getElementById(id);if(e)e.value=''});const s=document.getElementById('fCatFilter');if(s)s.value='';refreshAllDocTable();}
+function buildTimeline(curStatus){
+  // Dynamic: head → [pel|ops|air] → dg → done
+  // The middle step shows whichever of pel/ops/air is selected
+  const pelGroup=['pel','ops','air'];
+  const isPelGroup=pelGroup.includes(curStatus);
+  const midStatus=isPelGroup?curStatus:'pel/ops/air';
+  const midSm=isPelGroup?SM[curStatus]:null;
 
-function refreshAllDocTable(){
-  const tbody=document.getElementById('allDocBody');if(!tbody)return;
-  const docs=getFilteredDocs();
-  if(!docs.length){tbody.innerHTML=`<tr><td colspan="12" style="text-align:center;padding:32px;color:var(--gray400)"><i class="fas fa-inbox" style="font-size:24px;display:block;margin-bottom:8px"></i>ไม่พบเอกสาร</td></tr>`;return;}
-  tbody.innerHTML=docs.map(d=>`
-    <tr>
-      <td><code>${d.deptNo}</code></td>
-      <td>${d.deptDate}</td>
-      <td><code>${d.fsdNo}</code></td>
-      <td>${d.fsdDate}</td>
-      <td><code>${d.docNo||'-'}</code></td>
-      <td>${d.docDate||'-'}</td>
-      <td style="max-width:220px;white-space:normal">${d.subject}</td>
-      <td><span class="badge ${catBadge(d.category)}">${d.category}</span></td>
-      <td>${d.org}</td>
-      <td>${d.owner}</td>
-      <td>${d.files.map(f=>`<span class="badge badge-gray" style="margin:1px;cursor:pointer" title="${f}"><i class="${fileIcon(f)}"></i> ${f.length>12?f.substring(0,12)+'...':f}</span>`).join('')}</td>
-      <td style="display:flex;gap:4px;flex-wrap:wrap">
-        <button class="btn btn-outline btn-sm btn-icon" onclick="openEditDoc(${d.id})" title="Edit"><i class="fas fa-edit"></i></button>
-        <button class="btn btn-danger btn-sm btn-icon" onclick="deleteDoc(${d.id})" title="Delete"><i class="fas fa-trash"></i></button>
-      </td>
-    </tr>`).join('');
-}
+  const steps=[
+    {key:'head',sm:SM.head},
+    {key:'mid',sm:midSm,label:midSm?midSm.label:'Pel / Ops / Air',icon:midSm?midSm.icon:'fa-users-cog',cls:midSm?midSm.cls:'s-head'},
+    {key:'dg',sm:SM.dg},
+    {key:'done',sm:SM.done},
+  ];
+  const orderMap={head:0,pel:1,ops:1,air:1,dg:2,done:3};
+  const curOrder=orderMap[curStatus]??0;
 
-// ===========================
-// MY DOCS (STAFF)
-// ===========================
-function renderMyDocs(el){
-  el.innerHTML=`
-  <div class="section-card">
-    <div class="section-header">
-      <h3><i class="fas fa-folder-open" style="color:var(--accent-orange)"></i> My Documents</h3>
-      <button class="btn btn-primary btn-sm" onclick="openAddDoc(true)"><i class="fas fa-plus"></i> Add Document</button>
-    </div>
-    <div class="section-body">
-      <div class="table-wrap"><table>
-        <thead><tr>
-          <th>เลขที่ FSD</th><th>วันที่ FSD</th><th style="min-width:200px">ชื่อเรื่อง</th>
-          <th>ประเภท</th><th>หน่วยงาน</th><th>ไฟล์</th><th>จัดการ</th>
-        </tr></thead>
-        <tbody id="myDocBody"></tbody>
-      </table></div>
-    </div>
-  </div>`;
-  refreshMyDocTable();
-}
-
-function refreshMyDocTable(){
-  const tbody=document.getElementById('myDocBody');if(!tbody)return;
-  const docs=DB.documents.filter(d=>d.ownerId===currentUser.id);
-  if(!docs.length){tbody.innerHTML=`<tr><td colspan="7" style="text-align:center;padding:32px;color:var(--gray400)"><i class="fas fa-inbox" style="font-size:24px;display:block;margin-bottom:8px"></i>ยังไม่มีเอกสาร</td></tr>`;return;}
-  tbody.innerHTML=docs.map(d=>`
-    <tr>
-      <td><code>${d.fsdNo}</code></td>
-      <td>${d.fsdDate}</td>
-      <td style="max-width:220px;white-space:normal">${d.subject}</td>
-      <td><span class="badge ${catBadge(d.category)}">${d.category}</span></td>
-      <td>${d.org}</td>
-      <td>${d.files.map(f=>`<span class="badge badge-gray" style="margin:1px"><i class="${fileIcon(f)}"></i> ${f.length>12?f.substring(0,12)+'...':f}</span>`).join('')}</td>
-      <td style="display:flex;gap:4px;flex-wrap:wrap">
-        <button class="btn btn-outline btn-sm btn-icon" title="View"><i class="fas fa-eye"></i></button>
-        <button class="btn btn-success btn-sm btn-icon" title="Download"><i class="fas fa-download"></i></button>
-        <button class="btn btn-outline btn-sm btn-icon" onclick="openEditDoc(${d.id},true)" title="Edit"><i class="fas fa-edit"></i></button>
-        <button class="btn btn-danger btn-sm btn-icon" onclick="deleteDoc(${d.id},true)" title="Delete"><i class="fas fa-trash"></i></button>
-      </td>
-    </tr>`).join('');
-}
-
-// ===========================
-// DOC ADD/EDIT
-// ===========================
-function openAddDoc(isStaff=false){
-  editingDocId=null;
-  document.getElementById('modalDocTitle').textContent='Add Document';
-  ['dDeptNo','dDeptDate','dFsdNo','dFsdDate','dDocNo','dDocDate','dSubject','dOrg'].forEach(id=>document.getElementById(id).value='');
-  document.getElementById('dOwner').value=currentUser.fullname;
-  document.getElementById('dCategory').innerHTML=`<option value="">-- เลือกประเภท --</option>`+DB.categories.map(c=>`<option value="${c.name}">${c.name}</option>`).join('');
-  selectedFiles=[];renderFileList();
-  openModal('modalDoc');
-}
-function openEditDoc(id,isStaff=false){
-  const d=DB.documents.find(x=>x.id===id);if(!d)return;
-  editingDocId=id;
-  document.getElementById('modalDocTitle').textContent='Edit Document';
-  document.getElementById('dDeptNo').value=d.deptNo;document.getElementById('dDeptDate').value=d.deptDate;
-  document.getElementById('dFsdNo').value=d.fsdNo;document.getElementById('dFsdDate').value=d.fsdDate;
-  document.getElementById('dDocNo').value=d.docNo||'';document.getElementById('dDocDate').value=d.docDate||'';
-  document.getElementById('dSubject').value=d.subject;document.getElementById('dOrg').value=d.org;
-  document.getElementById('dOwner').value=d.owner;
-  document.getElementById('dCategory').innerHTML=`<option value="">-- เลือกประเภท --</option>`+DB.categories.map(c=>`<option value="${c.name}"${c.name===d.category?' selected':''}>${c.name}</option>`).join('');
-  selectedFiles=d.files.map(f=>({name:f,size:0,existing:true}));renderFileList();
-  openModal('modalDoc');
-}
-function saveDoc(){
-  const deptNo=document.getElementById('dDeptNo').value.trim();
-  const deptDate=document.getElementById('dDeptDate').value;
-  const fsdNo=document.getElementById('dFsdNo').value.trim();
-  const fsdDate=document.getElementById('dFsdDate').value;
-  const subject=document.getElementById('dSubject').value.trim();
-  const category=document.getElementById('dCategory').value;
-  const org=document.getElementById('dOrg').value.trim();
-  if(!deptNo||!deptDate||!fsdNo||!fsdDate||!subject||!category||!org){
-    Swal.fire({icon:'warning',title:'กรุณากรอกข้อมูลที่จำเป็น',confirmButtonColor:'var(--primary)'});return;
-  }
-  showSpinner();
-  setTimeout(()=>{
-    const docData={deptNo,deptDate,fsdNo,fsdDate,docNo:document.getElementById('dDocNo').value.trim(),docDate:document.getElementById('dDocDate').value,subject,category,org,owner:document.getElementById('dOwner').value.trim()||currentUser.fullname,files:selectedFiles.map(f=>f.name),ownerId:currentUser.id,fiscal:getFiscalYear(fsdDate)};
-    if(editingDocId){const d=DB.documents.find(x=>x.id===editingDocId);if(d)Object.assign(d,docData);}
-    else{DB.documents.push({id:DB.nextId.doc++,...docData});}
-    hideSpinner();closeModal('modalDoc');
-    if(document.getElementById('allDocBody'))refreshAllDocTable();
-    if(document.getElementById('myDocBody'))refreshMyDocTable();
-    if(document.getElementById('page-dashboard').classList.contains('active'))renderDashboard(document.getElementById('page-dashboard'));
-    Swal.fire({icon:'success',title:'บันทึกเอกสารสำเร็จ',toast:true,position:'top-end',showConfirmButton:false,timer:2000});
-  },700);
-}
-function deleteDoc(id,isStaff=false){
-  const d=DB.documents.find(x=>x.id===id);if(!d)return;
-  Swal.fire({title:'ลบเอกสาร?',text:`"${d.subject}"`,icon:'warning',showCancelButton:true,confirmButtonText:'ลบ',cancelButtonText:'ยกเลิก',confirmButtonColor:var_red()})
-  .then(r=>{if(r.isConfirmed){DB.documents=DB.documents.filter(x=>x.id!==id);if(document.getElementById('allDocBody'))refreshAllDocTable();if(document.getElementById('myDocBody'))refreshMyDocTable();Swal.fire({icon:'success',title:'ลบสำเร็จ',toast:true,position:'top-end',showConfirmButton:false,timer:2000});}});
-}
-
-// ===========================
-// CATEGORIES
-// ===========================
-function renderCategories(el){
-  el.innerHTML=`
-  <div class="section-card">
-    <div class="section-header">
-      <h3><i class="fas fa-tags" style="color:var(--accent-orange)"></i> Document Categories</h3>
-      <button class="btn btn-primary btn-sm" onclick="openAddCat()"><i class="fas fa-plus"></i> Add Category</button>
-    </div>
-    <div class="section-body">
-      <div class="table-wrap"><table>
-        <thead><tr><th>#</th><th>ชื่อประเภทเอกสาร</th><th>คำอธิบาย</th><th>จำนวนเอกสาร</th><th>จัดการ</th></tr></thead>
-        <tbody id="catTableBody"></tbody>
-      </table></div>
-    </div>
-  </div>`;
-  refreshCatTable();
-}
-function refreshCatTable(){
-  const tbody=document.getElementById('catTableBody');if(!tbody)return;
-  const colors=['badge-blue','badge-purple','badge-orange','badge-green','badge-red','badge-cyan','badge-yellow'];
-  tbody.innerHTML=DB.categories.map((c,i)=>{
-    const cnt=DB.documents.filter(d=>d.category===c.name).length;
-    return`<tr><td>${i+1}</td><td><span class="badge ${colors[i%colors.length]}">${c.name}</span></td><td>${c.desc||'-'}</td><td><span class="badge badge-gray">${cnt} เอกสาร</span></td><td style="display:flex;gap:6px"><button class="btn btn-outline btn-sm btn-icon" onclick="openEditCat(${c.id})"><i class="fas fa-edit"></i></button><button class="btn btn-danger btn-sm btn-icon" onclick="deleteCat(${c.id})"><i class="fas fa-trash"></i></button></td></tr>`;
+  return steps.map((st,i)=>{
+    const cls=i<curOrder?'done':i===curOrder?'active':'pending';
+    const icon=st.sm?st.sm.icon:st.icon;
+    const lbl=st.sm?st.sm.label:st.label;
+    return`<div class="ps ${cls}"><div class="pd"><i class="fas ${icon}"></i></div><div class="pl">${lbl}</div>${i===curOrder?'<div style="font-size:9px;color:var(--p);margin-top:2px">▲ Current</div>':''}</div>`;
   }).join('');
 }
-function openAddCat(){editingCatId=null;document.getElementById('modalCatTitle').textContent='Add Category';document.getElementById('fCatName').value='';document.getElementById('fCatDesc').value='';openModal('modalCategory');}
-function openEditCat(id){const c=DB.categories.find(x=>x.id===id);if(!c)return;editingCatId=id;document.getElementById('modalCatTitle').textContent='Edit Category';document.getElementById('fCatName').value=c.name;document.getElementById('fCatDesc').value=c.desc||'';openModal('modalCategory');}
-function saveCat(){
-  const name=document.getElementById('fCatName').value.trim();
-  const desc=document.getElementById('fCatDesc').value.trim();
-  if(!name){Swal.fire({icon:'warning',title:'กรุณากรอกชื่อประเภท',confirmButtonColor:'var(--primary)'});return;}
-  if(editingCatId){const c=DB.categories.find(x=>x.id===editingCatId);if(c)Object.assign(c,{name,desc});}
-  else{DB.categories.push({id:DB.nextId.cat++,name,desc});}
-  closeModal('modalCategory');refreshCatTable();
-  Swal.fire({icon:'success',title:'บันทึกสำเร็จ',toast:true,position:'top-end',showConfirmButton:false,timer:2000});
+
+// ═══════════════════════════════════════
+// STATUS
+// ═══════════════════════════════════════
+function openStMo(id){
+  eSid=id;const d=DB.docs.find(x=>x.id===id);if(!d)return;
+  document.getElementById('stSel').value=d.status;document.getElementById('stNote').value=d.statusNote||'';openMo('moSt');
 }
-function deleteCat(id){
-  const c=DB.categories.find(x=>x.id===id);if(!c)return;
-  Swal.fire({title:`ลบประเภท "${c.name}"?`,icon:'warning',showCancelButton:true,confirmButtonText:'ลบ',cancelButtonText:'ยกเลิก',confirmButtonColor:var_red()})
-  .then(r=>{if(r.isConfirmed){DB.categories=DB.categories.filter(x=>x.id!==id);refreshCatTable();Swal.fire({icon:'success',title:'ลบสำเร็จ',toast:true,position:'top-end',showConfirmButton:false,timer:2000});}});
+function saveStatus(){
+  const d=DB.docs.find(x=>x.id===eSid);if(!d)return;
+  showSpin();setTimeout(()=>{
+    d.status=document.getElementById('stSel').value;d.statusNote=document.getElementById('stNote').value.trim();
+    hideSpin();closeMo('moSt');refDocs();refMyDocs();
+    Swal.fire({icon:'success',title:'Status Updated',toast:true,position:'top-end',showConfirmButton:false,timer:2000});
+  },400);
 }
 
-// ===========================
-// STAFF DASHBOARD
-// ===========================
-function renderStaffDash(el){
-  const total=DB.documents.length;
-  const mine=DB.documents.filter(d=>d.ownerId===currentUser.id).length;
-  el.innerHTML=`
-  <div class="stat-grid" style="max-width:600px">
-    <div class="stat-card"><div class="stat-icon blue"><i class="fas fa-file-alt"></i></div><div class="stat-info"><div class="value">${total}</div><div class="label">Total Documents</div></div></div>
-    <div class="stat-card"><div class="stat-icon orange"><i class="fas fa-folder-open"></i></div><div class="stat-info"><div class="value">${mine}</div><div class="label">My Documents</div></div></div>
-  </div>
-  <div class="section-card">
-    <div class="section-header"><h3><i class="fas fa-clock" style="color:var(--accent-orange)"></i> My Recent Documents</h3></div>
-    <div class="section-body">
-      <div class="table-wrap"><table>
-        <thead><tr><th>เลขที่ FSD</th><th>ชื่อเรื่อง</th><th>ประเภท</th><th>วันที่</th><th>ไฟล์</th></tr></thead>
-        <tbody>${DB.documents.filter(d=>d.ownerId===currentUser.id).slice(-5).reverse().map(d=>`
-          <tr><td><code>${d.fsdNo}</code></td><td>${d.subject}</td><td><span class="badge ${catBadge(d.category)}">${d.category}</span></td><td>${d.fsdDate}</td><td>${d.files.map(f=>`<i class="${fileIcon(f)}" title="${f}" style="margin-right:4px"></i>`).join('')}</td></tr>`).join('')||`<tr><td colspan="5" style="text-align:center;color:var(--gray400);padding:24px">ยังไม่มีเอกสาร</td></tr>`}
-        </tbody>
-      </table></div>
-    </div>
-  </div>`;
+// ═══════════════════════════════════════
+// FILE VIEWER
+// ═══════════════════════════════════════
+function viewFile(name,encUrl,type){
+  const url=decodeURIComponent(encUrl||'');
+  const isPDF=(type==='pdf'||name.toLowerCase().endsWith('.pdf'));
+  if(isPDF&&url&&url!=='#'){
+    document.getElementById('pdfTit').textContent=name;document.getElementById('pdfFrame').src=url;
+    document.getElementById('pdfOpenBtn').onclick=()=>window.open(url,'_blank');openMo('moPDF');
+  } else if(isPDF){
+    Swal.fire({icon:'info',title:name,text:'PDF preview requires a valid URL.',confirmButtonColor:'var(--p)'});
+  } else {
+    Swal.fire({title:name,html:`<div style="padding:16px;text-align:center">${ficon(type)}<p style="color:var(--g500);font-size:13px;margin-top:12px">Preview not available. Use Download to access.</p></div>`,showCancelButton:true,confirmButtonText:'<i class="fas fa-download"></i> Download',cancelButtonText:'Close',confirmButtonColor:'var(--p)'}).then(r=>{if(r.isConfirmed&&url&&url!=='#')window.open(url,'_blank');});
+  }
 }
 
-// ===========================
-// PROFILE
-// ===========================
-function renderProfile(el){
+// ═══════════════════════════════════════
+// TRACKING — with status tabs
+// ═══════════════════════════════════════
+let activeTrackTab='all';
+function renderTrack(el,tab='all',myOnly=false){
+  activeTrackTab=tab;
+  const allDocs=myOnly?DB.docs.filter(d=>d.uid===CU.id):DB.docs;
+  const cnt={all:allDocs.length};ST_ALL.forEach(k=>{cnt[k]=allDocs.filter(d=>d.status===k).length;});
+  const tabs=[
+    {key:'all',label:'All',icon:'fa-list',cls:'t-all'},
+    {key:'head',label:'Head FSD',icon:'fa-user-tie',cls:'t-head'},
+    {key:'pel',label:'Pel',icon:'fa-user-tag',cls:'t-pel'},
+    {key:'ops',label:'Ops',icon:'fa-cogs',cls:'t-ops'},
+    {key:'air',label:'Air',icon:'fa-plane',cls:'t-air'},
+    {key:'dg',label:'DG',icon:'fa-stamp',cls:'t-dg'},
+    {key:'done',label:'Completed',icon:'fa-check-circle',cls:'t-done'},
+  ];
   el.innerHTML=`
-  <div class="section-card profile-card">
-    <div class="section-header"><h3><i class="fas fa-user-edit" style="color:var(--accent-cyan)"></i> Edit Profile</h3></div>
-    <div class="section-body">
-      <div class="form-row"><div class="form-field"><label>Username</label><input type="text" id="pUsername" value="${currentUser.username}"></div></div>
-      <div class="form-row"><div class="form-field"><label>Password ใหม่</label><input type="password" id="pPassword" placeholder="กรอกเฉพาะเมื่อต้องการเปลี่ยน"></div></div>
-      <div class="form-row"><div class="form-field"><label>ชื่อ-นามสกุล</label><input type="text" id="pFullname" value="${currentUser.fullname}"></div></div>
-      <div style="margin-top:4px"><button class="btn btn-primary" onclick="saveProfile()"><i class="fas fa-save"></i> Save Changes</button></div>
-    </div>
-  </div>`;
+  <div class="track-tabs">${tabs.map(t=>`<button class="track-tab ${t.cls}${activeTrackTab===t.key?' active':''}" onclick="switchTrackTab('${t.key}',${myOnly})">
+    <i class="fas ${t.icon}"></i> ${t.label} <span style="background:rgba(255,255,255,.3);padding:1px 7px;border-radius:20px;font-size:10px">${cnt[t.key]||0}</span>
+  </button>`).join('')}</div>
+  <div id="tkBody">${buildTkCards(allDocs,activeTrackTab)}</div>`;
 }
-function saveProfile(){
-  const username=document.getElementById('pUsername').value.trim();
-  const password=document.getElementById('pPassword').value.trim();
-  const fullname=document.getElementById('pFullname').value.trim();
-  if(!username||!fullname){Swal.fire({icon:'warning',title:'กรุณากรอกข้อมูลให้ครบ',confirmButtonColor:'var(--primary)'});return;}
-  showSpinner();
+function switchTrackTab(tab,myOnly){
+  activeTrackTab=tab;
+  const allDocs=myOnly?DB.docs.filter(d=>d.uid===CU.id):DB.docs;
+  document.querySelectorAll('.track-tab').forEach(b=>b.classList.remove('active'));
+  const tabs=['all','head','pel','ops','air','dg','done'];
+  const tClasses=['t-all','t-head','t-pel','t-ops','t-air','t-dg','t-done'];
+  document.querySelectorAll('.track-tab').forEach((b,i)=>{if(b.classList.contains(tClasses[tabs.indexOf(tab)]))b.classList.add('active');});
+  const tb=document.getElementById('tkBody');if(tb)tb.innerHTML=buildTkCards(allDocs,tab);
+}
+function buildTkCards(allDocs,tab){
+  const docs=tab==='all'?[...allDocs].reverse():allDocs.filter(d=>d.status===tab).reverse();
+  if(!docs.length)return`<div class="empty"><i class="fas fa-route"></i><p>No documents in this category</p></div>`;
+  return docs.map(d=>{
+    const s=SM[d.status]||SM.head;
+    const timeline=buildTimeline(d.status);
+    return`<div class="tc">
+      <div class="tc-h" onclick="tkTog(this)">
+        <div style="min-width:0;flex:1"><div class="tc-dn">${d.fsdNo}</div><div class="tc-ds">${d.subject}</div><div class="tc-dm">${d.fsdDate}</div></div>
+        <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
+          <span class="badge ${s.cls}"><i class="fas ${s.icon}"></i> ${s.label}</span>
+          <i class="fas fa-chevron-down" style="color:var(--g400);font-size:11px;transition:.2s"></i>
+        </div>
+      </div>
+      <div class="tc-b">
+        <div class="pipe" style="background:var(--g50);padding:10px;border-radius:var(--r)">${timeline}</div>
+        ${d.statusNote?`<div style="background:#FFFDE7;border:1px solid #FBC02D;border-radius:var(--r);padding:9px 13px;font-size:12.5px;margin-top:8px"><i class="fas fa-sticky-note" style="color:var(--yw);margin-right:6px"></i>${d.statusNote}</div>`:''}
+        <div style="margin-top:10px;display:flex;gap:8px;justify-content:flex-end">
+          <button class="btn btn-ol btn-sm" onclick="openDet(${d.id})"><i class="fas fa-eye"></i> Detail</button>
+          <button class="btn btn-c btn-sm" onclick="openStMo(${d.id})"><i class="fas fa-exchange-alt"></i> Update</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function tkTog(h){const b=h.nextElementSibling;const ic=h.querySelector('.fa-chevron-down');b.classList.toggle('open');if(ic)ic.style.transform=b.classList.contains('open')?'rotate(180deg)':'';}
+
+// ═══════════════════════════════════════
+// USERS
+// ═══════════════════════════════════════
+function renderUsers(el){
+  el.innerHTML=`<div class="card"><div class="ch"><h3><i class="fas fa-users" style="color:var(--p)"></i> User Management</h3><button class="btn btn-p btn-sm" onclick="openAddUser()"><i class="fas fa-plus"></i> Add User</button></div>
+  <div class="cb"><div class="tw"><table><thead><tr><th>#</th><th>Username</th><th>Full Name</th><th>Department</th><th>Role</th><th>Manage</th></tr></thead><tbody id="userTb"></tbody></table></div></div></div>`;
+  refUsers();
+}
+function refUsers(){
+  const tb=document.getElementById('userTb');if(!tb)return;
+  tb.innerHTML=DB.users.map((u,i)=>`<tr><td>${i+1}</td><td><strong>${u.u}</strong></td><td>${u.name}</td><td>${u.dept}</td>
+  <td><span class="badge ${u.role==='admin'?'bp':'bc'}">${u.role==='admin'?'<i class="fas fa-shield-alt"></i> Admin':'<i class="fas fa-user"></i> Staff'}</span></td>
+  <td><div style="display:flex;gap:4px"><button class="btn btn-ol btn-sm btn-ico" onclick="openEditUser(${u.id})"><i class="fas fa-edit"></i></button><button class="btn btn-d btn-sm btn-ico" onclick="delUser(${u.id})"><i class="fas fa-trash"></i></button></div></td></tr>`).join('');
+}
+function openAddUser(){eUid=null;document.getElementById('moUT').textContent='Add User';['fu','fp','fn','fd'].forEach(id=>document.getElementById(id).value='');document.getElementById('frl').value='staff';openMo('moUser');}
+function openEditUser(id){const u=DB.users.find(x=>x.id===id);if(!u)return;eUid=id;document.getElementById('moUT').textContent='Edit User';document.getElementById('fu').value=u.u;document.getElementById('fp').value=u.p;document.getElementById('fn').value=u.name;document.getElementById('fd').value=u.dept;document.getElementById('frl').value=u.role;openMo('moUser');}
+function saveUser(){
+  const u=document.getElementById('fu').value.trim(),p=document.getElementById('fp').value.trim(),n=document.getElementById('fn').value.trim(),d=document.getElementById('fd').value.trim(),r=document.getElementById('frl').value;
+  if(!u||!p||!n||!d){Swal.fire({icon:'warning',title:'Please fill all required fields'});return;}
+  if(eUid){const usr=DB.users.find(x=>x.id===eUid);if(usr)Object.assign(usr,{u,p,name:n,dept:d,role:r});}
+  else DB.users.push({id:DB.nid.u++,u,p,name:n,dept:d,role:r});
+  closeMo('moUser');refUsers();Swal.fire({icon:'success',title:'Saved',toast:true,position:'top-end',showConfirmButton:false,timer:1800});
+}
+function delUser(id){Swal.fire({title:'Delete user?',icon:'warning',showCancelButton:true,confirmButtonText:'Delete',cancelButtonText:'Cancel',confirmButtonColor:'var(--rd)'}).then(r=>{if(r.isConfirmed){DB.users=DB.users.filter(x=>x.id!==id);refUsers();}});}
+
+// ═══════════════════════════════════════
+// ADD/EDIT DOCUMENT
+// ═══════════════════════════════════════
+function openAddDoc(){
+  eDid=null;document.getElementById('moDT').textContent='Add Document';
+  ['dDcal','dDcalD','dFsd','dFsdD','dDocN','dDocD','dSubj'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('dSt').value='head';selFiles=[];renderFL();openMo('moDoc');
+}
+function openEditDoc(id){
+  const d=DB.docs.find(x=>x.id===id);if(!d)return;
+  eDid=id;document.getElementById('moDT').textContent='Edit Document';
+  document.getElementById('dDcal').value=d.dcalNo;document.getElementById('dDcalD').value=d.dcalDate;
+  document.getElementById('dFsd').value=d.fsdNo;document.getElementById('dFsdD').value=d.fsdDate;
+  document.getElementById('dDocN').value=d.docNo||'';document.getElementById('dDocD').value=d.docDate||'';
+  document.getElementById('dSubj').value=d.subject;document.getElementById('dSt').value=d.status||'head';
+  selFiles=d.files.map(f=>({...f,existing:true,size:0}));renderFL();openMo('moDoc');
+}
+function saveDoc(){
+  const dcalNo=document.getElementById('dDcal').value.trim(),dcalDate=document.getElementById('dDcalD').value;
+  const fsdNo=document.getElementById('dFsd').value.trim(),fsdDate=document.getElementById('dFsdD').value;
+  const subject=document.getElementById('dSubj').value.trim();
+  if(!dcalNo||!dcalDate||!fsdNo||!fsdDate||!subject){Swal.fire({icon:'warning',title:'Please fill all required fields'});return;}
+  showSpin('Saving document...');
   setTimeout(()=>{
-    const u=DB.users.find(x=>x.id===currentUser.id);
-    if(u){u.username=username;u.fullname=fullname;if(password)u.password=password;}
-    currentUser.username=username;currentUser.fullname=fullname;
-    const a=fullname.split(' ');const initials=(a[0]?.[0]||'')+(a[1]?.[0]||'');
-    document.getElementById('sidebarAvatar').textContent=initials||username[0].toUpperCase();
-    document.getElementById('topbarAvatar').textContent=initials||username[0].toUpperCase();
-    document.getElementById('sidebarName').textContent=fullname;
-    hideSpinner();
-    Swal.fire({icon:'success',title:'อัปเดตข้อมูลสำเร็จ',toast:true,position:'top-end',showConfirmButton:false,timer:2000});
+    const docData={dcalNo,dcalDate,fsdNo,fsdDate,docNo:document.getElementById('dDocN').value.trim(),docDate:document.getElementById('dDocD').value,subject,status:document.getElementById('dSt').value,statusNote:'',files:selFiles.map(f=>({name:f.name,type:f.type||gType(f.name),url:f.url||'#'})),uid:CU.id,fiscal:toFY(fsdDate)};
+    if(eDid){const d=DB.docs.find(x=>x.id===eDid);if(d)Object.assign(d,docData);}
+    else{DB.docs.push({id:DB.nid.d++,...docData});} // push to end = newest last = reverse shows newest first
+    hideSpin();closeMo('moDoc');refDocs();refMyDocs();
+    Swal.fire({icon:'success',title:'Document saved!',toast:true,position:'top-end',showConfirmButton:false,timer:2000});
   },600);
 }
+function delDoc(id){
+  const d=DB.docs.find(x=>x.id===id);if(!d)return;
+  Swal.fire({title:'Delete document?',text:d.subject,icon:'warning',showCancelButton:true,confirmButtonText:'Delete',cancelButtonText:'Cancel',confirmButtonColor:'var(--rd)'}).then(r=>{if(r.isConfirmed){DB.docs=DB.docs.filter(x=>x.id!==id);refDocs();refMyDocs();}});
+}
 
-// ===========================
-// GOOGLE SHEET VIEWER
-// ===========================
-function renderSheet(el){
+// ═══════════════════════════════════════
+// STAFF PAGES
+// ═══════════════════════════════════════
+function renderSDash(el){
+  const mine=DB.docs.filter(d=>d.uid===CU.id);
+  const bySt={};ST_ALL.forEach(k=>{bySt[k]=0;});mine.forEach(d=>{bySt[d.status]=(bySt[d.status]||0)+1;});
   el.innerHTML=`
-  <div class="section-card">
-    <div class="section-header"><h3><i class="fas fa-table" style="color:var(--accent-green||#2E7D32)"></i> Google Sheet Viewer</h3></div>
-    <div class="section-body">
-      <p style="font-size:13px;color:var(--gray500);margin-bottom:14px">
-        วาง URL ของ Google Sheets ที่เปิดเป็น Public แล้วกด Load เพื่อดึงข้อมูลมาแสดง<br>
-        <small style="color:var(--accent-orange)"><i class="fas fa-info-circle"></i> ต้องตั้ง Share เป็น "Anyone with the link" และใช้ CSV export URL</small>
-      </p>
-      <div class="sheet-input-row">
-        <input type="text" id="sheetUrlInput" placeholder="https://docs.google.com/spreadsheets/d/.../gviz/tq?tqx=out:csv" value="${DB.sheetUrl||''}">
-        <button class="btn btn-primary" onclick="loadSheet()"><i class="fas fa-sync"></i> Load Sheet</button>
+  <div class="sg" style="max-width:760px">
+    <div class="sc" onclick="showQuickFilter('all','All Documents')"><div class="sci b"><i class="fas fa-file-alt"></i></div><div><div class="sc-v">${DB.docs.length}</div><div class="sc-l">Total Docs</div></div></div>
+    <div class="sc" onclick=""><div class="sci o"><i class="fas fa-folder-open"></i></div><div><div class="sc-v">${mine.length}</div><div class="sc-l">My Documents</div></div></div>
+    <div class="sc" onclick=""><div class="sci g"><i class="fas fa-check-circle"></i></div><div><div class="sc-v">${bySt.done}</div><div class="sc-l">Completed</div></div></div>
+  </div>
+  <div class="card"><div class="ch"><h3><i class="fas fa-clock" style="color:var(--og)"></i> My Recent Documents</h3></div>
+  <div class="cb"><div class="tw"><table>
+    <thead><tr><th>FSD No</th><th>Subject</th><th>Status</th><th>Date</th><th>Files</th></tr></thead>
+    <tbody>${mine.reverse().slice(0,5).map(d=>`<tr>
+      <td><code style="font-size:11px">${d.fsdNo}</code></td>
+      <td class="tdl" onclick="openDet(${d.id})" style="max-width:220px">${d.subject}</td>
+      <td>${sbadge(d.status)}</td><td style="white-space:nowrap">${d.fsdDate}</td>
+      <td><div style="display:flex;gap:3px">${d.files.map(f=>`<span onclick="viewFile('${f.name}','${encodeURIComponent(f.url||'')}','${f.type||''}')" style="cursor:pointer">${ficon(f.type)}</span>`).join('')}</div></td>
+    </tr>`).join('')||`<tr><td colspan="5"><div class="empty" style="padding:20px"><p>No documents yet</p></div></td></tr>`}</tbody>
+  </table></div></div></div>`;
+}
+function renderMyDocs(el){
+  el.innerHTML=`<div class="card"><div class="ch"><h3><i class="fas fa-folder-open" style="color:var(--og)"></i> My Documents</h3><button class="btn btn-p btn-sm" onclick="openAddDoc()"><i class="fas fa-plus"></i> Add Document</button></div>
+  <div class="cb"><div class="tw"><table>
+    <thead><tr><th>FSD No</th><th>FSD Date</th><th style="min-width:180px">Subject</th><th>Status</th><th>Files</th><th>Manage</th></tr></thead>
+    <tbody id="myDocTb"></tbody>
+  </table></div></div></div>`;refMyDocs();
+}
+function refMyDocs(){
+  const tb=document.getElementById('myDocTb');if(!tb)return;
+  const docs=[...DB.docs.filter(d=>d.uid===CU.id)].reverse();
+  if(!docs.length){tb.innerHTML=`<tr><td colspan="6"><div class="empty"><i class="fas fa-inbox"></i><p>No documents yet</p></div></td></tr>`;return;}
+  tb.innerHTML=docs.map(d=>`<tr>
+    <td><code style="font-size:11px">${d.fsdNo}</code></td><td style="white-space:nowrap">${d.fsdDate}</td>
+    <td class="tdl" style="max-width:200px;white-space:normal" onclick="openDet(${d.id})">${d.subject}</td>
+    <td>${sbadge(d.status)}</td>
+    <td><div style="display:flex;gap:3px;flex-wrap:wrap">${d.files.map(f=>`<span onclick="viewFile('${f.name}','${encodeURIComponent(f.url||'')}','${f.type||''}')" style="cursor:pointer" title="${f.name}">${ficon(f.type)}</span>`).join('')}</div></td>
+    <td><div style="display:flex;gap:3px">
+      <button class="btn btn-ol btn-sm btn-ico" onclick="openDet(${d.id})"><i class="fas fa-eye"></i></button>
+      <button class="btn btn-g btn-sm btn-ico" title="Download" onclick="if(DB.docs.find(x=>x.id===${d.id})?.files[0]?.url&&DB.docs.find(x=>x.id===${d.id}).files[0].url!=='#')window.open(DB.docs.find(x=>x.id===${d.id}).files[0].url,'_blank')"><i class="fas fa-download"></i></button>
+      <button class="btn btn-ol btn-sm btn-ico" onclick="openEditDoc(${d.id})"><i class="fas fa-edit"></i></button>
+      <button class="btn btn-d btn-sm btn-ico" onclick="delDoc(${d.id})"><i class="fas fa-trash"></i></button>
+    </div></td>
+  </tr>`).join('');
+}
+function renderProfile(el){
+  el.innerHTML=`<div class="card" style="max-width:460px"><div class="ch"><h3><i class="fas fa-user-edit" style="color:var(--cy)"></i> Edit Profile</h3></div><div class="cb">
+    <div class="fr"><div class="ff"><label>Username</label><input id="pu" value="${CU.u}"></div></div>
+    <div class="fr"><div class="ff"><label>New Password <span style="font-weight:400;color:var(--g400)">(leave blank to keep)</span></label><input type="password" id="pp" placeholder="New password"></div></div>
+    <div class="fr"><div class="ff"><label>Full Name</label><input id="pn" value="${CU.name}"></div></div>
+    <div class="fr"><div class="ff"><label>Department</label><input id="pdpt" value="${DB.users.find(u=>u.id===CU.id)?.dept||''}"></div></div>
+    <button class="btn btn-p" onclick="saveProfile()"><i class="fas fa-save"></i> Save Changes</button>
+  </div></div>`;
+}
+function saveProfile(){
+  const u=document.getElementById('pu').value.trim(),p=document.getElementById('pp').value.trim(),n=document.getElementById('pn').value.trim(),dpt=document.getElementById('pdpt').value.trim();
+  if(!u||!n){Swal.fire({icon:'warning',title:'Username and name required'});return;}
+  const usr=DB.users.find(x=>x.id===CU.id);if(usr){usr.u=u;usr.name=n;usr.dept=dpt;if(p)usr.p=p;}
+  CU.u=u;CU.name=n;const ini=initials(n);document.getElementById('sbAva').textContent=ini;document.getElementById('tAva').textContent=ini;document.getElementById('sbName').textContent=n;
+  Swal.fire({icon:'success',title:'Profile updated',toast:true,position:'top-end',showConfirmButton:false,timer:1800});
+}
+
+// ═══════════════════════════════════════
+// CUSTOMIZE PAGE
+// ═══════════════════════════════════════
+function renderCustomize(el){
+  el.innerHTML=`
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px" id="custGrid">
+    <!-- Menu Customize -->
+    <div class="card">
+      <div class="ch"><h3><i class="fas fa-bars" style="color:var(--pu)"></i> Sidebar Menu</h3></div>
+      <div class="cb">
+        <p style="font-size:12.5px;color:var(--g500);margin-bottom:14px">Toggle menu items visibility. Drag to reorder.</p>
+        <div id="menuItemsList">${adminMenuItems.map((m,i)=>`
+          <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--g50);border-radius:var(--r);margin-bottom:8px;border:1px solid var(--g200)">
+            <i class="fas fa-grip-vertical" style="color:var(--g400);cursor:grab"></i>
+            <i class="fas ${m.icon}" style="color:var(--p);width:18px;text-align:center"></i>
+            <span style="flex:1;font-size:13px">${m.label}</span>
+            <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--g500);cursor:pointer">
+              <input type="checkbox" ${m.visible!==false?'checked':''} onchange="adminMenuItems[${i}].visible=this.checked">
+              Show
+            </label>
+          </div>`).join('')}</div>
+        <button class="btn btn-pu btn-sm" onclick="saveMenuCust()"><i class="fas fa-save"></i> Apply Menu Changes</button>
       </div>
-      <div style="font-size:12px;color:var(--gray400);margin-bottom:12px">
-        วิธีสร้าง URL: เปิด Google Sheets → File → Share → Publish to web → เลือก CSV → Copy link
+    </div>
+    <!-- Dashboard Stats Customize -->
+    <div class="card">
+      <div class="ch"><h3><i class="fas fa-tachometer-alt" style="color:var(--p)"></i> Dashboard Stats</h3></div>
+      <div class="cb">
+        <p style="font-size:12.5px;color:var(--g500);margin-bottom:14px">Choose which stat cards appear on the dashboard.</p>
+        <div>${dashStats.map((s,i)=>`
+          <div style="display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--g50);border-radius:var(--r);margin-bottom:8px;border:1px solid var(--g200)">
+            <i class="fas ${s.icon}" style="color:var(--p);width:18px;text-align:center"></i>
+            <span style="flex:1;font-size:13px">${s.label}</span>
+            <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--g500);cursor:pointer">
+              <input type="checkbox" ${s.hidden?'':'checked'} onchange="dashStats[${i}].hidden=!this.checked">
+              Show
+            </label>
+          </div>`).join('')}</div>
+        <button class="btn btn-p btn-sm" onclick="saveDashCust()"><i class="fas fa-save"></i> Apply Stats Changes</button>
       </div>
-      <div id="sheetContent"></div>
+    </div>
+  </div>
+  <!-- Spreadsheet Page builder -->
+  <div class="card" style="margin-top:0">
+    <div class="ch"><h3><i class="fas fa-th" style="color:var(--gn)"></i> Spreadsheet Pages</h3>
+      <button class="btn btn-g btn-sm" onclick="addSSPage()"><i class="fas fa-plus"></i> Add Page</button>
+    </div>
+    <div class="cb">
+      <p style="font-size:12.5px;color:var(--g500);margin-bottom:14px">Create spreadsheet-style data entry pages (like Excel / Google Sheets).</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">${ssPages.map(s=>`
+        <div style="display:flex;align-items:center;gap:8px;background:var(--g50);border:1px solid var(--g200);border-radius:var(--r);padding:10px 14px">
+          <i class="fas fa-th" style="color:var(--gn)"></i>
+          <span style="font-size:13px;font-weight:500">${s.name}</span>
+          <button class="btn btn-p btn-xs" onclick="goPage('ss')"><i class="fas fa-external-link-alt"></i> Open</button>
+          <button class="btn btn-d btn-xs" onclick="delSSPage(${s.id})" ${ssPages.length<=1?'disabled':''}><i class="fas fa-trash"></i></button>
+        </div>`).join('')}
+      </div>
     </div>
   </div>`;
-  if(DB.sheetData.length) renderSheetTable(DB.sheetData);
+  // fix grid on mobile
+  setTimeout(()=>{const g=document.getElementById('custGrid');if(g&&window.innerWidth<700)g.style.gridTemplateColumns='1fr';},50);
 }
+function saveMenuCust(){buildNav();goPage('dash');Swal.fire({icon:'success',title:'Menu updated',toast:true,position:'top-end',showConfirmButton:false,timer:1800});}
+function saveDashCust(){dashStats=dashStats.filter(s=>!s.hidden);Swal.fire({icon:'success',title:'Dashboard stats updated',toast:true,position:'top-end',showConfirmButton:false,timer:1800});}
 
-function loadSheet(){
-  const url=document.getElementById('sheetUrlInput').value.trim();
-  if(!url){Swal.fire({icon:'warning',title:'กรุณากรอก URL',confirmButtonColor:'var(--primary)'});return;}
-  DB.sheetUrl=url;
-  showSpinner();
-  // Try to load via fetch (CORS may block some URLs)
-  let fetchUrl=url;
-  // Convert share URL to export URL if needed
-  if(url.includes('/edit')||url.includes('/view')){
-    const match=url.match(/spreadsheets\/d\/([a-zA-Z0-9_-]+)/);
-    if(match) fetchUrl=`https://docs.google.com/spreadsheets/d/${match[1]}/export?format=csv`;
-  }
-  fetch(fetchUrl)
-  .then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.text();})
-  .then(csv=>{
-    const rows=csvToArray(csv);
-    DB.sheetData=rows;
-    hideSpinner();
-    renderSheetTable(rows);
-  })
-  .catch(err=>{
-    hideSpinner();
-    Swal.fire({icon:'error',title:'ไม่สามารถโหลดข้อมูลได้',text:'โปรดตรวจสอบ URL และการตั้งค่า Share ของ Google Sheet (CORS อาจถูกบล็อก)',confirmButtonColor:'var(--primary)'});
-  });
+// ═══════════════════════════════════════
+// SPREADSHEET
+// ═══════════════════════════════════════
+function goSSPage(){
+  document.querySelectorAll('.ni').forEach(i=>i.classList.remove('active'));
+  document.querySelectorAll('.pg').forEach(x=>{x.classList.remove('active');x.innerHTML='';});
+  document.querySelectorAll('[id^="shpg-"]').forEach(x=>{x.classList.remove('active');x.innerHTML='';});
+  const ni=document.getElementById('ni-ss');if(ni)ni.classList.add('active');
+  document.getElementById('tTitle').textContent='📊 Spreadsheet';
+  const pg=document.getElementById('pg-ss')||createSSPg();
+  pg.classList.add('active');renderSSFull(pg);
+  if(window.innerWidth<=768)closeMobSb();
 }
-
-function csvToArray(text){
-  const rows=[];const lines=text.split('\n');
-  for(const line of lines){
-    if(!line.trim())continue;
-    const cells=[];let cell='',inQ=false;
-    for(let i=0;i<line.length;i++){
-      const ch=line[i];
-      if(ch==='"'){if(inQ&&line[i+1]==='"'){cell+='"';i++;}else inQ=!inQ;}
-      else if(ch===','&&!inQ){cells.push(cell);cell='';}
-      else cell+=ch;
+function createSSPg(){
+  let el=document.getElementById('pg-ss');
+  if(!el){el=document.createElement('div');el.className='pg';el.id='pg-ss';document.getElementById('contentArea').appendChild(el);}
+  return el;
+}
+const COLS='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+function renderSSFull(container){
+  const curPage=ssPages.find(p=>p.id===activeSsPage)||ssPages[0];
+  const rows=curPage.data.length,cols=curPage.data[0]?.length||10;
+  let tableHtml=`<table class="ss-table"><thead><tr><th class="row-hd">#</th>${COLS.slice(0,cols).map(c=>`<th class="col-hd">${c}</th>`).join('')}</tr></thead><tbody>`;
+  for(let r=0;r<rows;r++){
+    tableHtml+=`<tr><td class="row-num">${r+1}</td>`;
+    for(let c=0;c<cols;c++){
+      tableHtml+=`<td onclick="selectCell(this)"><input class="cell-inp" value="${(curPage.data[r][c]||'').replace(/"/g,'&quot;')}" onchange="cellChange(${r},${c},this.value,${curPage.id})" onkeydown="cellKey(event,${r},${c})"></td>`;
     }
-    cells.push(cell);
-    rows.push(cells);
+    tableHtml+='</tr>';
   }
-  return rows;
+  tableHtml+='</tbody></table>';
+  container.innerHTML=`
+  <div class="ss-container">
+    <div class="ss-toolbar">
+      <button class="btn btn-sm btn-ol" onclick="addSSRow(${curPage.id})"><i class="fas fa-plus"></i> Row</button>
+      <button class="btn btn-sm btn-ol" onclick="addSSCol(${curPage.id})"><i class="fas fa-plus"></i> Col</button>
+      <button class="btn btn-sm btn-d" onclick="delSSLastRow(${curPage.id})" ${rows<=1?'disabled':''} title="Delete last row"><i class="fas fa-minus"></i> Row</button>
+      <span style="color:var(--g400);font-size:11px;margin-left:6px">${rows} rows × ${cols} cols</span>
+      <button class="btn btn-sm btn-g" onclick="exportSSCSV(${curPage.id})" style="margin-left:auto"><i class="fas fa-download"></i> Export CSV</button>
+      <button class="btn btn-sm btn-p" onclick="importSSCSV(${curPage.id})"><i class="fas fa-upload"></i> Import CSV</button>
+    </div>
+    <div class="ss-grid-wrap">${tableHtml}</div>
+    <div class="ss-tabs">
+      ${ssPages.map(p=>`<div class="ss-tab${p.id===activeSsPage?' active':''}" ondblclick="renSSPage(${p.id})" onclick="switchSSPage(${p.id})">${p.name}</div>`).join('')}
+      <div class="ss-tab add-sheet-tab" onclick="addSSPage()"><i class="fas fa-plus"></i></div>
+    </div>
+  </div>`;
 }
-
-function renderSheetTable(rows){
-  const el=document.getElementById('sheetContent');if(!el)return;
-  if(!rows.length){el.innerHTML='<div class="empty-state"><i class="fas fa-table"></i><p>ไม่มีข้อมูล</p></div>';return;}
-  const colors=['badge-blue','badge-purple','badge-orange','badge-green','badge-red','badge-cyan'];
-  el.innerHTML=`<div class="sheet-table-wrap"><table><thead><tr>${rows[0].map(h=>`<th>${h||'-'}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map((row,ri)=>`<tr>${row.map((cell,ci)=>`<td>${cell||''}</td>`).join('')}</tr>`).join('')}</tbody></table></div><div style="margin-top:10px;font-size:12px;color:var(--gray400)">แสดง ${rows.length-1} รายการ</div>`;
+function selectCell(td){document.querySelectorAll('.ss-table td').forEach(t=>t.classList.remove('active-cell'));td.classList.add('active-cell');td.querySelector('input')?.focus();}
+function cellChange(r,c,v,pageId){const p=ssPages.find(x=>x.id===pageId);if(p&&p.data[r])p.data[r][c]=v;}
+function cellKey(e,r,c){
+  if(e.key==='Enter'||e.key==='ArrowDown'){e.preventDefault();const next=document.querySelectorAll(`.ss-table tbody tr`)[r+1]?.querySelectorAll('td')[c+1];if(next){selectCell(next);}}
+  if(e.key==='Tab'){e.preventDefault();const row=document.querySelectorAll(`.ss-table tbody tr`)[r];const next=row?.querySelectorAll('td')[c+2];if(next){selectCell(next);}}
 }
+function addSSRow(pid){const p=ssPages.find(x=>x.id===pid);if(p){p.data.push(Array(p.data[0]?.length||10).fill(''));renderSSFull(createSSPg());}}
+function addSSCol(pid){const p=ssPages.find(x=>x.id===pid);if(p){p.data.forEach(r=>r.push(''));renderSSFull(createSSPg());}}
+function delSSLastRow(pid){const p=ssPages.find(x=>x.id===pid);if(p&&p.data.length>1){p.data.pop();renderSSFull(createSSPg());}}
+function switchSSPage(id){activeSsPage=id;renderSSFull(createSSPg());}
+function addSSPage(){const name=`Sheet ${ssNid}`;ssPages.push({id:ssNid,name,data:initSSData(20,10)});activeSsPage=ssNid;ssNid++;renderSSFull(createSSPg());}
+function delSSPage(id){if(ssPages.length<=1)return;ssPages=ssPages.filter(p=>p.id!==id);if(activeSsPage===id)activeSsPage=ssPages[0].id;renderSSFull(createSSPg());}
+function renSSPage(id){const p=ssPages.find(x=>x.id===id);if(!p)return;Swal.fire({title:'Rename Sheet',input:'text',inputValue:p.name,confirmButtonText:'Rename',confirmButtonColor:'var(--p)'}).then(r=>{if(r.isConfirmed&&r.value.trim()){p.name=r.value.trim();renderSSFull(createSSPg());}});}
+function exportSSCSV(pid){
+  const p=ssPages.find(x=>x.id===pid);if(!p)return;
+  const csv=p.data.map(row=>row.map(c=>c.includes(',')?`"${c}"`:c).join(',')).join('\n');
+  const blob=new Blob([csv],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`${p.name}.csv`;a.click();
+}
+function importSSCSV(pid){
+  const input=document.createElement('input');input.type='file';input.accept='.csv';
+  input.onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{const csv=ev.target.result;const p=ssPages.find(x=>x.id===pid);if(p){p.data=csvParseSimple(csv);renderSSFull(createSSPg());}};r.readAsText(f);};
+  input.click();
+}
+function csvParseSimple(txt){return txt.split('\n').filter(l=>l.trim()).map(l=>l.split(',').map(c=>c.replace(/^"|"$/g,'').trim()));}
 
-// ===========================
+// ═══════════════════════════════════════
+// GOOGLE SHEETS VIEWER
+// ═══════════════════════════════════════
+function addSheetConfirm(){
+  const name=document.getElementById('shN').value.trim(),rawUrl=document.getElementById('shU').value.trim();
+  if(!name||!rawUrl){Swal.fire({icon:'warning',title:'Please enter name and URL'});return;}
+  const csvUrl=normSheetUrl(rawUrl);
+  const id=shNid++;
+  const sheet={id,name,url:csvUrl,rawUrl,data:null,loading:true,error:null,lastFetch:null};
+  sheetPages.push(sheet);closeMo('moSheet');buildNav();
+  setTimeout(()=>{fetchSheet(id);goSheetPage(id);},100);
+}
+function normSheetUrl(url){
+  if(url.includes('output=csv')||url.includes('format=csv'))return url;
+  const m=url.match(/\/spreadsheets\/d\/([a-zA-Z0-9_-]+)/);
+  if(m){const gidM=url.match(/[#&?]gid=(\d+)/);return`https://docs.google.com/spreadsheets/d/${m[1]}/pub?output=csv${gidM?'&gid='+gidM[1]:''}`;}
+  return url;
+}
+function fetchSheet(id){
+  const s=sheetPages.find(x=>x.id===id);if(!s)return;
+  s.loading=true;s.error=null;
+  const ctrl=new AbortController();setTimeout(()=>ctrl.abort(),12000);
+  fetch(s.url,{signal:ctrl.signal}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.text();}).then(csv=>{
+    s.data=csvParse(csv);s.loading=false;s.lastFetch=Date.now();updateSheetDisplay(id);
+  }).catch(err=>{s.loading=false;s.error=err.name==='AbortError'?'Request timed out.':`Load failed: ${err.message}. Check sheet is published as CSV.`;updateSheetDisplay(id);});
+}
+function updateSheetDisplay(id){
+  const el=document.getElementById('shpg-'+id);if(el&&el.classList.contains('active')){const s=sheetPages.find(x=>x.id===id);if(s)renderSheetPage(s,el);}
+}
+function renderSheetPage(s,el){
+  const last=s.lastFetch?new Date(s.lastFetch).toLocaleTimeString():'—';
+  el.innerHTML=`<div class="card"><div class="ch">
+    <h3><i class="fas fa-table" style="color:var(--gn)"></i> ${s.name}</h3>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <span style="font-size:11px;color:var(--g400)">Updated: <strong id="shTime-${s.id}">${last}</strong></span>
+      <button class="btn btn-g btn-sm" onclick="refreshSh(${s.id})"><i class="fas fa-sync"></i> Refresh</button>
+      <button class="btn btn-d btn-sm" onclick="rmSheet(${s.id})"><i class="fas fa-trash"></i> Remove</button>
+    </div>
+  </div>
+  <div class="cb">
+    <div class="sh-info"><i class="fas fa-link" style="color:var(--cy)"></i> <strong>URL:</strong> ${s.rawUrl}</div>
+    <div id="shdata-${s.id}">${buildSheetData(s)}</div>
+  </div></div>`;
+}
+function buildSheetData(s){
+  if(s.loading)return`<div style="text-align:center;padding:32px;color:var(--g400)"><div class="spin" style="display:inline-block;width:28px;height:28px;border-width:3px;margin-bottom:12px"></div><p>Loading...</p></div>`;
+  if(s.error)return`<div class="empty"><i class="fas fa-exclamation-triangle" style="color:var(--rd)"></i><p style="color:var(--rd)">${s.error}</p></div>`;
+  if(!s.data||!s.data.length)return`<div class="empty"><i class="fas fa-table"></i><p>No data</p></div>`;
+  return`<div class="sh-tbl-wrap"><table style="min-width:auto"><thead><tr>${s.data[0].map(h=>`<th>${h||'-'}</th>`).join('')}</tr></thead><tbody>${s.data.slice(1).map(row=>`<tr>${row.map(c=>`<td>${c||''}</td>`).join('')}</tr>`).join('')}</tbody></table></div><div style="font-size:11px;color:var(--g400);margin-top:8px">${s.data.length-1} rows · ${s.data[0]?.length||0} cols</div>`;
+}
+function refreshSh(id){const s=sheetPages.find(x=>x.id===id);if(!s)return;s.loading=true;s.data=null;const da=document.getElementById('shdata-'+id);if(da)da.innerHTML=buildSheetData(s);fetchSheet(id);}
+function rmSheet(id){Swal.fire({title:'Remove Sheet?',icon:'warning',showCancelButton:true,confirmButtonText:'Remove',cancelButtonText:'Cancel',confirmButtonColor:'var(--rd)'}).then(r=>{if(r.isConfirmed){sheetPages=sheetPages.filter(x=>x.id!==id);const old=document.getElementById('shpg-'+id);if(old)old.remove();buildNav();goPage('dash');}});}
+function csvParse(text){const rows=[];for(const line of text.split('\n')){if(!line.trim())continue;const cells=[];let c='',q=false;for(let i=0;i<line.length;i++){const ch=line[i];if(ch==='"'){if(q&&line[i+1]==='"'){c+='"';i++;}else q=!q;}else if(ch===','&&!q){cells.push(c.trim());c='';}else c+=ch;}cells.push(c.trim());rows.push(cells);}return rows.filter(r=>r.some(c=>c));}
+
+// ═══════════════════════════════════════
 // FILE DRAG & DROP
-// ===========================
-const dropZoneEl = document.getElementById('dropZone');
-const fileInputEl = document.getElementById('fileInput');
-dropZoneEl.addEventListener('click',()=>fileInputEl.click());
-dropZoneEl.addEventListener('dragover',e=>{e.preventDefault();dropZoneEl.classList.add('drag-over');});
-dropZoneEl.addEventListener('dragleave',()=>dropZoneEl.classList.remove('drag-over'));
-dropZoneEl.addEventListener('drop',e=>{e.preventDefault();dropZoneEl.classList.remove('drag-over');addFiles(e.dataTransfer.files);});
-fileInputEl.addEventListener('change',e=>addFiles(e.target.files));
-
-function addFiles(files){
-  for(const f of files){if(!selectedFiles.find(x=>x.name===f.name))selectedFiles.push(f);}
-  renderFileList();
+// ═══════════════════════════════════════
+const dzEl=document.getElementById('dz'),dzIn=document.getElementById('dzIn');
+dzEl.addEventListener('click',()=>dzIn.click());
+dzEl.addEventListener('dragover',e=>{e.preventDefault();dzEl.classList.add('over');});
+dzEl.addEventListener('dragleave',()=>dzEl.classList.remove('over'));
+dzEl.addEventListener('drop',e=>{e.preventDefault();dzEl.classList.remove('over');addFiles(e.dataTransfer.files);});
+dzIn.addEventListener('change',e=>{addFiles(e.target.files);e.target.value='';});
+function addFiles(files){for(const f of files){if(!selFiles.find(x=>x.name===f.name)){const blobUrl=URL.createObjectURL(f);selFiles.push({name:f.name,type:gType(f.name),size:f.size,url:blobUrl,fileObj:f,existing:false});}}renderFL();}
+function renderFL(){
+  const el=document.getElementById('fList');if(!el)return;
+  el.innerHTML=selFiles.map((f,i)=>`<div class="fi2">${ficon(f.type)}<span class="fn">${f.name}</span><span class="fz">${f.size>0?fmtB(f.size):(f.existing?'✓ saved':'')}</span>
+    ${(f.type==='pdf'||(f.name||'').toLowerCase().endsWith('.pdf'))?`<button onclick="viewFile('${f.name}','${encodeURIComponent(f.url||'')}','pdf')" style="background:none;border:none;color:var(--p);cursor:pointer;font-size:11px;padding:2px 7px;border-radius:4px;border:1px solid var(--p)" title="Preview"><i class="fas fa-eye"></i></button>`:''}
+    <button class="fdel" onclick="rmFile(${i})"><i class="fas fa-times"></i></button>
+  </div>`).join('');
 }
-function renderFileList(){
-  const list=document.getElementById('fileList');if(!list)return;
-  list.innerHTML=selectedFiles.map((f,i)=>`
-    <div class="file-item">
-      <i class="${fileIcon(f.name)} f-icon"></i>
-      <span class="f-name">${f.name}</span>
-      <span class="f-size">${f.size>0?formatBytes(f.size):'existing'}</span>
-      <button class="f-del" onclick="removeFile(${i})"><i class="fas fa-times"></i></button>
-    </div>`).join('');
-}
-function removeFile(i){selectedFiles.splice(i,1);renderFileList();}
+function rmFile(i){if(selFiles[i]?.url?.startsWith('blob:'))URL.revokeObjectURL(selFiles[i].url);selFiles.splice(i,1);renderFL();}
 
-// ===========================
+// ═══════════════════════════════════════
 // HELPERS
-// ===========================
-function catBadge(cat){
-  const map={'หนังสือราชการ':'badge-blue','รายงานการประชุม':'badge-purple','สัญญา/MOU':'badge-orange','งบประมาณ':'badge-red','แผนงาน':'badge-green','คำสั่ง':'badge-cyan'};
-  return map[cat]||'badge-gray';
-}
-function fileIcon(name){
-  const ext=(name||'').split('.').pop().toLowerCase();
-  if(['jpg','jpeg','png','gif','webp'].includes(ext))return'fas fa-image';
-  if(['pdf'].includes(ext))return'fas fa-file-pdf';
-  if(['doc','docx'].includes(ext))return'fas fa-file-word';
-  if(['xls','xlsx'].includes(ext))return'fas fa-file-excel';
-  if(['ppt','pptx'].includes(ext))return'fas fa-file-powerpoint';
-  if(['zip','rar','7z'].includes(ext))return'fas fa-file-archive';
-  return'fas fa-file';
-}
-function formatBytes(bytes){if(bytes===0)return'0 B';const k=1024;const sizes=['B','KB','MB','GB'];const i=Math.floor(Math.log(bytes)/Math.log(k));return(bytes/Math.pow(k,i)).toFixed(1)+' '+sizes[i];}
-function getFiscalYear(dateStr){if(!dateStr)return'2568';const year=parseInt(dateStr.split('-')[0]);return String(year+543);}
-function var_red(){return'#D32F2F';}
-
-function openModal(id){document.getElementById(id).classList.add('open');}
-function closeModal(id){document.getElementById(id).classList.remove('open');}
-function showSpinner(){document.getElementById('spinnerOverlay').style.display='flex';}
-function hideSpinner(){document.getElementById('spinnerOverlay').style.display='none';}
-
-function toggleSidebar(){
-  const s=document.getElementById('sidebar');
-  if(window.innerWidth<=768){s.classList.toggle('mobile-open');}
-  else{s.classList.toggle('collapsed');document.getElementById('mainWrap').classList.toggle('expanded');}
-}
-
-// Close modal on overlay click
-document.querySelectorAll('.modal-overlay').forEach(o=>{
-  o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open');});
-});
-
-// Mobile overlay
-const mobileOverlay=document.createElement('div');
-mobileOverlay.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:99;display:none';
-mobileOverlay.addEventListener('click',()=>{document.getElementById('sidebar').classList.remove('mobile-open');mobileOverlay.style.display='none';});
-document.body.appendChild(mobileOverlay);
-const origToggle=window.toggleSidebar;
-window.toggleSidebar=function(){origToggle();if(window.innerWidth<=768){const open=document.getElementById('sidebar').classList.contains('mobile-open');mobileOverlay.style.display=open?'block':'none';}};
+// ═══════════════════════════════════════
+function sbadge(st){const s=SM[st]||SM.head;return`<span class="badge ${s.cls}"><i class="fas ${s.icon}"></i> ${s.label}</span>`;}
+function ficon(t){const m={pdf:'<i class="fas fa-file-pdf" style="color:#D32F2F;font-size:20px"></i>',doc:'<i class="fas fa-file-word" style="color:#1565C0;font-size:20px"></i>',docx:'<i class="fas fa-file-word" style="color:#1565C0;font-size:20px"></i>',xls:'<i class="fas fa-file-excel" style="color:#2E7D32;font-size:20px"></i>',xlsx:'<i class="fas fa-file-excel" style="color:#2E7D32;font-size:20px"></i>',ppt:'<i class="fas fa-file-powerpoint" style="color:#F57C00;font-size:20px"></i>',pptx:'<i class="fas fa-file-powerpoint" style="color:#F57C00;font-size:20px"></i>',img:'<i class="fas fa-image" style="color:#0288D1;font-size:20px"></i>',jpg:'<i class="fas fa-image" style="color:#0288D1;font-size:20px"></i>',png:'<i class="fas fa-image" style="color:#0288D1;font-size:20px"></i>',zip:'<i class="fas fa-file-archive" style="color:#795548;font-size:20px"></i>'};return m[(t||'').toLowerCase()]||'<i class="fas fa-file" style="color:#94A3B8;font-size:20px"></i>';}
+function gType(n){const e=(n||'').split('.').pop().toLowerCase();return['jpg','jpeg','png','gif','webp','bmp'].includes(e)?'img':e;}
+function fmtB(b){if(!b)return'';const k=1024;const s=['B','KB','MB','GB'];const i=Math.floor(Math.log(b)/Math.log(k));return(b/Math.pow(k,i)).toFixed(1)+' '+s[i];}
+function toFY(d){if(!d)return'2568';return String(parseInt(d.split('-')[0])+543);}
+function openMo(id){document.getElementById(id).classList.add('open');}
+function closeMo(id){document.getElementById(id).classList.remove('open');if(id==='moPDF')setTimeout(()=>{const f=document.getElementById('pdfFrame');if(f)f.src='about:blank';},300);}
+function showSpin(msg='Loading...'){document.getElementById('spinOv').style.display='flex';document.getElementById('spinTx').textContent=msg;}
+function hideSpin(){document.getElementById('spinOv').style.display='none';}
+function toggleSb(){const s=document.getElementById('sb');if(window.innerWidth<=768){s.classList.toggle('mob');if(s.classList.contains('mob'))mobOv.style.display='block';else mobOv.style.display='none';}else{s.classList.toggle('collapsed');document.getElementById('mainW').classList.toggle('exp');}}
+function closeMobSb(){document.getElementById('sb').classList.remove('mob');mobOv.style.display='none';}
+function fixDashGrid(){const g=document.getElementById('dGrid');if(g)g.style.gridTemplateColumns=window.innerWidth<700?'1fr':'1fr 1fr';}
+document.querySelectorAll('.mo').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)closeMo(o.id);}));
+const mobOv=document.createElement('div');mobOv.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:99;display:none';mobOv.addEventListener('click',closeMobSb);document.body.appendChild(mobOv);
+window.addEventListener('resize',fixDashGrid);
 </script>
 </body>
 </html>
