@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FSD Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --primary:#1565C0;--primary-dark:#0D47A1;--primary-light:#1976D2;
+  --sidebar-bg:linear-gradient(180deg,#0D47A1 0%,#1565C0 40%,#4A2C6D 100%);
+  --accent-purple:#4A2C6D;--accent-red:#D32F2F;--accent-orange:#F57C00;
+  --accent-yellow:#FBC02D;--accent-cyan:#0288D1;
+  --white:#fff;--gray50:#F8FAFC;--gray100:#F1F5F9;--gray200:#E2E8F0;
+  --gray300:#CBD5E1;--gray400:#94A3B8;--gray500:#64748B;--gray700:#334155;--gray900:#0F172A;
+  --success:#2E7D32;--danger:#C62828;--warning:#E65100;
+  --sidebar-w:260px;--topbar-h:64px;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.12);--shadow-md:0 4px 16px rgba(0,0,0,.12);
+  --radius:8px;--radius-lg:14px;
+}
+body{font-family:'Kanit',sans-serif;background:var(--gray50);color:var(--gray900);min-height:100vh;overflow-x:hidden}
+
+/* ===== LOGIN ===== */
+#loginPage{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0D47A1 0%,#1565C0 40%,#4A2C6D 100%);position:relative;overflow:hidden}
+#loginPage::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.login-card{background:rgba(255,255,255,.97);border-radius:20px;padding:48px 44px;width:100%;max-width:440px;box-shadow:0 24px 64px rgba(0,0,0,.3);position:relative;z-index:1}
+.login-logo{text-align:center;margin-bottom:32px}
+.login-logo .logo-icon{width:72px;height:72px;background:var(--sidebar-bg);border-radius:18px;display:inline-flex;align-items:center;justify-content:center;font-size:32px;color:#fff;margin-bottom:14px;box-shadow:0 8px 24px rgba(21,101,192,.4)}
+.login-logo h1{font-size:22px;font-weight:700;color:var(--primary-dark)}
+.login-logo p{font-size:13px;color:var(--gray500);margin-top:4px}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-size:13px;font-weight:500;color:var(--gray700);margin-bottom:6px}
+.form-control{width:100%;padding:11px 14px 11px 42px;border:1.5px solid var(--gray200);border-radius:var(--radius);font-family:'Kanit',sans-serif;font-size:14px;transition:.2s;outline:none;color:var(--gray900)}
+.form-control:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(21,101,192,.12)}
+.input-wrap{position:relative}
+.input-wrap .icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--gray400);font-size:16px}
+.btn-login{width:100%;padding:13px;background:linear-gradient(135deg,var(--primary),var(--accent-purple));color:#fff;border:none;border-radius:var(--radius);font-family:'Kanit',sans-serif;font-size:15px;font-weight:600;cursor:pointer;transition:.2s;margin-top:4px}
+.btn-login:hover{opacity:.9;transform:translateY(-1px);box-shadow:0 6px 20px rgba(21,101,192,.4)}
+.login-hint{text-align:center;margin-top:18px;font-size:12px;color:var(--gray400)}
+.login-hint span{color:var(--primary);font-weight:500}
+
+/* ===== APP LAYOUT ===== */
+#appPage{display:none;min-height:100vh}
+.sidebar{position:fixed;left:0;top:0;width:var(--sidebar-w);height:100vh;background:var(--sidebar-bg);display:flex;flex-direction:column;z-index:100;transition:.3s;overflow:hidden}
+.sidebar.collapsed{width:0}
+.sidebar-header{padding:22px 20px 16px;border-bottom:1px solid rgba(255,255,255,.1)}
+.sidebar-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.sidebar-logo .s-icon{width:40px;height:40px;background:rgba(255,255,255,.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;flex-shrink:0}
+.sidebar-logo span{font-size:15px;font-weight:700;color:#fff;letter-spacing:.5px;white-space:nowrap}
+.sidebar-user{padding:14px 20px;border-bottom:1px solid rgba(255,255,255,.1)}
+.user-avatar{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.2);display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0}
+.user-info{display:flex;align-items:center;gap:10px}
+.user-info .name{font-size:13px;font-weight:500;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-info .role-badge{font-size:10px;background:rgba(255,255,255,.2);color:#fff;padding:2px 8px;border-radius:20px;white-space:nowrap}
+.sidebar-nav{flex:1;overflow-y:auto;padding:12px 0}
+.nav-section{padding:8px 20px 4px;font-size:10px;font-weight:600;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:1.5px;white-space:nowrap}
+.nav-item{display:flex;align-items:center;gap:12px;padding:11px 20px;color:rgba(255,255,255,.75);text-decoration:none;font-size:13.5px;font-weight:400;cursor:pointer;transition:.15s;white-space:nowrap;border:none;background:none;width:100%;text-align:left}
+.nav-item:hover{background:rgba(255,255,255,.1);color:#fff}
+.nav-item.active{background:rgba(255,255,255,.18);color:#fff;font-weight:600;border-right:3px solid var(--accent-yellow)}
+.nav-item .nav-icon{width:20px;text-align:center;font-size:15px;flex-shrink:0}
+.nav-badge{margin-left:auto;background:var(--accent-orange);color:#fff;font-size:10px;padding:2px 7px;border-radius:20px}
+.sidebar-footer{padding:14px 20px;border-top:1px solid rgba(255,255,255,.1)}
+.btn-logout{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.7);font-family:'Kanit',sans-serif;font-size:13px;cursor:pointer;border:none;background:none;padding:8px 12px;border-radius:var(--radius);transition:.15s;width:100%}
+.btn-logout:hover{background:rgba(220,38,38,.2);color:#fff}
+
+/* ===== MAIN ===== */
+.main-wrap{margin-left:var(--sidebar-w);transition:.3s;min-height:100vh;display:flex;flex-direction:column}
+.main-wrap.expanded{margin-left:0}
+.topbar{height:var(--topbar-h);background:#fff;border-bottom:1px solid var(--gray200);display:flex;align-items:center;padding:0 28px;gap:14px;position:sticky;top:0;z-index:50;box-shadow:var(--shadow-sm)}
+.btn-menu-toggle{display:none;background:none;border:none;font-size:20px;color:var(--gray500);cursor:pointer;padding:6px}
+.topbar-title{font-size:17px;font-weight:600;color:var(--gray900);flex:1}
+.topbar-actions{display:flex;align-items:center;gap:10px}
+.topbar-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent-purple));color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;cursor:pointer}
+.content{flex:1;padding:28px}
+
+/* ===== CARDS ===== */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-bottom:28px}
+.stat-card{background:#fff;border-radius:var(--radius-lg);padding:22px 24px;box-shadow:var(--shadow-sm);border:1px solid var(--gray200);display:flex;align-items:center;gap:18px;transition:.2s}
+.stat-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.stat-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;flex-shrink:0}
+.stat-icon.blue{background:linear-gradient(135deg,#1565C0,#1976D2)}
+.stat-icon.purple{background:linear-gradient(135deg,#4A2C6D,#7B1FA2)}
+.stat-icon.orange{background:linear-gradient(135deg,#F57C00,#FB8C00)}
+.stat-icon.cyan{background:linear-gradient(135deg,#0288D1,#039BE5)}
+.stat-icon.red{background:linear-gradient(135deg,#C62828,#D32F2F)}
+.stat-icon.green{background:linear-gradient(135deg,#2E7D32,#388E3C)}
+.stat-info .value{font-size:26px;font-weight:700;color:var(--gray900);line-height:1.2}
+.stat-info .label{font-size:12px;color:var(--gray500);margin-top:4px;font-weight:400}
+
+/* ===== SECTION ===== */
+.section-card{background:#fff;border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);border:1px solid var(--gray200);margin-bottom:24px}
+.section-header{padding:18px 24px;border-bottom:1px solid var(--gray100);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.section-header h3{font-size:15px;font-weight:600;color:var(--gray900);display:flex;align-items:center;gap:8px}
+.section-body{padding:20px 24px}
+
+/* ===== TABLE ===== */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:900px}
+th{background:var(--gray50);color:var(--gray500);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.8px;padding:11px 14px;text-align:left;border-bottom:1px solid var(--gray200);white-space:nowrap}
+td{padding:12px 14px;border-bottom:1px solid var(--gray100);color:var(--gray700);vertical-align:middle}
+tr:hover td{background:var(--gray50)}
+tr:last-child td{border-bottom:none}
+
+/* ===== BADGES ===== */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap}
+.badge-blue{background:#E3F2FD;color:#1565C0}
+.badge-purple{background:#EDE7F6;color:#4A2C6D}
+.badge-orange{background:#FFF3E0;color:#E65100}
+.badge-red{background:#FFEBEE;color:#C62828}
+.badge-green{background:#E8F5E9;color:#2E7D32}
+.badge-yellow{background:#FFFDE7;color:#F57F17}
+.badge-cyan{background:#E1F5FE;color:#0277BD}
+.badge-gray{background:var(--gray100);color:var(--gray500)}
+
+/* ===== BUTTONS ===== */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:var(--radius);font-family:'Kanit',sans-serif;font-size:13px;font-weight:500;cursor:pointer;border:none;transition:.15s;text-decoration:none;white-space:nowrap}
+.btn:hover{opacity:.88;transform:translateY(-1px)}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff}
+.btn-purple{background:linear-gradient(135deg,var(--accent-purple),#7B1FA2);color:#fff}
+.btn-danger{background:linear-gradient(135deg,var(--accent-red),#E53935);color:#fff}
+.btn-success{background:linear-gradient(135deg,#2E7D32,#43A047);color:#fff}
+.btn-outline{background:#fff;border:1.5px solid var(--gray300);color:var(--gray700)}
+.btn-outline:hover{border-color:var(--primary);color:var(--primary);background:#EEF2FF}
+.btn-sm{padding:5px 11px;font-size:12px}
+.btn-icon{width:32px;height:32px;padding:0;justify-content:center;border-radius:var(--radius)}
+
+/* ===== FILTERS ===== */
+.filter-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:20px}
+.filter-group{display:flex;flex-direction:column;gap:5px;min-width:160px}
+.filter-group label{font-size:12px;font-weight:500;color:var(--gray500)}
+.filter-input{padding:8px 12px;border:1.5px solid var(--gray200);border-radius:var(--radius);font-family:'Kanit',sans-serif;font-size:13px;outline:none;color:var(--gray900);transition:.2s;background:#fff}
+.filter-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(21,101,192,.1)}
+select.filter-input{cursor:pointer}
+
+/* ===== MODAL ===== */
+.modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:999;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:.2s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{background:#fff;border-radius:var(--radius-lg);width:100%;max-width:580px;max-height:90vh;overflow-y:auto;box-shadow:0 24px 64px rgba(0,0,0,.2);transform:scale(.95);transition:.2s}
+.modal-overlay.open .modal{transform:scale(1)}
+.modal-header{padding:22px 24px 18px;border-bottom:1px solid var(--gray100);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:1}
+.modal-header h3{font-size:16px;font-weight:600;color:var(--gray900);display:flex;align-items:center;gap:8px}
+.modal-close{background:none;border:none;font-size:18px;color:var(--gray400);cursor:pointer;width:32px;height:32px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;transition:.15s}
+.modal-close:hover{background:var(--gray100);color:var(--gray700)}
+.modal-body{padding:22px 24px}
+.modal-footer{padding:16px 24px;border-top:1px solid var(--gray100);display:flex;justify-content:flex-end;gap:10px}
+
+/* ===== FORM ===== */
+.form-row{display:grid;gap:16px;margin-bottom:16px}
+.form-row.cols2{grid-template-columns:1fr 1fr}
+.form-field{display:flex;flex-direction:column;gap:6px}
+.form-field label{font-size:12.5px;font-weight:500;color:var(--gray700)}
+.form-field input,.form-field select,.form-field textarea{padding:9px 13px;border:1.5px solid var(--gray200);border-radius:var(--radius);font-family:'Kanit',sans-serif;font-size:13.5px;outline:none;transition:.2s;color:var(--gray900);width:100%;background:#fff}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(21,101,192,.1)}
+.form-field textarea{resize:vertical;min-height:80px}
+
+/* ===== DRAG DROP ===== */
+.drop-zone{border:2px dashed var(--gray300);border-radius:var(--radius-lg);padding:32px 20px;text-align:center;cursor:pointer;transition:.2s;background:var(--gray50)}
+.drop-zone:hover,.drop-zone.drag-over{border-color:var(--primary);background:#EEF2FF}
+.drop-zone .dz-icon{font-size:36px;color:var(--gray400);margin-bottom:10px}
+.drop-zone .dz-text{font-size:13px;color:var(--gray500)}
+.drop-zone .dz-sub{font-size:11.5px;color:var(--gray400);margin-top:4px}
+.file-list{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.file-item{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--gray200);border-radius:var(--radius);padding:8px 12px;font-size:12.5px}
+.file-item .f-icon{color:var(--primary);font-size:16px}
+.file-item .f-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file-item .f-size{color:var(--gray400);font-size:11px;white-space:nowrap}
+.file-item .f-del{background:none;border:none;color:var(--gray400);cursor:pointer;font-size:13px;padding:2px 5px;border-radius:4px;transition:.15s}
+.file-item .f-del:hover{color:var(--accent-red);background:#FFEBEE}
+
+/* ===== SPINNER ===== */
+.spinner-overlay{position:fixed;inset:0;background:rgba(255,255,255,.7);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;display:none}
+.spinner{width:44px;height:44px;border:4px solid var(--gray200);border-top-color:var(--primary);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spinner-text{font-size:14px;color:var(--gray700);font-weight:500}
+
+/* ===== CHART ===== */
+.chart-wrap{position:relative;height:280px}
+
+/* ===== PAGE SECTIONS ===== */
+.page{display:none}
+.page.active{display:block}
+
+/* ===== SHEET VIEWER ===== */
+.sheet-input-row{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.sheet-input-row input{flex:1;min-width:220px;padding:9px 14px;border:1.5px solid var(--gray200);border-radius:var(--radius);font-family:'Kanit',sans-serif;font-size:13px;outline:none;transition:.2s}
+.sheet-input-row input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(21,101,192,.1)}
+.sheet-table-wrap{overflow-x:auto;max-height:420px;overflow-y:auto;border-radius:var(--radius)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.mobile-open{transform:translateX(0)}
+  .main-wrap{margin-left:0!important}
+  .btn-menu-toggle{display:block}
+  .form-row.cols2{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:repeat(2,1fr)}
+  .content{padding:16px}
+  .topbar{padding:0 16px}
+  .filter-bar{gap:8px}
+  .filter-group{min-width:120px}
+}
+@media(max-width:480px){
+  .stat-grid{grid-template-columns:1fr}
+  .login-card{padding:32px 22px}
+}
+
+.color-strip{height:4px;background:linear-gradient(90deg,var(--primary),var(--accent-purple),var(--accent-cyan),var(--accent-orange),var(--accent-yellow));border-radius:4px 4px 0 0}
+.topbar-breadcrumb{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--gray400)}
+.topbar-breadcrumb span{color:var(--primary);font-weight:500}
+
+.empty-state{text-align:center;padding:48px 24px;color:var(--gray400)}
+.empty-state i{font-size:48px;margin-bottom:14px;opacity:.5}
+.empty-state p{font-size:14px}
+
+.profile-card{max-width:460px}
+
+/* ===== TRACKING STATUS ===== */
+.track-pipeline{display:flex;align-items:flex-start;gap:0;overflow-x:auto;padding:8px 0 20px;margin-bottom:4px}
+.track-step{display:flex;flex-direction:column;align-items:center;position:relative;min-width:110px;flex:1}
+.track-step:not(:last-child)::after{content:'';position:absolute;top:22px;left:calc(50% + 22px);width:calc(100% - 44px);height:3px;background:var(--gray200);z-index:0;transition:.4s}
+.track-step.done:not(:last-child)::after{background:linear-gradient(90deg,#2E7D32,#43A047)}
+.track-step.current:not(:last-child)::after{background:linear-gradient(90deg,#1565C0,var(--gray200))}
+.track-dot{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;z-index:1;position:relative;border:3px solid var(--gray200);background:#fff;transition:.3s;flex-shrink:0}
+.track-step.done .track-dot{background:#E8F5E9;border-color:#2E7D32;color:#2E7D32}
+.track-step.current .track-dot{background:#E3F2FD;border-color:#1565C0;color:#1565C0;box-shadow:0 0 0 5px rgba(21,101,192,.12)}
+.track-step.pending .track-dot{background:var(--gray50);border-color:var(--gray300);color:var(--gray400)}
+.track-step.rejected .track-dot{background:#FFEBEE;border-color:#C62828;color:#C62828}
+.track-label{font-size:11px;font-weight:600;margin-top:8px;color:var(--gray700);text-align:center;white-space:nowrap}
+.track-sub{font-size:10px;color:var(--gray400);text-align:center;margin-top:2px}
+.track-step.current .track-label{color:var(--primary)}
+.track-step.done .track-label{color:#2E7D32}
+.track-step.rejected .track-label{color:#C62828}
+
+.track-card{background:#fff;border-radius:var(--radius-lg);border:1px solid var(--gray200);box-shadow:var(--shadow-sm);margin-bottom:14px;overflow:hidden;transition:.2s}
+.track-card:hover{box-shadow:var(--shadow-md);transform:translateY(-1px)}
+.track-card-header{padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;flex-wrap:wrap}
+.track-card-header .doc-info{flex:1;min-width:0}
+.track-card-header .doc-num{font-size:12px;font-weight:700;color:var(--primary);font-family:monospace}
+.track-card-header .doc-title{font-size:13.5px;font-weight:600;color:var(--gray900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px}
+.track-card-header .doc-meta{font-size:11px;color:var(--gray400);margin-top:2px}
+.track-card-body{border-top:1px solid var(--gray100);padding:18px 20px 12px;display:none}
+.track-card-body.open{display:block}
+.status-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700}
+.sp-pending{background:#FFF8E1;color:#F57F17}
+.sp-inprogress{background:#E3F2FD;color:#1565C0}
+.sp-done{background:#E8F5E9;color:#2E7D32}
+.sp-rejected{background:#FFEBEE;color:#C62828}
+.sp-waiting{background:#EDE7F6;color:#4A2C6D}
+
+.track-filter-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:16px}
+.track-summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:20px}
+.tscard{border-radius:var(--radius-lg);padding:14px 16px;display:flex;align-items:center;gap:12px}
+.tscard.ts-blue{background:#E3F2FD;border:1px solid #BBDEFB}
+.tscard.ts-green{background:#E8F5E9;border:1px solid #C8E6C9}
+.tscard.ts-orange{background:#FFF3E0;border:1px solid #FFE0B2}
+.tscard.ts-red{background:#FFEBEE;border:1px solid #FFCDD2}
+.tscard.ts-purple{background:#EDE7F6;border:1px solid #D1C4E9}
+.tscard .ts-icon{font-size:22px;width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.tscard.ts-blue .ts-icon{background:#1565C0;color:#fff}
+.tscard.ts-green .ts-icon{background:#2E7D32;color:#fff}
+.tscard.ts-orange .ts-icon{background:#F57C00;color:#fff}
+.tscard.ts-red .ts-icon{background:#C62828;color:#fff}
+.tscard.ts-purple .ts-icon{background:#4A2C6D;color:#fff}
+.tscard .ts-val{font-size:22px;font-weight:700;color:var(--gray900);line-height:1.1}
+.tscard .ts-lbl{font-size:11px;color:var(--gray500);margin-top:2px}
+
+@media(max-width:600px){
+  .track-pipeline{gap:0}
+  .track-step{min-width:80px}
+  .track-label{font-size:10px}
+  .track-sub{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- SPINNER -->
+<div class="spinner-overlay" id="spinnerOverlay">
+  <div class="spinner"></div>
+  <div class="spinner-text">กำลังดำเนินการ...</div>
+</div>
+
+<!-- ===== LOGIN PAGE ===== -->
+<div id="loginPage">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="logo-icon"><i class="fas fa-file-alt"></i></div>
+      <h1>FSD Dashboard</h1>
+      <p>ระบบจัดเก็บเอกสาร — Finance & Strategy Division</p>
+    </div>
+    <div class="form-group">
+      <label>Username</label>
+      <div class="input-wrap">
+        <i class="fas fa-user icon"></i>
+        <input type="text" class="form-control" id="loginUser" placeholder="กรอก Username" value="admin">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <div class="input-wrap">
+        <i class="fas fa-lock icon"></i>
+        <input type="password" class="form-control" id="loginPass" placeholder="กรอก Password" value="1234">
+      </div>
+    </div>
+    <button class="btn-login" onclick="doLogin()"><i class="fas fa-sign-in-alt"></i> เข้าสู่ระบบ</button>
+    <div class="login-hint">ทดสอบ: <span>admin / 1234</span> หรือ <span>staff / 1234</span></div>
+  </div>
+</div>
+
+<!-- ===== APP PAGE ===== -->
+<div id="appPage">
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <div class="color-strip"></div>
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <div class="s-icon"><i class="fas fa-file-alt"></i></div>
+        <span>FSD DASHBOARD</span>
+      </div>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-info">
+        <div class="user-avatar" id="sidebarAvatar">A</div>
+        <div>
+          <div class="name" id="sidebarName">Administrator</div>
+          <div class="role-badge" id="sidebarRole">Admin</div>
+        </div>
+      </div>
+    </div>
+    <nav class="sidebar-nav" id="sidebarNav"></nav>
+    <div class="sidebar-footer">
+      <button class="btn-logout" onclick="doLogout()">
+        <i class="fas fa-sign-out-alt"></i> Sign Out
+      </button>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div class="main-wrap" id="mainWrap">
+    <div class="topbar">
+      <button class="btn-menu-toggle" id="menuToggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+      <div class="topbar-title" id="topbarTitle">Dashboard</div>
+      <div class="topbar-actions">
+        <div class="topbar-avatar" id="topbarAvatar">A</div>
+      </div>
+    </div>
+    <div class="content">
+      <!-- === ADMIN PAGES === -->
+      <div class="page" id="page-dashboard"></div>
+      <div class="page" id="page-users"></div>
+      <div class="page" id="page-alldocs"></div>
+      <div class="page" id="page-categories"></div>
+      <div class="page" id="page-tracking"></div>
+      <div class="page" id="page-sheet"></div>
+      <!-- === STAFF PAGES === -->
+      <div class="page" id="page-staffdash"></div>
+      <div class="page" id="page-profile"></div>
+      <div class="page" id="page-mydocs"></div>
+      <div class="page" id="page-mytracking"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODALS ===== -->
+<!-- User Modal -->
+<div class="modal-overlay" id="modalUser">
+  <div class="modal">
+    <div class="modal-header">
+      <h3><i class="fas fa-user-cog" style="color:var(--primary)"></i> <span id="modalUserTitle">Add User</span></h3>
+      <button class="modal-close" onclick="closeModal('modalUser')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row cols2">
+        <div class="form-field"><label>Username *</label><input type="text" id="fUsername" placeholder="username"></div>
+        <div class="form-field"><label>Password *</label><input type="password" id="fPassword" placeholder="password"></div>
+      </div>
+      <div class="form-row cols2">
+        <div class="form-field"><label>ชื่อ-นามสกุล *</label><input type="text" id="fFullname" placeholder="ชื่อ นามสกุล"></div>
+        <div class="form-field"><label>สังกัด/ฝ่าย *</label><input type="text" id="fDept" placeholder="ฝ่าย/แผนก"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-field"><label>สิทธิ์การใช้งาน</label>
+          <select id="fRole"><option value="staff">Staff</option><option value="admin">Admin</option></select>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('modalUser')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveUser()"><i class="fas fa-save"></i> Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Doc Modal -->
+<div class="modal-overlay" id="modalDoc">
+  <div class="modal" style="max-width:640px">
+    <div class="modal-header">
+      <h3><i class="fas fa-file-plus" style="color:var(--primary)"></i> <span id="modalDocTitle">Add Document</span></h3>
+      <button class="modal-close" onclick="closeModal('modalDoc')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row cols2">
+        <div class="form-field"><label>เลขที่ Department *</label><input type="text" id="dDeptNo" placeholder="เช่น DOC-001"></div>
+        <div class="form-field"><label>วันที่ Department *</label><input type="date" id="dDeptDate"></div>
+      </div>
+      <div class="form-row cols2">
+        <div class="form-field"><label>เลขที่ FSD *</label><input type="text" id="dFsdNo" placeholder="เช่น FSD-001"></div>
+        <div class="form-field"><label>วันที่ FSD *</label><input type="date" id="dFsdDate"></div>
+      </div>
+      <div class="form-row cols2">
+        <div class="form-field"><label>เลขที่เอกสาร</label><input type="text" id="dDocNo" placeholder="เลขที่เอกสาร"></div>
+        <div class="form-field"><label>วันที่เอกสาร</label><input type="date" id="dDocDate"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-field"><label>ชื่อเรื่อง *</label><input type="text" id="dSubject" placeholder="ชื่อเรื่อง/หัวข้อ"></div>
+      </div>
+      <div class="form-row cols2">
+        <div class="form-field"><label>ประเภทเอกสาร *</label>
+          <select id="dCategory">
+            <option value="">-- เลือกประเภท --</option>
+          </select>
+        </div>
+        <div class="form-field"><label>หน่วยงาน *</label><input type="text" id="dOrg" placeholder="หน่วยงาน"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-field"><label>ผู้รับผิดชอบ</label><input type="text" id="dOwner" placeholder="ชื่อผู้รับผิดชอบ"></div>
+      </div>
+      <div class="form-field" style="margin-top:4px">
+        <label>ไฟล์แนบ (Drag & Drop)</label>
+        <div class="drop-zone" id="dropZone">
+          <div class="dz-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+          <div class="dz-text">ลากไฟล์มาวางที่นี่ หรือ คลิกเพื่อเลือกไฟล์</div>
+          <div class="dz-sub">รองรับทุกประเภทไฟล์ · ไฟล์ละไม่เกิน 50MB</div>
+        </div>
+        <input type="file" id="fileInput" multiple style="display:none">
+        <div class="file-list" id="fileList"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('modalDoc')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveDoc()"><i class="fas fa-save"></i> Save Document</button>
+    </div>
+  </div>
+</div>
+
+<!-- Category Modal -->
+<div class="modal-overlay" id="modalCategory">
+  <div class="modal" style="max-width:420px">
+    <div class="modal-header">
+      <h3><i class="fas fa-tags" style="color:var(--accent-orange)"></i> <span id="modalCatTitle">Add Category</span></h3>
+      <button class="modal-close" onclick="closeModal('modalCategory')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-field"><label>ชื่อประเภทเอกสาร *</label><input type="text" id="fCatName" placeholder="ชื่อประเภท"></div>
+      <div class="form-field" style="margin-top:14px"><label>คำอธิบาย</label><textarea id="fCatDesc" placeholder="คำอธิบายประเภทเอกสาร"></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('modalCategory')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveCat()"><i class="fas fa-save"></i> Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===========================
+// DATA STORE
+// ===========================
+let currentUser = null;
+let editingUserId = null;
+let editingDocId = null;
+let editingCatId = null;
+let selectedFiles = [];
+let chartInstance = null;
+let docFilter = {dateFrom:'',dateTo:'',category:'',search:''};
+
+const DB = {
+  users: [
+    {id:1,username:'admin',password:'1234',fullname:'สมชาย ผู้ดูแลระบบ',dept:'IT Department',role:'admin'},
+    {id:2,username:'staff',password:'1234',fullname:'สมหญิง เจ้าหน้าที่',dept:'Finance Division',role:'staff'},
+    {id:3,username:'staff2',password:'1234',fullname:'วิชัย รับผิดชอบ',dept:'Strategy Division',role:'staff'},
+  ],
+  categories: [
+    {id:1,name:'หนังสือราชการ',desc:'เอกสารราชการทั่วไป'},
+    {id:2,name:'รายงานการประชุม',desc:'รายงานการประชุมต่างๆ'},
+    {id:3,name:'สัญญา/MOU',desc:'สัญญาและบันทึกข้อตกลง'},
+    {id:4,name:'งบประมาณ',desc:'เอกสารการเงินและงบประมาณ'},
+    {id:5,name:'แผนงาน',desc:'แผนการดำเนินงาน'},
+    {id:6,name:'คำสั่ง',desc:'คำสั่งและประกาศ'},
+  ],
+  documents: [
+    {id:1,deptNo:'DOC-001',deptDate:'2025-01-10',fsdNo:'FSD-2568-001',fsdDate:'2025-01-12',docNo:'ศธ.1234/001',docDate:'2025-01-08',subject:'ขออนุมัติงบประมาณโครงการพัฒนาระบบ IT',category:'งบประมาณ',org:'ฝ่ายไอที',owner:'สมชาย ผู้ดูแลระบบ',files:['งบประมาณ_IT.pdf'],ownerId:1,fiscal:'2568'},
+    {id:2,deptNo:'DOC-002',deptDate:'2025-01-15',fsdNo:'FSD-2568-002',fsdDate:'2025-01-17',docNo:'ศธ.1234/002',docDate:'2025-01-14',subject:'รายงานการประชุมคณะกรรมการบริหาร ครั้งที่ 1/2568',category:'รายงานการประชุม',org:'สำนักงานผู้บริหาร',owner:'สมหญิง เจ้าหน้าที่',files:['ประชุม_คณะกรรมการ.pdf','เอกสารประกอบ.docx'],ownerId:2,fiscal:'2568'},
+    {id:3,deptNo:'DOC-003',deptDate:'2025-02-05',fsdNo:'FSD-2568-003',fsdDate:'2025-02-07',docNo:'ศธ.1234/003',docDate:'2025-02-03',subject:'MOU ความร่วมมือทางวิชาการกับมหาวิทยาลัยเทคโนโลยี',category:'สัญญา/MOU',org:'ฝ่ายวิชาการ',owner:'วิชัย รับผิดชอบ',files:['MOU_มหาวิทยาลัย.pdf'],ownerId:3,fiscal:'2568'},
+    {id:4,deptNo:'DOC-004',deptDate:'2025-02-20',fsdNo:'FSD-2568-004',fsdDate:'2025-02-22',docNo:'ศธ.1234/004',docDate:'2025-02-18',subject:'คำสั่งแต่งตั้งคณะทำงานด้านดิจิทัล',category:'คำสั่ง',org:'สำนักงานผู้บริหาร',owner:'สมชาย ผู้ดูแลระบบ',files:['คำสั่งแต่งตั้ง.pdf'],ownerId:1,fiscal:'2568'},
+    {id:5,deptNo:'DOC-005',deptDate:'2025-03-10',fsdNo:'FSD-2568-005',fsdDate:'2025-03-12',docNo:'ศธ.1234/005',docDate:'2025-03-08',subject:'แผนยุทธศาสตร์การพัฒนาองค์กร ปี 2568-2572',category:'แผนงาน',org:'ฝ่ายนโยบาย',owner:'สมหญิง เจ้าหน้าที่',files:['แผนยุทธศาสตร์.pdf','สรุปผล.xlsx'],ownerId:2,fiscal:'2568'},
+  ],
+  nextId: {user:4, doc:6, cat:7, track:6},
+  sheetUrl: '',
+  sheetData: [],
+  tracking: [
+    {id:1,docId:1,fsdNo:'FSD-2568-001',subject:'ขออนุมัติงบประมาณโครงการพัฒนาระบบ IT',ownerId:1,owner:'สมชาย ผู้ดูแลระบบ',org:'ฝ่ายไอที',currentStep:4,overallStatus:'done',note:'อนุมัติแล้ว รอเบิกจ่าย',updatedDate:'2025-01-20',
+      steps:[
+        {key:'submit',label:'ยื่นเอกสาร',icon:'fa-paper-plane',status:'done',date:'2025-01-12',by:'สมชาย ผู้ดูแลระบบ',note:'ส่งเข้าระบบ FSD'},
+        {key:'review',label:'ตรวจสอบ',icon:'fa-search',status:'done',date:'2025-01-14',by:'เจ้าหน้าที่ FSD',note:'เอกสารครบถ้วน'},
+        {key:'approve1',label:'อนุมัติชั้นต้น',icon:'fa-user-check',status:'done',date:'2025-01-16',by:'ผู้อำนวยการ',note:''},
+        {key:'approve2',label:'อนุมัติขั้นสุดท้าย',icon:'fa-stamp',status:'done',date:'2025-01-18',by:'รองผู้บริหาร',note:'อนุมัติงบ 500,000 บาท'},
+        {key:'complete',label:'เสร็จสิ้น',icon:'fa-check-circle',status:'done',date:'2025-01-20',by:'ระบบ',note:'ดำเนินการแล้ว'},
+      ]},
+    {id:2,docId:2,fsdNo:'FSD-2568-002',subject:'รายงานการประชุมคณะกรรมการบริหาร ครั้งที่ 1/2568',ownerId:2,owner:'สมหญิง เจ้าหน้าที่',org:'สำนักงานผู้บริหาร',currentStep:2,overallStatus:'inprogress',note:'อยู่ระหว่างรออนุมัติชั้นต้น',updatedDate:'2025-01-22',
+      steps:[
+        {key:'submit',label:'ยื่นเอกสาร',icon:'fa-paper-plane',status:'done',date:'2025-01-17',by:'สมหญิง เจ้าหน้าที่',note:''},
+        {key:'review',label:'ตรวจสอบ',icon:'fa-search',status:'done',date:'2025-01-19',by:'เจ้าหน้าที่ FSD',note:'เอกสารครบถ้วน'},
+        {key:'approve1',label:'อนุมัติชั้นต้น',icon:'fa-user-check',status:'current',date:'',by:'',note:'รออนุมัติ'},
+        {key:'approve2',label:'อนุมัติขั้นสุดท้าย',icon:'fa-stamp',status:'pending',date:'',by:'',note:''},
+        {key:'complete',label:'เสร็จสิ้น',icon:'fa-check-circle',status:'pending',date:'',by:'',note:''},
+      ]},
+    {id:3,docId:3,fsdNo:'FSD-2568-003',subject:'MOU ความร่วมมือทางวิชาการกับมหาวิทยาลัยเทคโนโลยี',ownerId:3,owner:'วิชัย รับผิดชอบ',org:'ฝ่ายวิชาการ',currentStep:1,overallStatus:'inprogress',note:'อยู่ระหว่างตรวจสอบเอกสาร',updatedDate:'2025-02-09',
+      steps:[
+        {key:'submit',label:'ยื่นเอกสาร',icon:'fa-paper-plane',status:'done',date:'2025-02-07',by:'วิชัย รับผิดชอบ',note:''},
+        {key:'review',label:'ตรวจสอบ',icon:'fa-search',status:'current',date:'',by:'เจ้าหน้าที่ FSD',note:'รอตรวจสอบความถูกต้อง'},
+        {key:'approve1',label:'อนุมัติชั้นต้น',icon:'fa-user-check',status:'pending',date:'',by:'',note:''},
+        {key:'approve2',label:'อนุมัติขั้นสุดท้าย',icon:'fa-stamp',status:'pending',date:'',by:'',note:''},
+        {key:'complete',label:'เสร็จสิ้น',icon:'fa-check-circle',status:'pending',date:'',by:'',note:''},
+      ]},
+    {id:4,docId:4,fsdNo:'FSD-2568-004',subject:'คำสั่งแต่งตั้งคณะทำงานด้านดิจิทัล',ownerId:1,owner:'สมชาย ผู้ดูแลระบบ',org:'สำนักงานผู้บริหาร',currentStep:1,overallStatus:'rejected',note:'เอกสารไม่ครบ ต้องแก้ไขและยื่นใหม่',updatedDate:'2025-02-25',
+      steps:[
+        {key:'submit',label:'ยื่นเอกสาร',icon:'fa-paper-plane',status:'done',date:'2025-02-22',by:'สมชาย ผู้ดูแลระบบ',note:''},
+        {key:'review',label:'ตรวจสอบ',icon:'fa-search',status:'rejected',date:'2025-02-25',by:'เจ้าหน้าที่ FSD',note:'เอกสารประกอบไม่ครบตามระเบียบ'},
+        {key:'approve1',label:'อนุมัติชั้นต้น',icon:'fa-user-check',status:'pending',date:'',by:'',note:''},
+        {key:'approve2',label:'อนุมัติขั้นสุดท้าย',icon:'fa-stamp',status:'pending',date:'',by:'',note:''},
+        {key:'complete',label:'เสร็จสิ้น',icon:'fa-check-circle',status:'pending',date:'',by:'',note:''},
+      ]},
+    {id:5,docId:5,fsdNo:'FSD-2568-005',subject:'แผนยุทธศาสตร์การพัฒนาองค์กร ปี 2568-2572',ownerId:2,owner:'สมหญิง เจ้าหน้าที่',org:'ฝ่ายนโยบาย',currentStep:3,overallStatus:'waiting',note:'รอผู้บริหารระดับสูงลงนาม',updatedDate:'2025-03-18',
+      steps:[
+        {key:'submit',label:'ยื่นเอกสาร',icon:'fa-paper-plane',status:'done',date:'2025-03-12',by:'สมหญิง เจ้าหน้าที่',note:''},
+        {key:'review',label:'ตรวจสอบ',icon:'fa-search',status:'done',date:'2025-03-14',by:'เจ้าหน้าที่ FSD',note:'ผ่านการตรวจสอบ'},
+        {key:'approve1',label:'อนุมัติชั้นต้น',icon:'fa-user-check',status:'done',date:'2025-03-16',by:'ผู้อำนวยการ',note:''},
+        {key:'approve2',label:'อนุมัติขั้นสุดท้าย',icon:'fa-stamp',status:'current',date:'',by:'',note:'รอผู้บริหารลงนาม'},
+        {key:'complete',label:'เสร็จสิ้น',icon:'fa-check-circle',status:'pending',date:'',by:'',note:''},
+      ]},
+  ],
+};
+
+// ===========================
+// AUTH
+// ===========================
+function doLogin(){
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value.trim();
+  const user = DB.users.find(x=>x.username===u && x.password===p);
+  if(!user){
+    Swal.fire({icon:'error',title:'เข้าสู่ระบบไม่สำเร็จ',text:'Username หรือ Password ไม่ถูกต้อง',confirmButtonColor:'var(--primary)'});
+    return;
+  }
+  currentUser = user;
+  showApp();
+}
+document.getElementById('loginPass').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
+
+function doLogout(){
+  Swal.fire({title:'Sign Out?',text:'ต้องการออกจากระบบ?',icon:'question',showCancelButton:true,confirmButtonText:'Sign Out',cancelButtonText:'Cancel',confirmButtonColor:'var(--accent-red)'})
+  .then(r=>{if(r.isConfirmed){currentUser=null;document.getElementById('loginPage').style.display='flex';document.getElementById('appPage').style.display='none';}});
+}
+
+// ===========================
+// APP INIT
+// ===========================
+function showApp(){
+  document.getElementById('loginPage').style.display='none';
+  document.getElementById('appPage').style.display='block';
+  const a = currentUser.fullname.split(' ');
+  const initials = (a[0]?.[0]||'')+(a[1]?.[0]||'');
+  document.getElementById('sidebarAvatar').textContent = initials||currentUser.username[0].toUpperCase();
+  document.getElementById('topbarAvatar').textContent = initials||currentUser.username[0].toUpperCase();
+  document.getElementById('sidebarName').textContent = currentUser.fullname;
+  document.getElementById('sidebarRole').textContent = currentUser.role==='admin'?'Admin':'Staff';
+  buildNav();
+  if(currentUser.role==='admin') navigateTo('dashboard');
+  else navigateTo('staffdash');
+}
+
+function buildNav(){
+  const nav = document.getElementById('sidebarNav');
+  nav.innerHTML='';
+  if(currentUser.role==='admin'){
+    nav.innerHTML=`
+    <div class="nav-section">Overview</div>
+    <button class="nav-item" onclick="navigateTo('dashboard')"><span class="nav-icon"><i class="fas fa-tachometer-alt"></i></span>Dashboard</button>
+    <div class="nav-section">Management</div>
+    <button class="nav-item" onclick="navigateTo('alldocs')"><span class="nav-icon"><i class="fas fa-file-alt"></i></span>All Documents</button>
+    <button class="nav-item" onclick="navigateTo('tracking')"><span class="nav-icon"><i class="fas fa-route"></i></span>Document Tracking</button>
+    <button class="nav-item" onclick="navigateTo('categories')"><span class="nav-icon"><i class="fas fa-tags"></i></span>Document Categories</button>
+    <button class="nav-item" onclick="navigateTo('users')"><span class="nav-icon"><i class="fas fa-users-cog"></i></span>User Management</button>
+    <div class="nav-section">Tools</div>
+    <button class="nav-item" onclick="navigateTo('sheet')"><span class="nav-icon"><i class="fas fa-table"></i></span>Google Sheet Viewer</button>`;
+  } else {
+    nav.innerHTML=`
+    <div class="nav-section">Overview</div>
+    <button class="nav-item" onclick="navigateTo('staffdash')"><span class="nav-icon"><i class="fas fa-home"></i></span>Dashboard</button>
+    <div class="nav-section">My Work</div>
+    <button class="nav-item" onclick="navigateTo('mydocs')"><span class="nav-icon"><i class="fas fa-folder-open"></i></span>My Documents</button>
+    <button class="nav-item" onclick="navigateTo('mytracking')"><span class="nav-icon"><i class="fas fa-search-location"></i></span>Track My Documents</button>
+    <div class="nav-section">Account</div>
+    <button class="nav-item" onclick="navigateTo('profile')"><span class="nav-icon"><i class="fas fa-user-edit"></i></span>Edit Profile</button>`;
+  }
+}
+
+function navigateTo(page){
+  document.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(p=>{p.classList.remove('active');p.innerHTML='';});
+  // highlight nav
+  document.querySelectorAll('.nav-item').forEach(i=>{
+    if(i.getAttribute('onclick')&&i.getAttribute('onclick').includes(`'${page}'`)) i.classList.add('active');
+  });
+  const pageTitles={dashboard:'Dashboard',users:'User Management',alldocs:'All Documents',categories:'Document Categories',tracking:'Document Tracking',sheet:'Google Sheet Viewer',staffdash:'Dashboard',profile:'Edit Profile',mydocs:'My Documents',mytracking:'Track My Documents'};
+  document.getElementById('topbarTitle').textContent = pageTitles[page]||page;
+  const el = document.getElementById('page-'+page);
+  if(el){el.classList.add('active');renderPage(page,el);}
+  // close mobile sidebar
+  if(window.innerWidth<=768) document.getElementById('sidebar').classList.remove('mobile-open');
+}
+
+function renderPage(page, el){
+  switch(page){
+    case 'dashboard': renderDashboard(el);break;
+    case 'users': renderUsers(el);break;
+    case 'alldocs': renderAllDocs(el);break;
+    case 'categories': renderCategories(el);break;
+    case 'tracking': renderTracking(el, false);break;
+    case 'sheet': renderSheet(el);break;
+    case 'staffdash': renderStaffDash(el);break;
+    case 'profile': renderProfile(el);break;
+    case 'mydocs': renderMyDocs(el);break;
+    case 'mytracking': renderTracking(el, true);break;
+  }
+}
+
+// ===========================
+// DASHBOARD (ADMIN)
+// ===========================
+function renderDashboard(el){
+  const totalDocs = DB.documents.length;
+  const totalCats = DB.categories.length;
+  const totalUsers = DB.users.length;
+  const fiscalMap = {};
+  DB.documents.forEach(d=>{fiscalMap[d.fiscal]=(fiscalMap[d.fiscal]||0)+1});
+  const fiscal2568 = fiscalMap['2568']||0;
+  
+  // category count
+  const catCount = {};
+  DB.categories.forEach(c=>{catCount[c.name]=0});
+  DB.documents.forEach(d=>{if(catCount[d.category]!==undefined)catCount[d.category]++;else catCount[d.category]=(catCount[d.category]||0)+1});
+
+  el.innerHTML=`
+  <div class="stat-grid">
+    <div class="stat-card"><div class="stat-icon blue"><i class="fas fa-file-alt"></i></div><div class="stat-info"><div class="value">${totalDocs}</div><div class="label">Total Documents</div></div></div>
+    <div class="stat-card"><div class="stat-icon purple"><i class="fas fa-tags"></i></div><div class="stat-info"><div class="value">${totalCats}</div><div class="label">Document Categories</div></div></div>
+    <div class="stat-card"><div class="stat-icon orange"><i class="fas fa-users"></i></div><div class="stat-info"><div class="value">${totalUsers}</div><div class="label">Total Users</div></div></div>
+    <div class="stat-card"><div class="stat-icon cyan"><i class="fas fa-calendar-alt"></i></div><div class="stat-info"><div class="value">${fiscal2568}</div><div class="label">FY 2568 Documents</div></div></div>
+  </div>
+  <div class="section-card">
+    <div class="section-header"><h3><i class="fas fa-chart-bar" style="color:var(--primary)"></i> Documents by Category</h3></div>
+    <div class="section-body"><div class="chart-wrap"><canvas id="barChart"></canvas></div></div>
+  </div>
+  <div class="section-card">
+    <div class="section-header"><h3><i class="fas fa-clock" style="color:var(--accent-orange)"></i> Recent Documents</h3></div>
+    <div class="section-body">
+      <div class="table-wrap"><table>
+        <thead><tr><th>เลขที่ FSD</th><th>ชื่อเรื่อง</th><th>ประเภท</th><th>หน่วยงาน</th><th>วันที่</th></tr></thead>
+        <tbody>${DB.documents.slice(-5).reverse().map(d=>`
+          <tr><td><code>${d.fsdNo}</code></td><td>${d.subject}</td><td><span class="badge badge-blue">${d.category}</span></td><td>${d.org}</td><td>${d.fsdDate}</td></tr>`).join('')}
+        </tbody>
+      </table></div>
+    </div>
+  </div>`;
+
+  // Draw chart
+  setTimeout(()=>{
+    const ctx = document.getElementById('barChart');
+    if(!ctx) return;
+    const colors=['#1565C0','#4A2C6D','#F57C00','#D32F2F','#0288D1','#2E7D32','#FBC02D','#E91E63'];
+    new Chart(ctx,{type:'bar',data:{
+      labels:Object.keys(catCount),
+      datasets:[{label:'จำนวนเอกสาร',data:Object.values(catCount),backgroundColor:Object.keys(catCount).map((_,i)=>colors[i%colors.length]+'CC'),borderColor:Object.keys(catCount).map((_,i)=>colors[i%colors.length]),borderWidth:2,borderRadius:6}]
+    },options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{title:i=>`ประเภท: ${i[0].label}`}}},scales:{y:{beginAtZero:true,ticks:{stepSize:1,font:{family:'Kanit'}}},x:{ticks:{font:{family:'Kanit',size:11}}}}}});
+  },100);
+}
+
+// ===========================
+// USERS
+// ===========================
+function renderUsers(el){
+  el.innerHTML=`
+  <div class="section-card">
+    <div class="section-header">
+      <h3><i class="fas fa-users" style="color:var(--primary)"></i> User Management</h3>
+      <button class="btn btn-primary btn-sm" onclick="openAddUser()"><i class="fas fa-plus"></i> Add User</button>
+    </div>
+    <div class="section-body">
+      <div class="table-wrap"><table>
+        <thead><tr><th>#</th><th>Username</th><th>ชื่อ-นามสกุล</th><th>สังกัด/ฝ่าย</th><th>สิทธิ์</th><th>จัดการ</th></tr></thead>
+        <tbody id="userTableBody"></tbody>
+      </table></div>
+    </div>
+  </div>`;
+  refreshUserTable();
+}
+
+function refreshUserTable(){
+  const tbody = document.getElementById('userTableBody');
+  if(!tbody) return;
+  tbody.innerHTML = DB.users.map((u,i)=>`
+    <tr>
+      <td>${i+1}</td>
+      <td><strong>${u.username}</strong></td>
+      <td>${u.fullname}</td>
+      <td>${u.dept}</td>
+      <td><span class="badge ${u.role==='admin'?'badge-purple':'badge-cyan'}">${u.role==='admin'?'<i class="fas fa-shield-alt"></i> Admin':'<i class="fas fa-user"></i> Staff'}</span></td>
+      <td style="display:flex;gap:6px">
+        <button class="btn btn-outline btn-sm btn-icon" onclick="openEditUser(${u.id})" title="Edit"><i class="fas fa-edit"></i></button>
+        <button class="btn btn-danger btn-sm btn-icon" onclick="deleteUser(${u.id})" title="Delete"><i class="fas fa-trash"></i></button>
+      </td>
+    </tr>`).join('');
+}
+
+function openAddUser(){editingUserId=null;document.getElementById('modalUserTitle').textContent='Add User';['fUsername','fPassword','fFullname','fDept'].forEach(id=>document.getElementById(id).value='');document.getElementById('fRole').value='staff';openModal('modalUser');}
+function openEditUser(id){
+  const u=DB.users.find(x=>x.id===id);if(!u)return;
+  editingUserId=id;document.getElementById('modalUserTitle').textContent='Edit User';
+  document.getElementById('fUsername').value=u.username;document.getElementById('fPassword').value=u.password;
+  document.getElementById('fFullname').value=u.fullname;document.getElementById('fDept').value=u.dept;
+  document.getElementById('fRole').value=u.role;openModal('modalUser');
+}
+function saveUser(){
+  const username=document.getElementById('fUsername').value.trim();
+  const password=document.getElementById('fPassword').value.trim();
+  const fullname=document.getElementById('fFullname').value.trim();
+  const dept=document.getElementById('fDept').value.trim();
+  const role=document.getElementById('fRole').value;
+  if(!username||!password||!fullname||!dept){Swal.fire({icon:'warning',title:'กรุณากรอกข้อมูลให้ครบ',confirmButtonColor:'var(--primary)'});return;}
+  showSpinner();
+  setTimeout(()=>{
+    if(editingUserId){
+      const u=DB.users.find(x=>x.id===editingUserId);
+      if(u){Object.assign(u,{username,password,fullname,dept,role});}
+    } else {
+      DB.users.push({id:DB.nextId.user++,username,password,fullname,dept,role});
+    }
+    hideSpinner();closeModal('modalUser');refreshUserTable();
+    Swal.fire({icon:'success',title:'บันทึกสำเร็จ',toast:true,position:'top-end',showConfirmButton:false,timer:2000});
+  },600);
+}
+function deleteUser(id){
+  const u=DB.users.find(x=>x.id===id);if(!u)return;
+  Swal.fire({title:`ลบผู้ใช้ "${u.fullname}"?`,text:'ไม่สามารถกู้คืนได้',icon:'warning',showCancelButton:true,confirmButtonText:'ลบ',cancelButtonText:'ยกเลิก',confirmButtonColor:var_red()})
+  .then(r=>{if(r.isConfirmed){DB.users=DB.users.filter(x=>x.id!==id);refreshUserTable();Swal.fire({icon:'success',title:'ลบสำเร็จ',toast:true,position:'top-end',showConfirmButton:false,timer:2000});}});
+}
+
+// ===========================
+// ALL DOCS (ADMIN)
+// ===========================
+function renderAllDocs(el){
+  el.innerHTML=`
+  <div class="section-card" style="margin-bottom:16px">
+    <div class="section-body" style="padding:16px 20px">
+      <div class="filter-bar">
+        <div class="filter-group"><label>From Date</label><input type="date" class="filter-input" id="fDateFrom" onchange="applyDocFilter()"></div>
+        <div class="filter-group"><label>To Date</label><input type="date" class="filter-input" id="fDateTo" onchange="applyDocFilter()"></div>
+        <div class="filter-group"><label>Category</label>
+          <select class="filter-input" id="fCatFilter" onchange="applyDocFilter()">
+            <option value="">All Categories</option>
+            ${DB.categories.map(c=>`<option value="${c.name}">${c.name}</option>`).join('')}
+          </select>
+        </div>
+        <div class="filter-group"><label>Search</label><input type="text" class="filter-input" id="fSearch" placeholder="ค้นหาเรื่อง/ผู้รับผิดชอบ..." oninput="applyDocFilter()"></div>
+        <button class="btn btn-outline btn-sm" onclick="clearDocFilter()"><i class="fas fa-times"></i> Clear</button>
+      </div>
+    </div>
+  </div>
+  <div class="section-card">
+    <div class="section-header">
+      <h3><i class="fas fa-file-alt" style="color:var(--primary)"></i> All Documents</h3>
+      <button class="btn btn-primary btn-sm" onclick="openAddDoc()"><i class="fas fa-plus"></i> Add Document</button>
+    </div>
+    <div class="section-body">
+      <div class="table-wrap"><table>
+        <thead><tr>
+          <th>เลขที่ Dept</th><th>วันที่ Dept</th><th>เลขที่ FSD</th><th>วันที่ FSD</th>
+          <th>เลขที่เอกสาร</th><th>วันที่เอกสาร</th><th style="min-width:200px">ชื่อเรื่อง</th>
+          <th>ประเภท</th><th>หน่วยงาน</th><th>ผู้รับผิดชอบ</th><th>ไฟล์</th><th>จัดการ</th>
+        </tr></thead>
+        <tbody id="allDocBody"></tbody>
+      </table></div>
+    </div>
+  </div>`;
+  refreshAllDocTable();
+}
+
+function getFilteredDocs(){
+  let docs = DB.documents;
+  const df=document.getElementById('fDateFrom')?.value;
+  const dt=document.getElementById('fDateTo')?.value;
+  const cat=document.getElementById('fCatFilter')?.value;
+  const search=document.getElementById('fSearch')?.value?.toLowerCase();
+  if(df) docs=docs.filter(d=>d.fsdDate>=df);
+  if(dt) docs=docs.filter(d=>d.fsdDate<=dt);
+  if(cat) docs=docs.filter(d=>d.category===cat);
+  if(search) docs=docs.filter(d=>d.subject.toLowerCase().includes(search)||d.owner.toLowerCase().includes(search));
+  return docs;
+}
+function applyDocFilter(){refreshAllDocTable();}
+function clearDocFilter(){['fDateFrom','fDateTo','fSearch'].forEach(id=>{const e=document.getElementById(id);if(e)e.value=''});const s=document.getElementById('fCatFilter');if(s)s.value='';refreshAllDocTable();}
+
+function refreshAllDocTable(){
+  const tbody=document.getElementById('allDocBody');if(!tbody)return;
+  const docs=getFilteredDocs();
+  if(!docs.length){tbody.innerHTML=`<tr><td colspan="12" style="text-align:center;padding:32px;color:var(--gray400)"><i class="fas fa-inbox" style="font-size:24px;display:block;margin-bottom:8px"></i>ไม่พบเอกสาร</td></tr>`;return;}
+  tbody.innerHTML=docs.map(d=>`
+    <tr>
+      <td><code>${d.deptNo}</code></td>
+      <td>${d.deptDate}</td>
+      <td><code>${d.fsdNo}</code></td>
+      <td>${d.fsdDate}</td>
+      <td><code>${d.docNo||'-'}</code></td>
+      <td>${d.docDate||'-'}</td>
+      <td style="max-width:220px;white-space:normal">${d.subject}</td>
+      <td><span class="badge ${catBadge(d.category)}">${d.category}</span></td>
+      <td>${d.org}</td>
+      <td>${d.owner}</td>
+      <td>${d.files.map(f=>`<span class="badge badge-gray" style="margin:1px;cursor:pointer" title="${f}"><i class="${fileIcon(f)}"></i> ${f.length>12?f.substring(0,12)+'...':f}</span>`).join('')}</td>
+      <td style="display:flex;gap:4px;flex-wrap:wrap">
+        <button class="btn btn-outline btn-sm btn-icon" onclick="openEditDoc(${d.id})" title="Edit"><i class="fas fa-edit"></i></button>
+        <button class="btn btn-danger btn-sm btn-icon" onclick="deleteDoc(${d.id})" title="Delete"><i class="fas fa-trash"></i></button>
+      </td>
+    </tr>`).join('');
+}
+
+// ===========================
+// MY DOCS (STAFF)
+// ===========================
+function renderMyDocs(el){
+  el.innerHTML=`
+  <div class="section-card">
+    <div class="section-header">
+      <h3><i class="fas fa-folder-open" style="color:var(--accent-orange)"></i> My Documents</h3>
+      <button class="btn btn-primary btn-sm" onclick="openAddDoc(true)"><i class="fas fa-plus"></i> Add Document</button>
+    </div>
+    <div class="section-body">
+      <div class="table-wrap"><table>
+        <thead><tr>
+          <th>เลขที่ FSD</th><th>วันที่ FSD</th><th style="min-width:200px">ชื่อเรื่อง</th>
+          <th>ประเภท</th><th>หน่วยงาน</th><th>ไฟล์</th><th>จัดการ</th>
+        </tr></thead>
+        <tbody id="myDocBody"></tbody>
+      </table></div>
+    </div>
+  </div>`;
+  refreshMyDocTable();
+}
+
+function refreshMyDocTable(){
+  const tbody=document.getElementById('myDocBody');if(!tbody)return;
+  const docs=DB.documents.filter(d=>d.ownerId===currentUser.id);
+  if(!docs.length){tbody.innerHTML=`<tr><td colspan="7" style="text-align:center;padding:32px;color:var(--gray400)"><i class="fas fa-inbox" style="font-size:24px;display:block;margin-bottom:8px"></i>ยังไม่มีเอกสาร</td></tr>`;return;}
+  tbody.innerHTML=docs.map(d=>`
+    <tr>
+      <td><code>${d.fsdNo}</code></td>
+      <td>${d.fsdDate}</td>
+      <td style="max-width:220px;white-space:normal">${d.subject}</td>
+      <td><span class="badge ${catBadge(d.category)}">${d.category}</span></td>
+      <td>${d.org}</td>
+      <td>${d.files.map(f=>`<span class="badge badge-gray" style="margin:1px"><i class="${fileIcon(f)}"></i> ${f.length>12?f.substring(0,12)+'...':f}</span>`).join('')}</td>
+      <td style="display:flex;gap:4px;flex-wrap:wrap">
+        <button class="btn btn-outline btn-sm btn-icon" title="View"><i class="fas fa-eye"></i></button>
+        <button class="btn btn-success btn-sm btn-icon" title="Download"><i class="fas fa-download"></i></button>
+        <button class="btn btn-outline btn-sm btn-icon" onclick="openEditDoc(${d.id},true)" title="Edit"><i class="fas fa-edit"></i></button>
+        <button class="btn btn-danger btn-sm btn-icon" onclick="deleteDoc(${d.id},true)" title="Delete"><i class="fas fa-trash"></i></button>
+      </td>
+    </tr>`).join('');
+}
+
+// ===========================
+// DOC ADD/EDIT
+// ===========================
+function openAddDoc(isStaff=false){
+  editingDocId=null;
+  document.getElementById('modalDocTitle').textContent='Add Document';
+  ['dDeptNo','dDeptDate','dFsdNo','dFsdDate','dDocNo','dDocDate','dSubject','dOrg'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('dOwner').value=currentUser.fullname;
+  document.getElementById('dCategory').innerHTML=`<option value="">-- เลือกประเภท --</option>`+DB.categories.map(c=>`<option value="${c.name}">${c.name}</option>`).join('');
+  selectedFiles=[];renderFileList();
+  openModal('modalDoc');
+}
+function openEditDoc(id,isStaff=false){
+  const d=DB.documents.find(x=>x.id===id);if(!d)return;
+  editingDocId=id;
+  document.getElementById('modalDocTitle').textContent='Edit Document';
+  document.getElementById('dDeptNo').value=d.deptNo;document.getElementById('dDeptDate').value=d.deptDate;
+  document.getElementById('dFsdNo').value=d.fsdNo;document.getElementById('dFsdDate').value=d.fsdDate;
+  document.getElementById('dDocNo').value=d.docNo||'';document.getElementById('dDocDate').value=d.docDate||'';
+  document.getElementById('dSubject').value=d.subject;document.getElementById('dOrg').value=d.org;
+  document.getElementById('dOwner').value=d.owner;
+  document.getElementById('dCategory').innerHTML=`<option value="">-- เลือกประเภท --</option>`+DB.categories.map(c=>`<option value="${c.name}"${c.name===d.category?' selected':''}>${c.name}</option>`).join('');
+  selectedFiles=d.files.map(f=>({name:f,size:0,existing:true}));renderFileList();
+  openModal('modalDoc');
+}
+function saveDoc(){
+  const deptNo=document.getElementById('dDeptNo').value.trim();
+  const deptDate=document.getElementById('dDeptDate').value;
+  const fsdNo=document.getElementById('dFsdNo').value.trim();
+  const fsdDate=document.getElementById('dFsdDate').value;
+  const subject=document.getElementById('dSubject').value.trim();
+  const category=document.getElementById('dCategory').value;
+  const org=document.getElementById('dOrg').value.trim();
+  if(!deptNo||!deptDate||!fsdNo||!fsdDate||!subject||!category||!org){
+    Swal.fire({icon:'warning',title:'กรุณากรอกข้อมูลที่จำเป็น',confirmButtonColor:'var(--primary)'});return;
+  }
+  showSpinner();
+  setTimeout(()=>{
+    const docData={deptNo,deptDate,fsdNo,fsdDate,docNo:document.getElementById('dDocNo').value.trim(),docDate:document.getElementById('dDocDate').value,subject,category,org,owner:document.getElementById('dOwner').value.trim()||currentUser.fullname,files:selectedFiles.map(f=>f.name),ownerId:currentUser.id,fiscal:getFiscalYear(fsdDate)};
+    if(editingDocId){const d=DB.documents.find(x=>x.id===editingDocId);if(d)Object.assign(d,docData);}
+    else{DB.documents.push({id:DB.nextId.doc++,...docData});}
+    hideSpinner();closeModal('modalDoc');
+    if(document.getElementById('allDocBody'))refreshAllDocTable();
+    if(document.getElementById('myDocBody'))refreshMyDocTable();
+    if(document.getElementById('page-dashboard').classList.contains('active'))renderDashboard(document.getElementById('page-dashboard'));
+    Swal.fire({icon:'success',title:'บันทึกเอกสารสำเร็จ',toast:true,position:'top-end',showConfirmButton:false,timer:2000});
+  },700);
+}
+function deleteDoc(id,isStaff=false){
+  const d=DB.documents.find(x=>x.id===id);if(!d)return;
+  Swal.fire({title:'ลบเอกสาร?',text:`"${d.subject}"`,icon:'warning',showCancelButton:true,confirmButtonText:'ลบ',cancelButtonText:'ยกเลิก',confirmButtonColor:var_red()})
+  .then(r=>{if(r.isConfirmed){DB.documents=DB.documents.filter(x=>x.id!==id);if(document.getElementById('allDocBody'))refreshAllDocTable();if(document.getElementById('myDocBody'))refreshMyDocTable();Swal.fire({icon:'success',title:'ลบสำเร็จ',toast:true,position:'top-end',showConfirmButton:false,timer:2000});}});
+}
+
+// ===========================
+// CATEGORIES
+// ===========================
+function renderCategories(el){
+  el.innerHTML=`
+  <div class="section-card">
+    <div class="section-header">
+      <h3><i class="fas fa-tags" style="color:var(--accent-orange)"></i> Document Categories</h3>
+      <button class="btn btn-primary btn-sm" onclick="openAddCat()"><i class="fas fa-plus"></i> Add Category</button>
+    </div>
+    <div class="section-body">
+      <div class="table-wrap"><table>
+        <thead><tr><th>#</th><th>ชื่อประเภทเอกสาร</th><th>คำอธิบาย</th><th>จำนวนเอกสาร</th><th>จัดการ</th></tr></thead>
+        <tbody id="catTableBody"></tbody>
+      </table></div>
+    </div>
+  </div>`;
+  refreshCatTable();
+}
+function refreshCatTable(){
+  const tbody=document.getElementById('catTableBody');if(!tbody)return;
+  const colors=['badge-blue','badge-purple','badge-orange','badge-green','badge-red','badge-cyan','badge-yellow'];
+  tbody.innerHTML=DB.categories.map((c,i)=>{
+    const cnt=DB.documents.filter(d=>d.category===c.name).length;
+    return`<tr><td>${i+1}</td><td><span class="badge ${colors[i%colors.length]}">${c.name}</span></td><td>${c.desc||'-'}</td><td><span class="badge badge-gray">${cnt} เอกสาร</span></td><td style="display:flex;gap:6px"><button class="btn btn-outline btn-sm btn-icon" onclick="openEditCat(${c.id})"><i class="fas fa-edit"></i></button><button class="btn btn-danger btn-sm btn-icon" onclick="deleteCat(${c.id})"><i class="fas fa-trash"></i></button></td></tr>`;
+  }).join('');
+}
+function openAddCat(){editingCatId=null;document.getElementById('modalCatTitle').textContent='Add Category';document.getElementById('fCatName').value='';document.getElementById('fCatDesc').value='';openModal('modalCategory');}
+function openEditCat(id){const c=DB.categories.find(x=>x.id===id);if(!c)return;editingCatId=id;document.getElementById('modalCatTitle').textContent='Edit Category';document.getElementById('fCatName').value=c.name;document.getElementById('fCatDesc').value=c.desc||'';openModal('modalCategory');}
+function saveCat(){
+  const name=document.getElementById('fCatName').value.trim();
+  const desc=document.getElementById('fCatDesc').value.trim();
+  if(!name){Swal.fire({icon:'warning',title:'กรุณากรอกชื่อประเภท',confirmButtonColor:'var(--primary)'});return;}
+  if(editingCatId){const c=DB.categories.find(x=>x.id===editingCatId);if(c)Object.assign(c,{name,desc});}
+  else{DB.categories.push({id:DB.nextId.cat++,name,desc});}
+  closeModal('modalCategory');refreshCatTable();
+  Swal.fire({icon:'success',title:'บันทึกสำเร็จ',toast:true,position:'top-end',showConfirmButton:false,timer:2000});
+}
+function deleteCat(id){
+  const c=DB.categories.find(x=>x.id===id);if(!c)return;
+  Swal.fire({title:`ลบประเภท "${c.name}"?`,icon:'warning',showCancelButton:true,confirmButtonText:'ลบ',cancelButtonText:'ยกเลิก',confirmButtonColor:var_red()})
+  .then(r=>{if(r.isConfirmed){DB.categories=DB.categories.filter(x=>x.id!==id);refreshCatTable();Swal.fire({icon:'success',title:'ลบสำเร็จ',toast:true,position:'top-end',showConfirmButton:false,timer:2000});}});
+}
+
+// ===========================
+// STAFF DASHBOARD
+// ===========================
+function renderStaffDash(el){
+  const total=DB.documents.length;
+  const mine=DB.documents.filter(d=>d.ownerId===currentUser.id).length;
+  el.innerHTML=`
+  <div class="stat-grid" style="max-width:600px">
+    <div class="stat-card"><div class="stat-icon blue"><i class="fas fa-file-alt"></i></div><div class="stat-info"><div class="value">${total}</div><div class="label">Total Documents</div></div></div>
+    <div class="stat-card"><div class="stat-icon orange"><i class="fas fa-folder-open"></i></div><div class="stat-info"><div class="value">${mine}</div><div class="label">My Documents</div></div></div>
+  </div>
+  <div class="section-card">
+    <div class="section-header"><h3><i class="fas fa-clock" style="color:var(--accent-orange)"></i> My Recent Documents</h3></div>
+    <div class="section-body">
+      <div class="table-wrap"><table>
+        <thead><tr><th>เลขที่ FSD</th><th>ชื่อเรื่อง</th><th>ประเภท</th><th>วันที่</th><th>ไฟล์</th></tr></thead>
+        <tbody>${DB.documents.filter(d=>d.ownerId===currentUser.id).slice(-5).reverse().map(d=>`
+          <tr><td><code>${d.fsdNo}</code></td><td>${d.subject}</td><td><span class="badge ${catBadge(d.category)}">${d.category}</span></td><td>${d.fsdDate}</td><td>${d.files.map(f=>`<i class="${fileIcon(f)}" title="${f}" style="margin-right:4px"></i>`).join('')}</td></tr>`).join('')||`<tr><td colspan="5" style="text-align:center;color:var(--gray400);padding:24px">ยังไม่มีเอกสาร</td></tr>`}
+        </tbody>
+      </table></div>
+    </div>
+  </div>`;
+}
+
+// ===========================
+// PROFILE
+// ===========================
+function renderProfile(el){
+  el.innerHTML=`
+  <div class="section-card profile-card">
+    <div class="section-header"><h3><i class="fas fa-user-edit" style="color:var(--accent-cyan)"></i> Edit Profile</h3></div>
+    <div class="section-body">
+      <div class="form-row"><div class="form-field"><label>Username</label><input type="text" id="pUsername" value="${currentUser.username}"></div></div>
+      <div class="form-row"><div class="form-field"><label>Password ใหม่</label><input type="password" id="pPassword" placeholder="กรอกเฉพาะเมื่อต้องการเปลี่ยน"></div></div>
+      <div class="form-row"><div class="form-field"><label>ชื่อ-นามสกุล</label><input type="text" id="pFullname" value="${currentUser.fullname}"></div></div>
+      <div style="margin-top:4px"><button class="btn btn-primary" onclick="saveProfile()"><i class="fas fa-save"></i> Save Changes</button></div>
+    </div>
+  </div>`;
+}
+function saveProfile(){
+  const username=document.getElementById('pUsername').value.trim();
+  const password=document.getElementById('pPassword').value.trim();
+  const fullname=document.getElementById('pFullname').value.trim();
+  if(!username||!fullname){Swal.fire({icon:'warning',title:'กรุณากรอกข้อมูลให้ครบ',confirmButtonColor:'var(--primary)'});return;}
+  showSpinner();
+  setTimeout(()=>{
+    const u=DB.users.find(x=>x.id===currentUser.id);
+    if(u){u.username=username;u.fullname=fullname;if(password)u.password=password;}
+    currentUser.username=username;currentUser.fullname=fullname;
+    const a=fullname.split(' ');const initials=(a[0]?.[0]||'')+(a[1]?.[0]||'');
+    document.getElementById('sidebarAvatar').textContent=initials||username[0].toUpperCase();
+    document.getElementById('topbarAvatar').textContent=initials||username[0].toUpperCase();
+    document.getElementById('sidebarName').textContent=fullname;
+    hideSpinner();
+    Swal.fire({icon:'success',title:'อัปเดตข้อมูลสำเร็จ',toast:true,position:'top-end',showConfirmButton:false,timer:2000});
+  },600);
+}
+
+// ===========================
+// GOOGLE SHEET VIEWER
+// ===========================
+function renderSheet(el){
+  el.innerHTML=`
+  <div class="section-card">
+    <div class="section-header"><h3><i class="fas fa-table" style="color:var(--accent-green||#2E7D32)"></i> Google Sheet Viewer</h3></div>
+    <div class="section-body">
+      <p style="font-size:13px;color:var(--gray500);margin-bottom:14px">
+        วาง URL ของ Google Sheets ที่เปิดเป็น Public แล้วกด Load เพื่อดึงข้อมูลมาแสดง<br>
+        <small style="color:var(--accent-orange)"><i class="fas fa-info-circle"></i> ต้องตั้ง Share เป็น "Anyone with the link" และใช้ CSV export URL</small>
+      </p>
+      <div class="sheet-input-row">
+        <input type="text" id="sheetUrlInput" placeholder="https://docs.google.com/spreadsheets/d/.../gviz/tq?tqx=out:csv" value="${DB.sheetUrl||''}">
+        <button class="btn btn-primary" onclick="loadSheet()"><i class="fas fa-sync"></i> Load Sheet</button>
+      </div>
+      <div style="font-size:12px;color:var(--gray400);margin-bottom:12px">
+        วิธีสร้าง URL: เปิด Google Sheets → File → Share → Publish to web → เลือก CSV → Copy link
+      </div>
+      <div id="sheetContent"></div>
+    </div>
+  </div>`;
+  if(DB.sheetData.length) renderSheetTable(DB.sheetData);
+}
+
+function loadSheet(){
+  const url=document.getElementById('sheetUrlInput').value.trim();
+  if(!url){Swal.fire({icon:'warning',title:'กรุณากรอก URL',confirmButtonColor:'var(--primary)'});return;}
+  DB.sheetUrl=url;
+  showSpinner();
+  // Try to load via fetch (CORS may block some URLs)
+  let fetchUrl=url;
+  // Convert share URL to export URL if needed
+  if(url.includes('/edit')||url.includes('/view')){
+    const match=url.match(/spreadsheets\/d\/([a-zA-Z0-9_-]+)/);
+    if(match) fetchUrl=`https://docs.google.com/spreadsheets/d/${match[1]}/export?format=csv`;
+  }
+  fetch(fetchUrl)
+  .then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.text();})
+  .then(csv=>{
+    const rows=csvToArray(csv);
+    DB.sheetData=rows;
+    hideSpinner();
+    renderSheetTable(rows);
+  })
+  .catch(err=>{
+    hideSpinner();
+    Swal.fire({icon:'error',title:'ไม่สามารถโหลดข้อมูลได้',text:'โปรดตรวจสอบ URL และการตั้งค่า Share ของ Google Sheet (CORS อาจถูกบล็อก)',confirmButtonColor:'var(--primary)'});
+  });
+}
+
+function csvToArray(text){
+  const rows=[];const lines=text.split('\n');
+  for(const line of lines){
+    if(!line.trim())continue;
+    const cells=[];let cell='',inQ=false;
+    for(let i=0;i<line.length;i++){
+      const ch=line[i];
+      if(ch==='"'){if(inQ&&line[i+1]==='"'){cell+='"';i++;}else inQ=!inQ;}
+      else if(ch===','&&!inQ){cells.push(cell);cell='';}
+      else cell+=ch;
+    }
+    cells.push(cell);
+    rows.push(cells);
+  }
+  return rows;
+}
+
+function renderSheetTable(rows){
+  const el=document.getElementById('sheetContent');if(!el)return;
+  if(!rows.length){el.innerHTML='<div class="empty-state"><i class="fas fa-table"></i><p>ไม่มีข้อมูล</p></div>';return;}
+  const colors=['badge-blue','badge-purple','badge-orange','badge-green','badge-red','badge-cyan'];
+  el.innerHTML=`<div class="sheet-table-wrap"><table><thead><tr>${rows[0].map(h=>`<th>${h||'-'}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map((row,ri)=>`<tr>${row.map((cell,ci)=>`<td>${cell||''}</td>`).join('')}</tr>`).join('')}</tbody></table></div><div style="margin-top:10px;font-size:12px;color:var(--gray400)">แสดง ${rows.length-1} รายการ</div>`;
+}
+
+// ===========================
+// FILE DRAG & DROP
+// ===========================
+const dropZoneEl = document.getElementById('dropZone');
+const fileInputEl = document.getElementById('fileInput');
+dropZoneEl.addEventListener('click',()=>fileInputEl.click());
+dropZoneEl.addEventListener('dragover',e=>{e.preventDefault();dropZoneEl.classList.add('drag-over');});
+dropZoneEl.addEventListener('dragleave',()=>dropZoneEl.classList.remove('drag-over'));
+dropZoneEl.addEventListener('drop',e=>{e.preventDefault();dropZoneEl.classList.remove('drag-over');addFiles(e.dataTransfer.files);});
+fileInputEl.addEventListener('change',e=>addFiles(e.target.files));
+
+function addFiles(files){
+  for(const f of files){if(!selectedFiles.find(x=>x.name===f.name))selectedFiles.push(f);}
+  renderFileList();
+}
+function renderFileList(){
+  const list=document.getElementById('fileList');if(!list)return;
+  list.innerHTML=selectedFiles.map((f,i)=>`
+    <div class="file-item">
+      <i class="${fileIcon(f.name)} f-icon"></i>
+      <span class="f-name">${f.name}</span>
+      <span class="f-size">${f.size>0?formatBytes(f.size):'existing'}</span>
+      <button class="f-del" onclick="removeFile(${i})"><i class="fas fa-times"></i></button>
+    </div>`).join('');
+}
+function removeFile(i){selectedFiles.splice(i,1);renderFileList();}
+
+// ===========================
+// HELPERS
+// ===========================
+function catBadge(cat){
+  const map={'หนังสือราชการ':'badge-blue','รายงานการประชุม':'badge-purple','สัญญา/MOU':'badge-orange','งบประมาณ':'badge-red','แผนงาน':'badge-green','คำสั่ง':'badge-cyan'};
+  return map[cat]||'badge-gray';
+}
+function fileIcon(name){
+  const ext=(name||'').split('.').pop().toLowerCase();
+  if(['jpg','jpeg','png','gif','webp'].includes(ext))return'fas fa-image';
+  if(['pdf'].includes(ext))return'fas fa-file-pdf';
+  if(['doc','docx'].includes(ext))return'fas fa-file-word';
+  if(['xls','xlsx'].includes(ext))return'fas fa-file-excel';
+  if(['ppt','pptx'].includes(ext))return'fas fa-file-powerpoint';
+  if(['zip','rar','7z'].includes(ext))return'fas fa-file-archive';
+  return'fas fa-file';
+}
+function formatBytes(bytes){if(bytes===0)return'0 B';const k=1024;const sizes=['B','KB','MB','GB'];const i=Math.floor(Math.log(bytes)/Math.log(k));return(bytes/Math.pow(k,i)).toFixed(1)+' '+sizes[i];}
+function getFiscalYear(dateStr){if(!dateStr)return'2568';const year=parseInt(dateStr.split('-')[0]);return String(year+543);}
+function var_red(){return'#D32F2F';}
+
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+function showSpinner(){document.getElementById('spinnerOverlay').style.display='flex';}
+function hideSpinner(){document.getElementById('spinnerOverlay').style.display='none';}
+
+function toggleSidebar(){
+  const s=document.getElementById('sidebar');
+  if(window.innerWidth<=768){s.classList.toggle('mobile-open');}
+  else{s.classList.toggle('collapsed');document.getElementById('mainWrap').classList.toggle('expanded');}
+}
+
+// Close modal on overlay click
+document.querySelectorAll('.modal-overlay').forEach(o=>{
+  o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open');});
+});
+
+// Mobile overlay
+const mobileOverlay=document.createElement('div');
+mobileOverlay.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:99;display:none';
+mobileOverlay.addEventListener('click',()=>{document.getElementById('sidebar').classList.remove('mobile-open');mobileOverlay.style.display='none';});
+document.body.appendChild(mobileOverlay);
+const origToggle=window.toggleSidebar;
+window.toggleSidebar=function(){origToggle();if(window.innerWidth<=768){const open=document.getElementById('sidebar').classList.contains('mobile-open');mobileOverlay.style.display=open?'block':'none';}};
+</script>
+</body>
+</html>
